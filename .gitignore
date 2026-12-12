@@ -3,3 +3,5 @@ release/
 *.log
 *.out
 __pycache__/
+*_LOCAL_ONLY*
+

@@ -1,8 +1,8 @@
 {
-  "title": "Divided flows and Halperin's conjecture for five generators",
+  "title": "Divided flows and Halperin's conjecture for six generators",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "3.0.0",
   "publication_date": "2026-12-13",
   "license": "cc-by-4.0",
   "creators": [
@@ -17,16 +17,25 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Let A be a weighted Artinian complete intersection over a field of characteristic zero, with n generators of positive integer weights, maximum weight W and homogeneous relation degrees e<sub>1</sub> ≤ ⋯ ≤ e<sub>n</sub>. Every negative-degree derivation of A vanishes if n ≤ 5 or if at most three generators have weight strictly below W. For arbitrary n ≥ 2 and k &gt; 0, every derivation of degree −k vanishes when e<sub>2</sub> &gt; W − k. In particular, e<sub>2</sub> ≥ W suffices for all negative shifts. The rational Serre spectral sequence of an orientable fibration with positively elliptic fiber of even rational homotopy rank at most five therefore collapses at E<sub>2</sub>.</p><p>Successive specialization of a polynomial flow divides its iterates by fractional powers of equation parameters and preserves a nonzero derivation on a finite cover of a component. A filtration of fixed coefficient rings and descent of a primitive invariant treat repeated maximal weights. In five variables a truncated transverse parameter retains the full multiplicities of the zeros of a rational function on an invariant line. A determinant pairing controls triangular derivations even when clearing denominators produces a positive shift.</p><p>Examples exhibit a syzygy of leading terms that leaves a nonzero remainder in the third equation, a divided element surviving on only some components, a triple zero requiring a positive shift, and loss of invariance of the next parameter at e<sub>2</sub> = W − k.</p>",
+  "description": "<p>Let A be a positively weighted Artinian complete intersection over a field of characteristic zero. Write W for the largest generator weight and e<sub>1</sub> ≤ ⋯ ≤ e<sub>n</sub> for the ordered relation degrees. Every negative derivation vanishes for n ≤ 6, and in arbitrary rank if at most four generators have weight below W. With at most five such generators, a homogeneous derivation of negative degree vanishes if the images of the generators of weight W span at most a line in A in some homogeneous coordinates. For n ≥ 3 and k &gt; 0, the inequality e<sub>3</sub> &gt; W − k independently rules out every derivation of degree −k.</p><p>These results imply collapse at E<sub>2</sub> of the rational Serre spectral sequence of every orientable fibration with positively elliptic fiber of even rational homotopy rank at most six. The criteria in arbitrary rank apply to pure minimal models in half the cohomological degrees.</p><p>Division of the iterates of a polynomial flow by fractional powers of equation parameters preserves a nonzero action on a component. A moving pencil of fixed equations turns integral dependence into annihilation by partial derivatives. A presentation determinant supplies a missing equation on a lower block. Simultaneous division at two parameters forces an affine pair in the remaining case with five lower generators. A valuation estimate yields a fixed annihilator of weight below the first relation degree. Its regularity on the surface cut out by all later equations permits a finite replacement over the same field. Perfect pairings over a common quotient transfer the derivation with a strictly more negative degree.</p><p>A doubly singular pair and the twisted cubic cone illustrate the distinction between integral dependence and ideal membership. Three cubes show why Jacobian minors need not yield a low-degree common annihilator. An eliminant with a zero of multiplicity eight illustrates the choice of the second equation in the surface replacement.</p>",
   "keywords": [
     "Halperin's conjecture",
     "negative derivations",
     "divided flows",
     "weighted Artinian complete intersections",
-    "positive-shift derivations",
     "locally nilpotent derivations",
     "positively elliptic spaces",
     "rational homotopy theory",
-    "Serre spectral sequence"
+    "Serre spectral sequence",
+    "Koszul complexes",
+    "Gorenstein duality"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations/releases/tag/v3.0.0",
+      "relation": "isSupplementedBy",
+      "scheme": "url",
+      "resource_type": "software"
+    }
   ]
 }

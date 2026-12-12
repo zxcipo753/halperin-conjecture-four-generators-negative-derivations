@@ -1,56 +1,63 @@
-# Divided flows and Halperin's conjecture for five generators
+# Divided flows and Halperin's conjecture for six generators
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
 
+**3.0.0** · **2026-12-13** · [Repository](https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations) · [Manuscript source](main.tex) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json)
+
 ## Results
 
-Let $K$ be a field of characteristic zero. Give $R=K[x_1,\ldots,x_n]$ positive integer weights $w_i$ and put $W=\max_i w_i$. Suppose $A=R/(f_1,\ldots,f_n)$ is finite-dimensional over $K$, where the equations are homogeneous of degrees $0<e_1\le\cdots\le e_n$. We allow repeated weights, repeated degrees and linear terms.
+Give $R=K[x_1,\ldots,x_n]$ positive integral weights $w_i$ over a field of characteristic zero. Let $W=\max_i w_i$ and $\ell=\#\{i:w_i<W\}$, counting generators with multiplicity. Suppose $A=R/(f_1,\ldots,f_n)$ is finite-dimensional, where the equations are homogeneous of degrees $0<e_1\le\cdots\le e_n$. Repeated weights, tied relation degrees and linear terms are allowed.
 
-**Theorem 1.** If $1\le n\le5$, then $\operatorname{Der}_{<0}(A)=0$.
+**Theorem 1.** If $n\le6$, then $\operatorname{Der}_{<0}(A)=0$.
 
-**Theorem 2.** For any $n\ge1$, the same vanishing holds if at most three variables have weight strictly below $W$.
+**Theorem 2.** In any rank, $\ell\le4$ implies $\operatorname{Der}_{<0}(A)=0$.
 
-**Theorem 3.** For any $n\ge2$ and positive integer $k$, if $e_2>W-k$ then $\operatorname{Der}_{-k}(A)=0$. In particular, $e_2\ge W$ implies vanishing in every negative degree.
+**Theorem 3.** Suppose $\ell\le5$ and $D\in\operatorname{Der}_{-k}(A)$ with $k>0$. If the images $Dx_i$ for $w_i=W$ span a space of dimension at most one over $K$ in $A$ in some homogeneous coordinates, then $D=0$. Theorems 2 and 3 imply Theorem 1, since six generators with five lower weights have a unique maximum.
 
-**Corollary 4.** The rational Serre spectral sequence of every orientable fibration with positively elliptic fiber $F$ collapses at $E_2$ if $\dim_{\mathbb Q}(\pi_{\mathrm{even}}(F)\otimes\mathbb Q)\le5$. The two unrestricted-rank criteria also give collapse when applied to the even generators and relation degrees of a pure minimal model, using half the cohomological degrees.
+**Theorem 4.** In any rank $n\ge3$, if $e_3>W-k$ for $k>0$, then $\operatorname{Der}_{-k}(A)=0$. In particular $e_3\ge W$ suffices for all negative degrees. The proof first establishes the criterion $e_2>W-k$ for $n\ge2$.
 
-The proof divides all coefficients of a polynomial flow by suitable fractional powers of successive parameters before passing to a reduced component. A filtration of fixed coefficient rings retains actions on nilpotents. In the remaining five-variable case a transverse parameter truncated at the multiplicity of each numerator prime preserves the divisibility needed for the degree contradiction. A determinant pairing handles the possible positive shift after clearing denominators.
+**Corollary 5.** The rational Serre spectral sequence of every orientable fibration with positively elliptic fiber $F$ collapses at $E_2$ if $\dim_{\mathbb Q}(\pi_{\mathrm{even}}(F)\otimes\mathbb Q)\le6$. The arbitrary-rank criteria give collapse when they cover every negative shift and derivation in the pure minimal model, using half the cohomological degrees.
 
-The unrestricted conjecture remains outside these results. A nonzero action of degree $-k$ would require $n\ge6$, at least four variables below $W$, and $e_2\le W-k$. The equality example illustrates the loss of a parameter invariant during specialization. Its action on the final quotient is zero.
+## Proof
 
-## Files
+A negative lift preserves the ordered equation ideals. Dividing all iterates of its polynomial flow before passing to a component retains a nonzero image even when the original action disappears on the reduced fiber. For the third-degree criterion a moving pencil converts integral dependence into annihilation by partial derivatives. For four lower generators a determinant supplies a missing equation on the lower block.
 
-- [`main.tex`](main.tex) contains the proofs, the topological corollary, examples and bibliography.
-- [`verify_halperin_n5.py`](verify_halperin_n5.py) contains the exact calculations and bounded searches.
-- [`CITATION.cff`](CITATION.cff) gives the citation information.
-- [`.zenodo.json`](.zenodo.json) contains the preprint metadata.
+With five lower generators the proof uses $f_2=s^2$ and $f_3=sv$ modulo $f_1$. The resulting exponent bound forces the first two equations to be affine in the moving lower coordinates. With three fixed lower generators, a valuation estimate gives a fixed annihilator $J$ of weight less than $e_1$. The rank condition on the top images allows the multiplication pairing to extend this annihilation to every velocity. After taking roots of the fixed variables, $J$ is regular on the surface defined by $f_3,\ldots,f_n$. A suitable $G'=f_2+Mf_1$ over the same field keeps the replacement finite. Duality over a common quotient transfers the action and strictly decreases $\sum_i e_i$.
+
+A remaining exception would require $n\ge7$, $\ell\ge5$ and $e_3\le W-k$. When $\ell=5$ it would also require at least two independent top images in every homogeneous coordinate system. With more lower generators the unique-maximum case remains open.
 
 ## Reproducing the finite calculations
 
-Run both commands from the repository root with Python 3.9 or later. The verifier uses only the standard library and has no external inputs.
+Run [the standalone verifier](verify_halperin_n6.py) from the repository root with Python 3.9 or later. It uses only standard-library integer and rational arithmetic and takes no external inputs.
 
-```sh
-OMP_NUM_THREADS=1 python3 -W error -I -B verify_halperin_n5.py
-OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_halperin_n5.py
-```
+~~~sh
+OMP_NUM_THREADS=1 python3 -W error -I -B verify_halperin_n6.py
+OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_halperin_n6.py
+~~~
 
-Both runs produce byte-identical standard output ending in `PASS`. Failures raise `RuntimeError` in either mode.
+Both runs print the same output ending in `PASS`. The verifier names all **204 semantic negative controls** and raises `RuntimeError` on failure in either mode. These calculations test examples, identities and bounded ranges. All four theorems are proved algebraically.
 
-- The examples cover the five-variable leading syzygy, orbit cancellation, a ramified quadric, the branching root cover, a triple zero over a truncated parameter ring, and loss of the next invariant at equality. The script also checks the four-square lift, the square-zero quotient, and a characteristic-two example.
-- The finite identities include 69 Jacobian minors, 288 cost products and 748 top-coefficient comparisons. The latter test the cancellation in the determinant proof. The alternating-pair calculation checks one concrete identity.
-- The descent grid covers 9,390 cases with $W-k<e<W$ and 18,390 with $e\ge W$. The other grids test 33,534 denominator bounds, 220,924 gcd estimates and 213,082 short-interval estimates.
-- Direct quotient Jacobian calculations give zero kernel for 392 matrices from triangular monic systems in five and six variables over $\mathbb Q$ and $\mathbb F_{101}$. This calculation allows linear terms.
-- The inverse search fixes a derivation $D$ of degree $-k$ and a preceding stable ideal $J\subseteq\mathfrak m^2$, where $\mathfrak m=(x_1,\ldots,x_n)$. With $J_d=J\cap R_d$, `allowed()` computes representatives for
+### Quotient Jacobians
 
-$$
-\ker\left((R_d\cap\mathfrak m^2)/J_d \xrightarrow{D} R_{d-k}/J_{d-k}\right).
-$$
+Each test computes the simultaneous kernel for one system, shift and field, reducing both source and target by the defining ideal. The table gives counts **per field** for $\mathbb Q$ and $\mathbb F_{101}$.
 
-The restriction omits ordinary linear monomials by the minimality argument in Section 2.3. In weights $(1,1,1,2,2)$ with $Dz=Dt=u$ and $x,y,u$ fixed, the unrestricted weight-two kernel for $J=0$ has dimension seven, including $z-t$. The restricted kernel has dimension six. Both dimensions are checked over $\mathbb Q$ and $\mathbb F_{101}$.
+| Systems | Presentations | Matrices | Source columns |
+|---|---:|---:|---:|
+| Triangular, five variables | 24 | 100 | 400 |
+| Triangular, six variables | 12 | 96 | 265 |
+| Triangular, seven variables | 8 | 68 | 228 |
+| Mixed systems, six and seven variables | 6 | 25 | 321 |
+| Multiplicity-eight example, before and after replacement | 2 | 18 | 522 |
+| **Total per field** | **52** | **307** | **1,736** |
 
-The inverse search samples successive equations over $\mathbb Q$ and $\mathbb F_{101}$. Over $\mathbb F_{13}$ it exhausts projective choices subject to necessary coordinate-axis tests for eight degree profiles of the chain $Dx_1=0$, $Dx_i=x_{i-1}$ for $2\le i\le5$, with consecutive weights starting at one or two. The enumeration visits 11,480 nodes and computes 3,583 restricted kernels. No branch reaches a complete list after pruning.
+Across both fields all **614 matrices** with **3,472 source columns** have zero kernel. The multiplicity-eight example has lengths 3,136 and 2,240. The two trial images transfer with shift $-2$ in 30 comparisons in weight 34, although the trial field fails a square relation. The positive controls recover the scalar kernel on $\mathbb F_p[x]/(x^p)$ for $p=2,3,5,7,13,101$ and kernel dimensions 4, 5 and 6 for the square-zero quotients in five, six and seven variables over both main fields.
 
-The proofs of Theorems 1–3 do not depend on any finite calculation or search.
+### Identities and bounded searches
+
+- The calculations include 69 nonempty Jacobian minors, 748 top-coefficient comparisons, 9,390 descent cases with $W-k<e<W$ and 18,390 with $e\ge W$. The five-variable grids cover 33,534 denominator bounds, 220,924 gcd checks and 213,082 short-interval checks.
+- The block tests include 4,092 exponent encodings and 714 strict coupling divisions. The affine estimates cover 27,384 monic exponent cases, 143,586 weight profiles with 11,436 double ties, and 10,560 valuation caps.
+- The examples include the doubly singular pair, the twisted cubic determinant $-656$, the three-cube obstruction with 21 low-degree monomials, the minimum $\lambda=1$ and the boundaries $e_2=W-k$ and $e_3=W-k$. Each of two common quotients gives 144 pairing entries and 36 module products. The specialized relative Koszul homology dimensions are $(2,4,2,0)$.
+- The inverse search samples successive equations over $\mathbb Q$ and $\mathbb F_{101}$. For a stable prefix ideal $J\subseteq\mathfrak m^2$ it computes the kernel from $(R_d\cap\mathfrak m^2)/J_d$ to $R_{d-k}/J_{d-k}$, where $\mathfrak m=(x_1,\ldots,x_n)$ and $J_d=J\cap R_d$. Over $\mathbb F_{13}$ it enumerates projective choices for eight five-variable chain profiles with necessary axis tests. It visits 11,480 nodes, computes 3,583 restricted kernels and reaches no full list after pruning.
 
 ## Author contributions and use of AI
 

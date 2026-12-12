@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{1.5em}
 
 \hypersetup{
-  pdftitle={Divided flows and Halperin's conjecture for five generators},
+  pdftitle={Divided flows and Halperin's conjecture for six generators},
   pdfauthor={Qian Peng and Peiwei Wu}
 }
 \newtheorem{theorem}{Theorem}
@@ -22,15 +22,13 @@
 \newtheorem{remark}[lemma]{Remark}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\m}{\mathfrak{m}}
-\newcommand{\baseideal}{\mathfrak{b}}
 \newcommand{\field}{\mathcal{K}}
 \DeclareMathOperator{\Der}{Der}
-\DeclareMathOperator{\gr}{gr}
 \DeclareMathOperator{\Frac}{Frac}
 \DeclareMathOperator{\tr}{tr}
 \DeclareMathOperator{\soc}{soc}
 
-\title{Divided flows and Halperin's conjecture\\ for five generators}
+\title{Divided flows and Halperin's conjecture\\ for six generators}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
 \date{December 13, 2026}
 
@@ -38,20 +36,21 @@
 \maketitle
 
 \begin{abstract}
-Let $A$ be an Artinian complete intersection on $n$ positively
-weighted generators over a field of characteristic zero. We prove
-that $A$ has no nonzero derivations of negative degree if $n\le5$
-or if at most three generators have weight below the maximum $W$.
-For arbitrary $n\ge2$, a derivation of degree $-k<0$ vanishes if
-the second smallest relation degree $e_2$ exceeds $W-k$. In
-particular, $e_2\ge W$ suffices for all negative shifts. It follows that
-the rational Serre spectral sequence of an orientable fibration with
-positively elliptic fiber $F$ collapses at $E_2$ if
-$\dim_{\Q}(\pi_{\mathrm{even}}(F)\otimes\Q)\le5$.
-To specialize a polynomial flow through a possibly nonreduced fiber,
-we divide its coefficients by fractional powers of a parameter.
-In five variables we also work over a truncated parameter ring to
-retain the full multiplicities of the zeros of an eliminant.
+Let $A$ be a positively weighted Artinian complete intersection
+over a field of characteristic zero. We prove that all negative
+derivations vanish for at most six generators. In arbitrary rank
+the same holds if at most four generators have weight below the
+maximum $W$. With five such generators, a negative homogeneous
+derivation vanishes if the images of the generators of weight $W$
+span at most a line. Independently, a derivation of degree $-k<0$
+vanishes if the third relation degree exceeds $W-k$.
+The proof divides a polynomial flow before specialization.
+Dividing at two parameters simultaneously forces a pair of
+equations to be affine in the moving variables. A valuation
+estimate then supplies an annihilator of smaller degree, and
+duality transfers the derivation to a list of smaller total degree.
+In particular Halperin's conjecture holds for positively elliptic
+fibers of even rational homotopy rank at most six.
 \end{abstract}
 
 \section{Introduction}
@@ -83,33 +82,67 @@ space of ordinary $K$-derivations carrying $A_j$ into $A_{j-k}$,
 with $A_i=0$ for $i<0$. Write $\Der_{<0}(A)$ for the sum of these
 spaces.
 
-\begin{theorem}\label{thm:five}
-If $n\le5$, then $\Der_{<0}(A)=0$.
+Call $x_i$ \emph{lower} if $w_i<W$. The number
+$\ell=\#\{i:w_i<W\}$ counts generators with multiplicity.
+A homogeneous coordinate system means polynomial
+coordinates of the prescribed weights. Images of their residue
+classes are always measured in $A$.
+
+\begin{theorem}\label{thm:six}
+If $n\le6$, then $\Der_{<0}(A)=0$.
 \end{theorem}
+
+In a minimal presentation $n$ is the embedding dimension
+$\dim_K A_{>0}/(A_{>0})^2$. Eliminating linear terms as in
+Section~\ref{sec:minimal} therefore gives the same conclusion
+whenever the embedding dimension is at most six.
 
 \begin{theorem}\label{thm:max}
-For every $n\ge1$, if $\#\{i:w_i<W\}\le3$, then $\Der_{<0}(A)=0$.
+For every $n\ge1$, if $\ell\le4$, then $\Der_{<0}(A)=0$.
 \end{theorem}
+
+\begin{theorem}\label{thm:rank}
+Let $n\ge1$, $k>0$ and $\ell\le5$. If $D\in\Der_{-k}(A)$ satisfies
+\[
+                  \dim_K\langle Dx_i:w_i=W\rangle\le1
+\]
+in some homogeneous coordinate system, then $D=0$.
+\end{theorem}
+
+Theorems~\ref{thm:max} and~\ref{thm:rank} imply
+Theorem~\ref{thm:six} immediately. When $n\le6$ and $\ell=5$,
+there is just one generator of maximal weight. For repeated
+maxima the hypothesis of Theorem~\ref{thm:rank} permits a
+constant linear change among those generators making all but
+one fixed. For example, it holds in degree $-k$ whenever
+$\dim_K A_{W-k}\le1$.
 
 \begin{theorem}\label{thm:degree}
-Let $n\ge2$ and $k>0$. If $e_2>W-k$, then $\Der_{-k}(A)=0$.
-In particular, $e_2\ge W$ implies $\Der_{<0}(A)=0$.
+Let $n\ge3$ and $k>0$. If $e_3>W-k$, then $\Der_{-k}(A)=0$.
+In particular, $e_3\ge W$ implies $\Der_{<0}(A)=0$.
 \end{theorem}
 
-The first two results impose no further restriction on the relation
-degrees. The second counts variables with multiplicity. For example,
-it allows $(1,2,5,W,\ldots,W)$ with $W>5$ repeated arbitrarily often.
-The third allows one equation of arbitrarily small positive degree.
-Its use of the second degree reflects the fact that a negative lift
-annihilates the first equation identically.
+There is no restriction on the first two degrees in this theorem.
+We first establish the criterion $e_2>W-k$ for $n\ge2$ in
+Proposition~\ref{prop:second}. A negative polynomial lift kills
+$f_1$ identically. Its action on $R/(f_1)$ fixes $f_2$, but it may
+vanish on every reduced component of $R/(f_1,f_2)$. Controlling
+this loss is the main issue in passing from $e_2$ to $e_3$.
 
 \begin{corollary}\label{cor:serre}
 Let $F\longrightarrow E\longrightarrow B$ be an orientable fibration
 with positively elliptic fiber $F$. If
 \[
-                 \dim_{\Q}(\pi_{\mathrm{even}}(F)\otimes\Q)\le5,
+                \dim_{\Q}(\pi_{\mathrm{even}}(F)\otimes\Q)\le6,
 \]
-then the rational Serre spectral sequence collapses at $E_2$.
+the rational Serre spectral sequence collapses at $E_2$.
+In arbitrary rank use half the cohomological degrees of the
+even generators and odd generator differentials in a pure
+minimal model. Collapse follows if $\ell\le4$, or if for every
+$k>0$ each derivation of degree $-k$ on the cohomology algebra
+satisfies the hypotheses of Theorem~\ref{thm:rank}
+or~\ref{thm:degree}.
+In particular $e_3\ge W$ suffices when $n\ge3$.
 \end{corollary}
 
 \begin{proof}
@@ -122,8 +155,9 @@ the quotient is $\Q$. Otherwise take $w_i=\deg(x_i)/2$ and
 $e_i=\deg(dy_i)/2$, ordering the latter increasingly.
 Odd shifts vanish on this evenly graded cohomology, and a shift
 $-2k$ becomes an ordinary shift $-k$ in the halved grading.
-Theorem~\ref{thm:five} therefore gives the vanishing required by
-Meier~\cite[Theorem~A]{Meier}, see also~\cite[Chapter~39]{FHT}.
+Theorems~\ref{thm:six}--\ref{thm:degree} therefore give the
+vanishing required by Meier~\cite[Theorem~A]{Meier}, see
+also~\cite[Chapter~39]{FHT}.
 For the implication used here, orientability identifies $E_2$
 with $H^*(B;\Q)\otimes H^*(F;\Q)$. A first nonzero $d_r$ would
 vanish on base classes and have a nonzero component on the fiber
@@ -131,13 +165,6 @@ classes along some linear functional on $H^r(B;\Q)$. By the
 product rule and evenness of the fiber classes this component
 would be a derivation of degree $1-r<0$, a contradiction.
 \end{proof}
-
-The same proof gives collapse in arbitrary rank if at most three
-even generators of the model have degree below the largest even
-generator degree, or if the second smallest degree of an odd
-generator differential is at least that largest even degree.
-The shift-specific conclusion of Theorem~\ref{thm:degree} applies
-separately to each possible even shift.
 
 \subsection*{Relation to earlier work}
 
@@ -190,9 +217,9 @@ if every equation has degree greater than $(m-1)(w_1w_2)^{n-1}$,
 or greater than $(m-1)w_1w_2$ when the weights are pairwise coprime.
 Their Theorem~4.1 uses an auxiliary weighting to descend through the
 degrees of the equations. Their results allow excess equations
-$m>n$. For $m=n$, Theorem~\ref{thm:degree} gives a linear bound
-independent of $n$ which retains the shift, puts no extra condition
-on $e_1$ and allows arbitrary common divisors of the weights.
+$m>n$. For $m=n\ge3$, Theorem~\ref{thm:degree} gives a linear
+bound independent of $n$, retains the shift, allows arbitrary
+common divisors and puts no further condition on $e_1,e_2$.
 
 The elementary polynomial-orbit estimate also applies to excess
 equations. The descent $h_\ell\le h_i+L-k$ of
@@ -210,7 +237,7 @@ moduli-algebra theorem for isolated complex weighted homogeneous
 hypersurface singularities. The weighted Euler identity puts the
 potential in the gradient ideal.
 
-Here is how Theorem~\ref{thm:degree} recovers this case. Write $d$
+Here is how Proposition~\ref{prop:second} recovers this case. Write $d$
 for the degree of the potential and assume the Jacobian algebra
 is nonzero. A variable $x$ of weight greater than $d/2$ must enter
 a quadratic term $xy$. Indeed some partial derivative contains a
@@ -225,7 +252,7 @@ preserve the graded Jacobian algebra by the chain rule. After
 removing the quadratic variables we have $d\ge2W$ for the remaining
 weights, and the relation degrees are $d-w_i\ge W$ up to ordering.
 The cases of zero or one remaining variable are immediate.
-Theorem~\ref{thm:degree} needs no potential.
+Proposition~\ref{prop:second} needs no potential.
 
 Ma~\cite[Lemma~4.1]{Ma} uses polynomial orbits and weighted leading
 coefficients on a finitely generated positively graded complex
@@ -241,36 +268,56 @@ coefficients of the flow in the specialization argument.
 Two claims of Aleksandrov should be distinguished. Chen, Yau and
 Zuo~\cite[p.~2494]{CYZ} mention a claim in~\cite{Aleksandrov94}
 for three and four variables without verifying or using it. We do
-not assess that claim here. Theorem~\ref{thm:five} gives an
-independent, self-contained proof for $n\le5$. Concerning the
+not assess that claim here. Theorem~\ref{thm:six} gives an
+independent proof for $n\le6$. Concerning the
 separate general claim in~\cite{Aleksandrov26}, Chen, Liu, Yau and
 Zuo~\cite[p.~3, footnote~1]{CLYZ} identify a gap in the preservation
 of dimension zero under contraction and extension. For example,
 contracting $(x^2,y^2)$ to $K[x]$ and extending back to $K[x,y]$
 leaves only $(x^2)$. We establish finiteness at each reduction below.
 
-\subsection*{Outline of the proof}
+\subsection*{Structure of the argument}
 
-Section~\ref{sec:algebra} develops the complete-intersection
-pairing, including a determinant identity for triangular derivations
-of positive shift, and reduces to an irreducible first equation.
-Section~\ref{sec:flow} proves Theorem~\ref{thm:degree} by dividing
-the flow by fractional powers of successive parameters. The strict
-degree inequality ensures that the next parameter is still fixed.
-Sections~\ref{sec:fixed} and~\ref{sec:lower} filter fixed coefficient
-rings, including their nilpotents, and descend a primitive invariant
-coordinate to prove Theorem~\ref{thm:max}.
+We use two features of a finite complete intersection. The
+equations give independent parameters before taking the quotient,
+and multiplication gives a perfect pairing afterwards.
+Sections~\ref{sec:algebra}--\ref{sec:flow} combine the first
+feature with the polynomial flow of a lift. Dividing \emph{all}
+iterates by fractional powers of a parameter preserves some motion
+on a component. Successive division proves the second-degree
+criterion. Sections~\ref{sec:fixed}--\ref{sec:lower} retain
+nilpotent layers of a fixed coefficient ring and settle up to
+three lower variables.
 
-Section~\ref{sec:five} reduces the five-variable problem to two
-translations over a fixed polynomial ring in two variables. On an
-invariant affine line the second equation restricts to a rational
-function $H$. Zeros of $H$ must force the velocities to vanish
-with their full multiplicities. Section~\ref{sec:mult} proves this
-over truncated parameter rings. Clearing denominators can raise the
-shift above zero, which accounts for the pairing argument in
-Section~\ref{sec:algebra}. Section~\ref{sec:examples} gives examples,
-examines the boundary of the degree inequality and describes the
-finite calculations.
+Sections~\ref{sec:five}--\ref{sec:mult} give a direct five-generator
+argument. Its distinctive case is a rational function on an
+invariant affine line. A truncated transverse parameter retains
+each zero with its full multiplicity. Clearing a pole can produce
+a positive shift, for which we need the determinant pairing of
+Section~\ref{sec:algebra}.
+
+Section~\ref{sec:split} separates the first parameter from the
+remaining ideal before division. In Section~\ref{sec:pencil} a
+pencil of fixed equations converts the resulting integral
+dependence into annihilation by partial derivatives. Duality over
+a common quotient lets us use one of these derivatives as a new
+equation. This proves Theorem~\ref{thm:degree}. In
+Section~\ref{sec:block} a presentation determinant supplies one
+missing equation on a block of variables, proving
+Theorem~\ref{thm:max}. Readers interested in the shortest route
+to the main results may go directly from Section~\ref{sec:lower}
+to Section~\ref{sec:split}. Theorem~\ref{thm:max} also gives the
+five-generator conclusion needed for the subsequent cuts.
+
+For five lower variables the essential substitution is
+$f_2=s^2$, $f_3=sv$ modulo $f_1$. The extra power of $s$ makes
+$v$ fixed after division. Section~\ref{sec:joint} derives two
+bounds from this substitution. One forces the first pair to be
+affine in the moving lower coordinates. The other controls poles
+when we solve the first equation. Sections~\ref{sec:cuts}
+and~\ref{sec:surface} use these bounds to replace the first
+equation while keeping all equations from the third onwards.
+Section~\ref{sec:examples} discusses the limits of the argument.
 
 \section{Algebraic preliminaries and minimality}\label{sec:algebra}
 
@@ -600,55 +647,80 @@ observation for both three and four variables.
 
 \subsection{Minimality}\label{sec:minimal}
 
-For each of the three classes separately, choose a counterexample
-of least length $\dim_K A$ and then least $n$, allowing all positive
-$k$. We may do the same for a smaller bound on the number of weights
-below $W$. The one-coordinate argument proves vanishing for $n\le2$
-since a least-weight variable is fixed. If an equation has a linear
-term, a linear change among variables of its weight puts it in the
-form $x_i+g$ with $g$ in lighter variables. Elimination preserves
-the graded quotient. Deleting a variable cannot increase the count
-below the maximum, even when the unique maximum disappears. For
-Theorem~\ref{thm:degree} the second degree can only increase and
-the maximum weight can only decrease. Thus in a minimal example
+We will argue by minimal counterexamples in several classes of
+presentations. The one-coordinate argument settles $n\le2$ since
+a least-weight generator is fixed. In each class we allow all
+positive $k$ and minimize
 \[
-                       f_i\in\m^2,\qquad \m=(x_1,\ldots,x_n).
+                         \mathcal E=\sum_{i=1}^n e_i
 \]
-We may change homogeneous coordinates and replace any equation by
-its difference with a homogeneous combination of the others of the
-same weight. These changes preserve the absence of linear terms.
+over algebraically closed fields of characteristic zero. The
+classes used below bound $n$, bound the number of lower variables,
+or require $e_j>W-k$ for $j=2$ or $3$ and $n\ge j$.
+We will also use the class of Theorem~\ref{thm:rank}. In that class
+choose the indicated coordinates and mark all but one of the top
+variables as fixed after the linear change described above.
+We keep their lifts zero. We need only preserve these zeros to
+retain the image condition while the top block is unchanged.
+
+An equation with a linear term can be solved for one variable
+occurring linearly. The other terms of the same weight consist of
+linear terms in the same block and a polynomial in lighter
+variables. Substitution identifies the graded quotients, retaining
+the other generators. It decreases $\mathcal E$, since the solved
+row is deleted and finiteness prevents any remaining row from
+becoming zero by Lemma~\ref{lem:finite}. The maximum cannot
+increase and the number below the maximum cannot increase.
+In a degree test the $j$th smallest relation degree cannot
+decrease, and if the new rank is below $j$ it is at most two.
+For Theorem~\ref{thm:rank}, deletion in a tied top block retains
+at most one moving top generator. Deleting a lower variable
+retains the whole block. If the sole maximum is deleted, at most
+five variables remain, a case settled before that induction.
+Thus whenever we make this reduction a minimal example has
+\[
+                    f_i\in\m^2,\qquad \m=(x_1,\ldots,x_n).
+\]
+Homogeneous changes of coordinates and invertible homogeneous
+row operations preserve this property and $\mathcal E$. In the
+marked case we change lower coordinates without changing the
+marked variables.
 
 \begin{lemma}[Fixed factors]\label{lem:factor}
-In a minimal counterexample a relation $PQ$ with both factors of
-positive weight and $DP=0$ is impossible whenever replacing it
-by either factor preserves the class. In particular $f_1$ is
+In a minimal example, a relation $PQ$ with both factors of
+positive weight and $DP=0$ is impossible if the two replacements
+by factors below stay in the class. In particular $f_1$ is
 irreducible.
 \end{lemma}
 
 \begin{proof}
-Let $J$ be the ideal of the other equations. Both $(J,Q)$ and
-$(J,P)$ give finite quotients of strictly smaller length by
-Lemma~\ref{lem:parameters}. From $P DQ\in(J,PQ)$ cancel $P$ modulo
-$J$ by regularity. Hence $D$ descends to $R/(J,Q)$ and vanishes
-there by minimality. Taking homogeneous representatives gives a
-field $E$ of degree $-k-|Q|$ with $Dx_i\equiv QEx_i\pmod{(J,PQ)}$
-for every $i$. This congruence extends to all polynomials.
-For $g\in J$ and also for $g=P$, it gives $QEg\in(J,PQ)$.
-Cancel $Q$ modulo $J$ to get $Eg\in(J,P)$. The more negative
-degree is allowed, since increasing $k$ only weakens the hypothesis
-of Theorem~\ref{thm:degree}. Minimality gives zero action on
-$R/(J,P)$, whence $QEx_i\in(J,PQ)$ for every $i$, a contradiction.
+Let $J$ consist of the other equations. Both $(J,Q)$ and $(J,P)$
+give finite quotients and strictly decrease $\mathcal E$.
+From $P DQ\in(J,PQ)$ cancel $P$ modulo $J$ by regularity.
+Thus $D$ descends to $R/(J,Q)$ and acts there by zero by
+minimality. Taking homogeneous representatives gives a field $E$
+of degree $-k-|Q|$ with
+\[
+                   Dx_i\equiv QEx_i\pmod{(J,PQ)}.
+\]
+Choose $Ex_i=0$ whenever $Dx_i=0$ as a polynomial, in particular
+on all marked coordinates. The congruence extends to every
+polynomial by Leibniz's rule. For $g\in J$ and also for $g=P$,
+we have $QEg\in(J,PQ)$. Cancelling $Q$ modulo $J$ gives
+$Eg\in(J,P)$. Minimality on this second quotient gives
+$QEx_i\in(J,PQ)$ for every $i$, a contradiction.
 
 By~\eqref{eq:flag}, $Df_1=0$. The polynomial flow
 $\exp(vD)g=\sum_{p\ge0}v^pD^pg/p!$ is multiplicative by the
-iterated Leibniz formula. Its degree in $v$ is additive on nonzero
-products in the domain $R$. Thus each factor of $f_1$ is invariant.
-Replacing a least-degree equation by a proper factor leaves the
-second degree unchanged, including when $e_1=e_2$. The preceding
-argument proves irreducibility.
+iterated Leibniz formula. Its degree in $v$ is additive on
+nonzero products in the domain $R$. Thus each factor of $f_1$
+is invariant. Replacing a least-degree equation by a proper
+factor leaves every later degree unchanged even in a tie,
+and increasing $k$ preserves the degree tests. This proves
+irreducibility.
 \end{proof}
 
-\section{Fractional-power specialization and Theorem~\ref{thm:degree}}\label{sec:flow}
+\section{Fractional-power specialization}\label{sec:flow}
 
 On the quadric $X^2=TY$ consider the field
 $ET=0$, $EX=T$, $EY=2X$. Its action vanishes on the reduced fiber
@@ -661,8 +733,10 @@ coefficients of the polynomial flow.
 
 \subsection{Orders and survival on a component}
 
-Let $T=K[t_j,\ldots,t_n]$ with $|t_i|=e_i$, and let $J$ be the
-ideal of a nonempty subset of the parameters. For a polynomial
+Let $T=K[\mathbf v,t_j,\ldots,t_n]$ with $|t_i|=e_i$.
+Here $\mathbf v$ is a possibly empty list of additional
+independent parameters of nonnegative rational weights. Let
+$J$ be the ideal of a nonempty subset of the parameters. For a polynomial
 let $v_J$ be the minimum total exponent in the selected parameters.
 It is additive on products by taking lowest parts over the domain
 of the other parameters. For a nonzero integral element $b$ in a
@@ -732,7 +806,7 @@ injectively.
 \begin{proof}
 The case $b=0$ in (i) is immediate. Substitute $s^{A_0}Z$ in $P_b$
 and divide by $s^{A_0m}$. The coefficients $c_a/s^{A_0a}$ are
-in $K[s,t_{j+1},\ldots,t_n]$ by the single-parameter order bound.
+in $K[\mathbf v,s,t_{j+1},\ldots,t_n]$ by the single-parameter order bound.
 This ring is finite over $T$, giving integrality. Give $s$ cost
 $1/B_0$ and retain the other parameter costs from $J$. Each new
 coefficient has cost at least $a(c-\rho)$. At $s=0$ this proves
@@ -760,7 +834,7 @@ No automorphism of the ambient field fixing $b$ is needed.
 
 In the subring $T[u]=T[Z]/(Q)$, localize at $T\setminus(t_j)$
 and reduce modulo $t_j$. The result is the polynomial quotient
-by $\overline Q$ over $K(t_{j+1},\ldots,t_n)$, by monic division.
+by $\overline Q$ over $K(\mathbf v,t_{j+1},\ldots,t_n)$, by monic division.
 Some irreducible factor of $\overline Q$ differs from $Z$ and
 selects a prime avoiding $u$. Lift the corresponding prime of
 $T[u]$ to the given finite domain by integrality. Indeed, localize
@@ -800,7 +874,7 @@ since it kills $s$.
 A prime over $(t_j)$ is minimal over $t_jC$. Indeed a smaller prime
 containing $t_j$ would still contract to $(t_j)$, and both would
 give primes of the finite-dimensional generic fiber over
-$K(t_{j+1},\ldots,t_n)$, where all primes are maximal.
+$K(\mathbf v,t_{j+1},\ldots,t_n)$, where all primes are maximal.
 There are only finitely many minimal primes over $t_jC$.
 For clarity, the ring is Noetherian by module finiteness and the
 leading monomial argument of Lemma~\ref{lem:finite}. If some ideal
@@ -820,7 +894,7 @@ under $E$, respectively.
 \subsection{Successive specialization}
 
 \begin{proposition}\label{prop:flow}
-Let $C$ be a finite graded domain over $T=K[t_j,\ldots,t_n]$
+Let $C$ be a finite graded domain over $T=K[\mathbf v,t_j,\ldots,t_n]$
 containing homogeneous images of the original $x_l$ such that
 $t_i=f_i(x)$ for $i\ge j$. The images may be zero and need not
 generate $C$. There is no nonzero homogeneous locally nilpotent
@@ -828,7 +902,7 @@ derivation $E$ of degree $-d$, $d>0$, satisfying for some
 $0<\alpha\le1$
 \begin{equation}\label{eq:budget}
  \begin{aligned}
- Et_j&=0,\qquad W-d<\alpha e_j,\\
+ E\mathbf v&=0,\quad Et_j=0,\qquad W-d<\alpha e_j,\\
  \nu_{(t_j,\ldots,t_{i-1})}(Et_i)&\ge\alpha\qquad (i>j).
  \end{aligned}
 \end{equation}
@@ -839,7 +913,8 @@ A derivation killing all the parameters kills their fraction field
 and hence $\Frac C$, a finite separable extension. Indeed,
 differentiating a minimal polynomial then gives its nonzero
 derivative times the image of the element equal to zero. This
-settles $j=n$ and shows in every case that some $Ex_l\ne0$.
+settles $j=n$ and shows in every case that some $Ex_l\ne0$ since
+fixing all coordinates would fix all $t_i$ as well as $\mathbf v$.
 
 Choose a finite list $\mathcal B$ of homogeneous algebra generators
 of $C$ including the coordinate images and the parameters. Put
@@ -874,14 +949,14 @@ with numerator $pA_0$ supplies a prime $\mathfrak p$ of $C_1$ over
 $(t_j)$ avoiding $b_p$. By Lemma~\ref{lem:component} the prime is
 homogeneous and stable under $\widetilde E$. Thus
 \[
- C'=C_1/\mathfrak p,\qquad T'=K[t_{j+1},\ldots,t_n]
+ C'=C_1/\mathfrak p,\qquad T'=K[\mathbf v,t_{j+1},\ldots,t_n]
 \]
 give a finite graded domain over $T'$, with injectivity following
 from $\mathfrak p\cap T=(t_j)$. The induced field $E'$ is nonzero
 because $b_p=\widetilde E b_{p-1}$ survives. In particular it must
-move an original coordinate. Otherwise it would kill every remaining
+move an original coordinate. Otherwise, since $\mathbf v$ remains fixed, it would kill every remaining
 $t_i=f_i(x)$, and $\Frac(C_1/\mathfrak p)$ is finite separable over
-$K(t_{j+1},\ldots,t_n)$. The extra generators cannot support such
+$K(\mathbf v,t_{j+1},\ldots,t_n)$. The extra generators cannot support such
 an action alone.
 
 For $i>j$, inclusion of $t_i$ in $\mathcal B$ gives
@@ -899,7 +974,11 @@ This reproduces~\eqref{eq:budget} with one fewer parameter.
 Iterating reaches the impossible one-parameter case.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+\begin{proposition}[The second relation degree]\label{prop:second}
+For $n\ge2$ and $k>0$, if $e_2>W-k$, then $\Der_{-k}(A)=0$.
+\end{proposition}
+
+\begin{proof}
 Choose a minimal counterexample. By Lemmas~\ref{lem:factor}
 and~\ref{lem:parameters}, $C=R/(f_1)$ is a domain finite free
 over $T=K[t_2,\ldots,t_n]$, where $t_i=f_i(x)$. The lift $D$
@@ -1088,10 +1167,9 @@ Proposition~\ref{prop:fixed} to the enlarged fixed ring even if
 $|v|$ exceeds the original maximum. The variable $v$ is among
 those eliminated in that proposition.
 
-\section{At most three lower variables and Theorem~\ref{thm:max}}\label{sec:lower}
+\section{At most three lower variables}\label{sec:lower}
 
-Call a variable \emph{lower} if its weight is strictly less than
-$W$. We first isolate a reduction that will also be used with four
+We first isolate a reduction that will also be used with four
 lower variables.
 
 \begin{lemma}\label{lem:singlelower}
@@ -1110,9 +1188,14 @@ therefore its constant coefficient in $z$. This gives the required
 homogeneous replacement.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:max}]
+\begin{proposition}\label{prop:threebelow}
+If at most three variables have weight strictly below $W$,
+then $\Der_{<0}(A)=0$. In particular this holds for $n\le4$.
+\end{proposition}
+
+\begin{proof}
 First consider the class with at most two lower variables and take
-a minimal counterexample. By Theorem~\ref{thm:degree} we may assume
+a minimal counterexample. By Proposition~\ref{prop:second} we may assume
 $e_2\le W-k<W$. The first two equations use only the lower variables
 and are regular in that ring. Thus there must be at least two lower
 variables. If there are exactly two, they give a finite quotient
@@ -1173,13 +1256,15 @@ variables of weight $W$. This is the case of at most two lower
 variables, completing the proof.
 \end{proof}
 
-In particular Theorem~\ref{thm:five} holds for $n\le4$, since
-there is at least one variable of maximal weight.
-
 \section{Reduction in five variables}\label{sec:five}
 
-Take a minimal counterexample to Theorem~\ref{thm:five}.
-Theorems~\ref{thm:degree} and~\ref{thm:max} leave exactly five
+\begin{proposition}\label{prop:five}
+For $n\le5$ we have $\Der_{<0}(A)=0$.
+\end{proposition}
+
+We give a direct proof here and in Section~\ref{sec:mult}.
+Take a minimal counterexample with $n\le5$.
+Propositions~\ref{prop:second} and~\ref{prop:threebelow} leave exactly five
 variables, four lower and one of weight $W$, denoted by $u$.
 We have $e_2\le W-k<W$. Choose homogeneous polynomial coordinates
 with as few moving lower coordinates as possible, always lifting
@@ -1411,7 +1496,7 @@ that $a$ vanishes at the zeros of $N$ would only give divisibility
 by the product of the distinct prime factors. The next section
 retains every multiplicity.
 
-\section{Full-multiplicity descent and Theorem~\ref{thm:five}}\label{sec:mult}
+\section{Descent with full multiplicities}\label{sec:mult}
 
 Retain the notation of Proposition~\ref{prop:affine}. Fix an
 irreducible factor $\ell$ of $N$ of multiplicity $h$. We follow
@@ -1575,7 +1660,7 @@ as it is a quotient of $\mathcal A_0$, and the family is free over
 $B$ by Lemma~\ref{lem:free}. The unscaled identities~\eqref{eq:flag}
 give a derivation on the family of degree $-k$. Any first nonzero
 level would give a nonzero negative derivation on a three-variable
-complete intersection, contrary to Theorem~\ref{thm:max}. But if
+complete intersection, contrary to Proposition~\ref{prop:threebelow}. But if
 $c_z\ne0$ the unscaled level-$i$ image $c_z s^{Y-k}$ survives on
 the graph by $Y-k<e_3$. If $c_z=0$, the polynomial identity
 $\widehat Dt=(\partial_z R)\widehat Dz$ forces $c_t=0$ as well.
@@ -1761,7 +1846,7 @@ polynomial of degree $m$ times any nonzero polynomial has degree
 at least $m$ even over $k_0[s]/(s^q)$. This contradicts stability.
 \end{proof}
 
-\begin{proof}[Completion of the proof of Theorem~\ref{thm:five}]
+\begin{proof}[Completion of the proof of Proposition~\ref{prop:five}]
 The three forms of the special first equation and
 Lemmas~\ref{lem:finalorbit} and~\ref{lem:short} exhaust the
 possibilities raised by Lemma~\ref{lem:firstlayer}. Consequently
@@ -1772,7 +1857,1029 @@ $N\mid a$. This contradicts $a\ne0$ and
 $|a|=Y-k<e_2\le |N|$, completing the proof.
 \end{proof}
 
-\section{Examples, boundaries and scope of the calculations}\label{sec:examples}
+\section{Retaining the full order after one division}\label{sec:split}
+
+In the algebraic arguments from here on we work over an
+algebraically closed field of characteristic zero, except where
+we specify a different field. The conclusions descend as in
+Section~\ref{sec:algebra}.
+
+In Proposition~\ref{prop:flow} the lower bound on the remaining
+orders drops from $\alpha$ to $\alpha-\lambda$. At the first
+division the ordered polynomial identities contain more information.
+For example, if $b^2=TU^2$ and $T=s^2$, then $b/s$ has order one
+at $U$. In contrast, $b^2=TU$ gives joint order one at $(T,U)$
+but leaves order only $1/2$ at $U$ after division. We isolate
+the use of actual ideal membership that permits the stronger
+conclusion. Put $L=W-k$.
+
+\subsection{Components and polynomial parameters}
+
+\begin{lemma}\label{lem:dominance}
+Let $C$ be a graded algebra finite free of positive rank over a
+polynomial parameter ring $T$. Every minimal prime of $C$ meets
+$T$ in zero. Over an algebraically closed ground field it is
+homogeneous and stable under every locally nilpotent derivation
+of $C$. An element $b$ outside all these primes is regular on $C$.
+If $T=K[t]$, then $C/(b)$ is finite-dimensional over $K$.
+\end{lemma}
+
+\begin{proof}
+The minimal primes are finite in number and their intersection
+is the nilradical. Indeed an element with no zero power can be
+inverted in a nonzero ring, and contracting a maximal ideal
+gives a prime avoiding that element. If $0\ne p\in T$ belonged
+to a minimal prime, multiply it by a product of elements, one
+from each other minimal prime and outside the given prime.
+The product of the chosen elements is not nilpotent, but its
+product with $p$ is nilpotent, contradicting freeness. The
+empty product is $1$. The finite permutation argument in
+Lemma~\ref{lem:component}, now for the zero ideal, gives
+homogeneity and stability.
+
+After inverting $T\setminus\{0\}$ we have a finite algebra
+over a field, so every prime is maximal. They correspond exactly
+to the minimal primes just considered. In fact any prime
+surviving localization contains a minimal prime, which also
+survives, and their localizations must agree. An element avoiding
+these primes becomes a unit. It was regular before localization
+by freeness. Clearing denominators in its inverse puts a nonzero
+element of $T$ in the ideal it generates, giving finiteness of
+the quotient for $T=K[t]$.
+\end{proof}
+
+We record two elementary tools for later choices of parameters.
+The normalization argument in Lemma~\ref{lem:filtration} applies
+to any nonzero finitely generated positively graded algebra with
+degree-zero part $K$. Taking equal-weight powers of generators
+and repeatedly making a relation monic gives a polynomial
+subalgebra over which the given ring is finite. The number of
+parameters is the pole order of the Hilbert series at $1$, by
+the same upper and lower bounds. With generators of weight one
+we may take linear parameters. For a quotient of a polynomial
+ring by a homogeneous regular sequence, adjoining these
+parameters gives a finite square list, so the quotient is free
+over them by Lemma~\ref{lem:parameters}.
+
+In particular on a curve obtained by omitting a single equation
+from a finite square list, the omitted equation is a free
+parameter. To replace it, it suffices to choose a homogeneous
+element avoiding each generic prime of the curve. If a
+finite-dimensional space of candidates has some member outside
+each such prime, one member avoids them simultaneously.
+The bad choices lie in finitely many proper linear subspaces.
+The same holds for affine families, with proper affine subspaces
+or empty sets. A product of nonzero affine linear polynomials
+vanishing on the nonempty bad subspaces cannot vanish everywhere
+over the infinite field $K$.
+
+\subsection{Splitting off a parameter}
+
+\begin{lemma}[Full remaining order]\label{lem:split}
+Let $C$ be a finite graded domain over the polynomial ring
+\[
+             T=K[s,v_1,\ldots,v_m,t_j,\ldots,t_n],\quad j\le n,
+\]
+with $|s|>0$, $|v_l|\ge0$, and $t_i=f_i(x)$ in nondecreasing
+degrees $e_i$ for $i\ge j$. The coordinate images have weights
+at most $W$. Suppose a homogeneous locally nilpotent derivation
+$D$ of degree $-k<0$ satisfies
+\[
+ Ds=0,\qquad Dv_l\in sC,\qquad
+ Dt_i\in(s,t_j,\ldots,t_{i-1})C\quad (i\ge j).
+\]
+If $D\ne0$, take the minimum $\lambda$ of
+$\nu_{(s)}(D^p b)/p$ for nonzero positive iterates of a finite
+homogeneous generating list containing all coordinates and
+parameters. Then
+\[
+                  \lambda<1\quad\Longrightarrow\quad
+                  e_j\le W-k-\lambda |s|.
+\]
+In particular if $e_j>L$, then $\nu_{(s)}(D^p x_l)\ge p$
+for every $l$ and $p\ge1$, also when $D=0$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda=A_0/B_0<1$. Use the construction of
+Proposition~\ref{prop:flow} through its survival step with
+$r^{B_0}=s$. That step uses only the minimum, the equality
+$Ds=0$ and the component lemmas. Even though $v_l$ need not
+yet be fixed, the root and all $r^{-pA_0}D^p b$ are integral,
+$E=r^{-A_0}D$ preserves the enlarged algebra, and some divided
+iterate survives as an image on a homogeneous stable prime
+over $(s)$. The resulting domain contains
+$K[v_1,\ldots,v_m,t_j,\ldots,t_n]$ and is finite over it.
+The induced field fixes each $v_l$ since $B_0-A_0>0$.
+
+Write $Dt_i=sM_i+b_i$ with
+$b_i\in(t_j,\ldots,t_{i-1})C$. The first term after division
+vanishes at $r=0$, so $Et_j$ vanishes there. For $i>j$ put
+\[
+ P=K[r,v_1,\ldots,v_m,t_j,\ldots,t_n],\qquad
+ J=(t_j,\ldots,t_{i-1})P .
+\]
+This is a polynomial ring since $r^{B_0}=s$ replaces one
+independent variable. On a finite $P$-generating list of $C[r]$,
+multiplication by $b_i$ has a representing matrix with entries
+in $J$. The adjugate argument gives a monic equation with
+coefficient in $J^a$ in position $a$. By
+Lemma~\ref{lem:cost} this holds for the minimal polynomial over
+$\Frac P$.
+
+Now $b_i/r^{A_0}=Et_i-r^{B_0-A_0}M_i$ is integral over $P$.
+Over the \emph{same} field $\Frac P$ its minimal polynomial
+is obtained by dividing the coefficients just found by
+$r^{aA_0}$. They belong to $P$ by integrality and to $J^a$
+by monomial comparison, since $r$ is independent of the
+variables of $J$. Setting $r=0$ therefore gives a monic
+equation with the full remaining order one. If
+$e_j>W-k-\lambda |s|$, Proposition~\ref{prop:flow} with
+$\alpha=1$, $d=k+\lambda |s|$ and fixed parameters $v_l$ rules
+out the surviving field.
+\end{proof}
+
+Two applications explain where domains enter. On the quotient by
+any prefix of the equations, each minimal component is a domain
+finite over the remaining parameters by
+Lemma~\ref{lem:dominance}, and inherits~\eqref{eq:flag}. If the
+first remaining degree exceeds $L$, Proposition~\ref{prop:flow}
+with $\alpha=1$ kills the field on every component. The required
+orders follow from the finite generating list argument above.
+Thus the velocities in the prefix quotient are nilpotent.
+
+If instead the \emph{second} remaining degree exceeds $L$, use
+the first remaining parameter as $s$ in Lemma~\ref{lem:split},
+with no $v_l$. On each component every velocity $a$ satisfies
+\begin{equation}\label{eq:integral}
+                      a/s\ \text{is integral over the component}.
+\end{equation}
+Indeed the coefficient in position $i$ of its minimal polynomial
+is divisible by $s^i$. This also proves that any velocity of
+weight less than $|s|$ vanishes on the component. The argument
+uses the ordering of the degrees \emph{after} $s$ only, provided
+$s$ is fixed and the remaining ordered identities hold.
+
+\section{A moving pencil and the third relation degree}\label{sec:pencil}
+
+For $e_3>L$ the test~\eqref{eq:integral} on the first
+hypersurface need not give ordinary divisibility. For instance
+$yv/u$ on $u^3=yv^2$ has square $yu$ but is not regular
+at the origin. The key is to vary the hypersurface, so that
+one of its partial derivatives is a multiple of the other
+equation. We first explain why a partial derivative killing
+the velocities can be useful.
+
+\subsection{Transfer through a common quotient}
+
+\begin{lemma}\label{lem:common}
+Let $A_i=R/I_i$ for $i=0,1$ be two finite homogeneous complete
+intersections in the same weighted ring, with top weights $N_i$.
+There is a graded $R$-linear isomorphism of degree $N_1-N_0$
+\begin{equation}\label{eq:common}
+ \Phi:\operatorname{Ann}_{A_0}(I_1)
+          \longrightarrow\operatorname{Ann}_{A_1}(I_0).
+\end{equation}
+Suppose a derivation on $A_0$ has velocities $a_l$ annihilated
+by $I_1$. If for every defining equation $q$ of $A_1$ we have
+$\sum_l a_l\partial_lq=0$ in $A_0$, then $x_l\mapsto\Phi(a_l)$
+defines a derivation on $A_1$. It retains every zero and every
+nonzero image, and its degree changes by $N_1-N_0$.
+\end{lemma}
+
+\begin{proof}
+Choose top functionals $\lambda_i$ as in
+Lemma~\ref{lem:parameters}. On either side identify $a$ with the
+functional $g\mapsto\lambda_i(ag)$ on $R/(I_0+I_1)$. This is
+well defined by annihilation and injective by perfection.
+Conversely any functional on the common quotient pulls back to
+$A_i$, where it has a unique representing element $a$.
+For $q$ in the opposite ideal, $aq$ pairs to zero with all
+elements, so $aq=0$. The identifications with the full dual
+are $R$-linear for multiplication on the input, and a class
+of weight $b$ on side $i$ pairs in weight $N_i-b$. This gives
+the indicated shift. Applying $\Phi$ to each gradient identity
+gives the corresponding identity in $A_1$, proving descent.
+\end{proof}
+
+We will use two types of new row. A polynomial in $I_0$ satisfies
+the gradient identity by stability. A polynomial in fixed
+variables satisfies it term by term. The two ideals need not be
+comparable. It is important to check annihilation and the
+gradient identity separately.
+
+Another operation used below is to substitute
+\begin{equation}\label{eq:fixedroots}
+                 X_i=x_i^{|X_i|},\qquad |x_i|=1
+\end{equation}
+for any chosen fixed coordinates $X_i$, leaving the other
+variables unchanged. The polynomial extension is finite free on
+the monomials with exponents below the respective powers. Its
+basis contains $1$, so even after a quotient it detects nonzero
+classes. Extend the derivation by zero on the new variables.
+Finiteness, the ordered identities, regular sequences and the
+equation degrees are preserved. Length may increase, which is
+why the induction in Section~\ref{sec:minimal} uses $\mathcal E$.
+
+\subsection{The conductor of a hypersurface}
+
+\begin{lemma}\label{lem:conductor}
+Let $B=K[Y]/(H)$ be a polynomial hypersurface domain over
+a field of characteristic zero. If $\eta\in\Frac B$ is integral
+over $B$, then $\eta\,\partial_i H\in B$ for each coordinate.
+\end{lemma}
+
+\begin{proof}
+Choose a direction on which the highest ordinary homogeneous
+part of $H$ is nonzero. Use that direction as the last coordinate
+$z$ and normalize $H$ to be monic of degree $l$ in $z$ over
+the polynomial ring $B_0$ in the other coordinates. Write
+$E=\Frac B_0$ and let $\tau$ denote the trace from $\Frac B$ to
+$E$. This is the sum of evaluations at the $l$ distinct roots
+of $H$ over a splitting field, since polynomial remainders
+diagonalize multiplication there. The trace of an element
+integral over $B_0$ belongs to $B_0$. It is integral as a sum
+of integral elements, belongs to $E$, and $B_0$ is factorial.
+These observations apply to $z^j\eta$ by module finiteness.
+
+For $\deg_z h<l$, interpolation gives
+\[
+       h(z)=\sum_{H(\rho)=0}
+           h(\rho)\frac{H(z)}{(z-\rho)H_z(\rho)},\qquad
+       \tau(h/H_z)=[z^{l-1}]h .
+\]
+Represent $\eta H_z$ by $p\in E[z]$ of degree less than $l$.
+The coefficient of $z^{l-1}$ in the remainder of $z^j p$
+is $\tau(z^j\eta)\in B_0$. For $j=0,\ldots,l-1$ in turn this
+recovers the coefficients of $p$ from highest to lowest.
+The next coefficient occurs with multiplier one, earlier
+coefficients with multipliers in $B_0$ by monic division.
+Thus $\eta H_z\in B$. The admissible directions span the
+coordinate space, since a nonzero polynomial times a nonzero
+linear form cannot vanish everywhere over an infinite field.
+\end{proof}
+
+\begin{proposition}[The moving pencil]\label{prop:pencil}
+Suppose the first pair $F,G$ uses only fixed variables $x$
+of weight one, with at least three such variables. Let $Z$
+denote the other coordinates and suppose $e_3>W-k$. In
+$K[x,Z]/(F,G)$ the ideal $\mathcal V$ of the velocities satisfies
+\[
+ \mathcal V^2=0,\qquad
+ \mathcal V\,(\partial_iF,\partial_iG:i\text{ an }x\text{-index})=0 .
+\]
+The same identities hold in $K[x]/(F,G)$ for the ideal of all
+coefficients of the velocities as polynomials in $Z$.
+\end{proposition}
+
+\begin{proof}
+Put $S=K[x]/(F,G)$. As $F,G$ are regular, $S$ has a positive
+number of independent linear parameters over which it is free.
+Choose a linear form regular on $S$ and sharing no factor
+with $G$. To justify the choice even when there is just one
+parameter, the bad forms lie in the minimal primes of $S$
+or on the lines spanned by linear factors of $G$. The former
+are proper subspaces in degree one since no minimal prime
+contains a parameter, and avoidance suffices by
+Lemma~\ref{lem:dominance}. Take the $(e_2-e_1)$st power of this
+form as $c$, with $c=1$ in a tie.
+
+For an indeterminate $t$ of weight zero put
+\[
+                         H=G-tcF .
+\]
+Regularity implies $\gcd(F,G)=1$, so $H$ is primitive and
+linear in $t$, hence irreducible in $K[x,t]$. It remains
+irreducible over $K(t)$ by localization and positive $x$-degree.
+On the hypersurface over $K(t)$ each velocity $a$ satisfies
+\[
+                  a/F\ \text{integral over }K(t)[x,Z]/(H).
+\]
+Here are the details of the field issue. Over an algebraic
+closure of $K(t)$ take each irreducible factor $H_0$ of $H$.
+The list $H_0,F,f_3,\ldots,f_n$ is finite because its ideal
+contains the original one. The first two rows are fixed, so
+the ordered identities hold in this order, and on the domain
+modulo $H_0$ we may apply~\eqref{eq:integral} with $s=F$.
+The parameter $F$ is regular modulo $H$ and modulo each factor.
+Lift the resulting monic equations to polynomials and multiply
+them with the factor multiplicities. At $a/F$ the product
+vanishes modulo $H$ after inverting $F$, by divisibility by the
+product of the factors in the localized polynomial ring. Its
+coefficients before evaluation need no inverse of $F$. Only
+a finite algebraic extension is needed for these coefficients
+and identities. Transitivity of integrality now proves the
+assertion over $K(t)$.
+
+Specialize $Z$ on a scalar grid with more values in each
+variable than its degree in $a$. The denominator $F$ is
+independent of $Z$, so each value divided by $F$ is integral
+over $K(t)[x]/(H)$. Univariate interpolation successively in
+each variable proves the same for each coefficient divided
+by $F$. Let $a,b$ now be any two such coefficients.
+Both $a/F$ and $ab/F^2$ are integral over this last ring.
+
+Apply Lemma~\ref{lem:conductor} on the \emph{total}
+hypersurface $K[x,t]/(H)$, using $t$ as a coordinate too.
+An element integral after localization at $K[t]\setminus\{0\}$
+can first be multiplied by a common denominator of its monic
+coefficients to make it integral before localization. Apply
+the lemma and invert the denominator again. With $ab/F^2$
+and $H_t=-cF$ this gives $cab\in(F,G)$ over $K(t)$.
+With $a/F$ and the $x$-partials we get
+\[
+              a(\partial_iG-tc\,\partial_iF)\in(F,G)
+\]
+since the differentiated $c$ contributes a multiple of $F$.
+The ideal $(F,G)$ is defined over $K$. Comparing the coefficients
+of $1,t$ in $S\otimes_K K(t)$ and cancelling the regular
+element $c$ proves both assertions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degree}]
+Suppose there is a minimal counterexample. By
+Proposition~\ref{prop:second} we have $e_2\le W-k$.
+The first relation is irreducible by Lemma~\ref{lem:factor}.
+Apply Lemma~\ref{lem:split} on $R/(f_1)$ with $s=f_2$ and
+$j=3$. Every generator of weight $<e_2+k$ is fixed, since
+its velocity has weight $<e_2$ and hence is zero modulo $f_1$.
+Both first relations therefore involve only fixed variables.
+Choose as $X$ all fixed variables. If there are just two,
+Proposition~\ref{prop:fixed}(i) leaves equations of degrees
+at least $e_3>L$, and Proposition~\ref{prop:second} or the
+one-generator case gives a contradiction. Fewer than two are
+impossible by regularity.
+
+Take the roots~\eqref{eq:fixedroots} on $X$. The maximum
+weight $W'$ cannot increase. Write $F,G$ for the rooted pair
+and $\mathcal H=(f_3,\ldots,f_n)$ for the remaining rows.
+Proposition~\ref{prop:pencil} says that every partial of $F$
+annihilates every velocity. Thus $e_1>1$, since a nonzero
+constant partial would kill a nonzero class.
+On the curve $R'/(G,\mathcal H)$, where $R'$ is the rooted
+ring, $F$ is a free parameter. By Euler's identity
+$e_1F=\sum x_i\partial_iF$, at every minimal prime some partial
+of $F$ is outside it. The curve selection in
+Section~\ref{sec:split} gives a linear combination $P$ of these
+partials with $P,G,\mathcal H$ finite.
+
+Apply Lemma~\ref{lem:common} to the two rooted lists.
+Only $P$ is new, and it uses fixed variables. The top weight
+drops by one, so a nonzero derivation of degree $-k-1$ results.
+The third degree is still $e_3>W'-(k+1)$, whereas $\mathcal E$
+has decreased by one. This contradicts minimality and proves
+the theorem.
+\end{proof}
+
+\section{One missing equation on a block of variables}\label{sec:block}
+
+Suppose $r-1$ of the equations use only a block of $r$ variables.
+That block need not be fixed. Its quotient is a curve, so an
+additional stable equation on it would let us apply a vanishing
+theorem in $r$ variables. We obtain one from a presentation of
+the full quotient as a module over the curve.
+
+\begin{proposition}\label{prop:detblock}
+Split the variables into $X$ of size $r\ge1$ and $Z$ of size
+$m\ge1$. Assume that $D$ preserves $K[X]$ and the ideal there
+of $r-1$ defining equations in $K[X]$. Let $S$ be the quotient
+of $K[X]$ by these equations. There is a homogeneous $h\in S$
+of positive degree, regular on $S$, such that
+\[
+                 hA=0,\qquad Dh\in(h),\qquad \dim_K S/(h)<\infty.
+\]
+Consequently, if negative derivations vanish for finite complete
+intersections in $r$ variables, all $X$-images vanish in $A$.
+In that case a nonzero negative action on $A$ gives one on a
+finite complete intersection in $s,Z$ with $|s|=1$.
+\end{proposition}
+
+\begin{proof}
+Write $G$ for the $m+1$ remaining equations on $S[Z]$.
+Their Koszul complex resolves $A$ by regularity. Over $S$ it is
+graded free on monomials in $Z$ times exterior generators, with
+weights bounded below and finite multiplicity in each weight.
+Reduce modulo $S_+=S_{>0}$. On $K[Z]$ the specialized list
+has finite quotient, so its homology is finite-dimensional
+and concentrated in indices zero and one. Indeed the highest
+index $t$ satisfies $m+t\le m+1$ by the double complex argument
+of Lemma~\ref{lem:finite}, allowing zero specialized entries.
+
+To cancel the other terms, choose homogeneous vector-space
+bases after reduction consisting of boundaries, representatives
+of homology, and preimages of basis boundaries one degree lower.
+Lift them to the free modules over $S$, lifting the boundary
+vectors by the actual differentials of the lifted preimages.
+These are still bases. In each generator weight the scalar
+block is invertible and all remaining terms involve generators
+of strictly smaller weight. Inverting by descending weight
+therefore terminates on each vector. The preimages and their
+boundaries form a direct sum of contractible pairs. Quotient
+by this acyclic subcomplex. The homology is unchanged, and
+only the finite free modules on lifts of the two homology
+spaces remain. This gives an exact sequence
+\[
+        0\longrightarrow F_1\xrightarrow{B}F_0
+                      \longrightarrow A\longrightarrow0
+\]
+with entries of $B$ in $S_+$. The ranks agree since the
+difference of their shift polynomials is $H_A/H_S$, which
+vanishes at $1$ by the simple pole of $H_S$.
+
+The common rank $b$ is positive. Put $h=\det B$ in homogeneous
+bases. All determinant terms have the same weight, and the
+adjugate gives $hA=0$. Conversely if $aA=0$, lift the columns
+of $a\,1_{F_0}$ through $B$ to obtain $a^b\in(h)$ by taking
+determinants. Apply this to powers of the $X_i$ to get
+finiteness modulo $h$. Thus $h$ is nonzero, has positive
+degree and is regular by Lemma~\ref{lem:finite}.
+
+Lift the derivatives of the images of the basis of $F_0$ to
+columns of a matrix $P$. Applying $D$ to coefficients and
+adding $P$ gives an operation compatible with the action on
+$A$. Hence for a matrix $Q$ we have
+\[
+                     DB+PB=BQ .
+\]
+Differentiating the determinant, by columns for $BQ$ and rows
+for $PB$, gives $Dh=(\tr Q-\tr P)h$.
+The induced negative derivation on $S/(h)$ is zero under the
+stated vanishing hypothesis. Since $h$ kills $A$, the images
+of $X$ vanish in $A$. With zero lifts for them we can apply
+Proposition~\ref{prop:fixed}(ii) to the original $r-1$ equations.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:max}]
+Proposition~\ref{prop:threebelow} settles at most three lower
+variables. For exactly four we may assume $e_3\le W-k<W$
+by Theorem~\ref{thm:degree}. The first three equations therefore
+use only those four variables. Their ideal there is stable
+by~\eqref{eq:flag}, taking constant terms in the remaining
+variables. Triangularity preserves the lower polynomial ring.
+Proposition~\ref{prop:detblock} applies with $r=4$, since
+Proposition~\ref{prop:threebelow} includes all four-variable
+systems. It leaves at most one lower variable, again covered
+by that proposition.
+\end{proof}
+
+\subsection{Two missing equations and the relative Koszul complex}
+
+The determinant argument changes when two equations are missing.
+Consider the six-variable configuration with five lower variables,
+the first three rows on them and a single top variable $u$. Put
+$S=K[x_1,\ldots,x_5]/(f_1,f_2,f_3)$. Among the remaining rows
+having a pure power of $u$, choose one of least degree and scale
+it to a monic polynomial $P$ of $u$-degree $m$. Such a row
+exists by restriction to the $u$-axis. Write $Q,B$ for the
+other rows of weights $p,q$ and $V=S[u]/(P)$. Then $V$ is
+free over $S$ on $1,u,\ldots,u^{m-1}$. By regularity in this
+order the following is a free $S$-resolution, where $(-a)$
+raises generator weights by $a$.
+\[
+ 0\longrightarrow V(-p-q)
+ \xrightarrow{(-B,Q)^{\mathsf t}} V(-p)\oplus V(-q)
+ \xrightarrow{[Q\ \ B]} V\longrightarrow A\longrightarrow0 .
+\]
+Both matrices reduce to zero modulo $S_+$, since a pure
+$u$-power in either of the two rows has exponent at least $m$.
+Thus the resolution is minimal of ranks $m,2m,m$, with
+\[
+ H_A(v)/H_S(v)=(1+v^W+\cdots+v^{(m-1)W})(1-v^p)(1-v^q).
+\]
+Reordering here does not require stability of $(P)$.
+
+For an action preserving the lower prefix write $B_i$ for the
+differential in degree $i$. Lifting the action from $A$ as
+above gives $DB_1+P_0 B_1=B_1P_1$. Differentiate $B_1 B_2=0$
+to see that $DB_2+P_1B_2$ has columns in $\ker B_1$, so equals
+$B_2P_2$ by exactness. The ideal $\mathfrak f$ of maximal minors
+of $B_1$, the zeroth Fitting ideal, is stable by row and column
+differentiation. Adjugates give $\mathfrak f\subseteq
+\operatorname{Ann}_S A$. Conversely $aA=0$ implies
+$a^m\in\mathfrak f$ by lifting $a\,1_V$ through $B_1$ and
+expanding the determinant. The annihilator is stable by the
+product rule and both ideals have finite quotient.
+For $x^2,y^2,u^2$ over $K[x,y]$ the two ideals are respectively
+$(x^2,y^2)^2$ and $(x^2,y^2)$. The specialized Koszul complex
+on $0,0,u^2$ has homology dimensions $(2,4,2,0)$, by tensoring
+the resolution for $u^2$ with two zero differentials. In
+particular the second homological degree cannot be dropped.
+
+\section{Dividing at several parameters simultaneously}\label{sec:joint}
+
+The first split of Section~\ref{sec:split} keeps order one in
+later parameters. It gives no expression for the divided element
+in their ideal, so another full split is not justified. Instead
+we specialize the low parameters together. In the first case
+of interest, modulo $f_1$ we have $Dt_2=0$ and $Dt_3=M_{32}t_2$.
+Writing $t_2=s$, $t_3=sv$ would give $Dv=M_{32}$, which can
+survive at $s=0$. Writing $t_2=s^2$, $t_3=sv$ gives
+$Dv=sM_{32}$. This extra power is the reason for the two
+different exponents below.
+
+\begin{proposition}[Division at a block of parameters]\label{prop:joint}
+Work over an algebraically closed field. Suppose that
+$C=R/(f_1,\ldots,f_{j-1})$ is a domain, allowing $j=1$.
+Write $t_i=f_i$ in $C$ for $i\ge j$. Let $j\le b<n$ and
+$e_{b+1}>W-k$. Choose positive integers $q_j,\ldots,q_b$
+with $q_j\ge q_i$ and
+\[
+ q_v>q_i\quad\text{whenever}\quad j\le v<i\le b,\quad
+                   M_{iv}\ne0\text{ in } C
+\]
+in the chosen identities~\eqref{eq:flag}. For $p\ge1$ consider
+the characteristic polynomial of multiplication by $D^p x_l$
+over $T=K[t_j,\ldots,t_n]$. In position $a$ after its leading
+term every monomial $\prod t_i^{m_i}$ satisfies
+\begin{equation}\label{eq:multi}
+                       \sum_{i=j}^b q_i m_i\ge pa .
+\end{equation}
+The bound holds also for the minimal polynomial over $\Frac T$.
+In particular a nonzero $D^p x_l$ has weight at least $pe_j/q_j$.
+The choice $q_i=b+1-i$ always works.
+\end{proposition}
+
+\begin{proof}
+Put $v_j=1$ and make the substitution
+\[
+   t_i=s^{q_i}v_i\quad(j\le i\le b),\qquad
+   |s|=e_j/q_j,\qquad |v_i|=e_i-q_i|s|\ge0\quad(i>j,\ i\le b)
+\]
+over $P=K[s,v_{j+1},\ldots,v_b,t_{b+1},\ldots,t_n]$.
+The map $T\to P$ is injective. The exponents of the $v_i$
+recover $m_i$ for $j<i\le b$, after which the $s$-exponent
+recovers $m_j$. By Lemma~\ref{lem:parameters},
+$C_P=C\otimes_T P$ is finite free over $P$.
+It is obtained from $C$ by adjoining $s,v_{j+1},\ldots,v_b$
+with the displayed relations. Set $Ds=0$ and
+\[
+          Dv_i=\sum_{\substack{j\le l<i\\ M_{il}\ne0}}
+                 M_{il}s^{q_l-q_i}v_l\in sC_P .
+\]
+These formulas preserve the relations by~\eqref{eq:flag}.
+They are homogeneous of shift $-k$, so the derivation is
+locally nilpotent by nonnegativity of the grading, including
+when some $v_i$ have weight zero.
+
+Over $\Frac P$ the algebra is a product of fields. Indeed the
+generic algebra of $C$ over $\Frac T$ is a field since $C$ is
+a domain. It is finite separable. Adjoining its generators
+successively, separable polynomials factor after field extension
+into distinct irreducible factors, and the coprime remainder
+decomposition gives the assertion. By freeness $C_P$ injects
+into that product. Each projection kernel is a minimal prime
+and is homogeneous and stable by Lemma~\ref{lem:dominance}.
+The image domain contains $P$.
+
+On each such domain every $Dv_i$ is divisible by $s$ and
+\[
+           Dt_i\in(s,t_{b+1},\ldots,t_{i-1})C_P
+                       \quad(i>b)
+\]
+after projection, by the original polynomial identities. Thus
+Lemma~\ref{lem:split} at $t_{b+1}$ gives $\nu_{(s)}(D^p x_l)\ge p$
+on each component. In a finite field extension the characteristic
+polynomial of multiplication by an element is a power of its
+minimal polynomial, by taking a basis over the intermediate
+field generated by that element. Multiplying these polynomials
+over all components preserves the lower bounds $pa$ on coefficient
+orders. The product is the characteristic polynomial after base
+change, since multiplication is represented in a free basis.
+Distinct parameter monomials remain distinct under the
+substitution, so the $s$-order gives~\eqref{eq:multi} term by
+term. The minimal polynomial is a monic factor, and the cost
+argument of Lemma~\ref{lem:cost} applies with costs $q_i$
+on this block and zero elsewhere.
+
+For a homogeneous element of weight $d$, each nonzero coefficient
+in position $a$ has weight $ad$. For the characteristic polynomial
+this follows by cancelling the basis weights in every principal
+minor. For a nonzero element the constant coefficient is nonzero,
+since multiplication becomes invertible in the original generic
+field. Each unit of cost uses weight at least $e_j/q_j$, proving
+the weight bound.
+\end{proof}
+
+\begin{lemma}[Two parameters]\label{lem:twocost}
+Let $n\ge4$, let $f_1$ be irreducible over the algebraically
+closed field, and suppose $e_4>W-k$. Modulo $f_1$ each
+monomial in position $i$ of the characteristic equation of
+$D^p x_l$ satisfies
+\[
+                  2\deg_{t_2}+\deg_{t_3}\ge pi
+\]
+where the degrees refer to that monomial. For a nonzero
+velocity of weight $b$ we have $e_2\le2b$. Writing a monomial
+of its coefficient in position $i$ as $t_2^r B$, with $B$
+free of $t_2$, gives
+\begin{equation}\label{eq:residual}
+                 r\ge i(1-b/e_2),\qquad |B|\le i(2b-e_2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use Proposition~\ref{prop:joint} with costs $2,1$
+on $t_2,t_3$. For $p=1$ let $q$ be the exponent of $t_3$.
+Subtract $r+q\le ib/e_2$ from $2r+q\ge i$. Then
+$|B|=ib-re_2$ gives the second estimate.
+\end{proof}
+
+\section{Five lower variables and one top image}\label{sec:cuts}
+
+Suppose Theorem~\ref{thm:rank} fails. Choose a counterexample
+over an algebraically closed field of characteristic zero with
+$\mathcal E=\sum_i e_i$ least, allowing every $n\ge1$, every
+$k>0$ and all weights. Theorem~\ref{thm:max} leaves exactly five
+lower variables. Write the weights in increasing order and
+the top coordinates as $u,u_2,\ldots,u_m$, where $m=n-5\ge1$.
+Use the coordinates of Theorem~\ref{thm:rank} and mark
+$u_2,\ldots,u_m$ as fixed. Lift all zero classes by zero.
+Section~\ref{sec:minimal} applies since five generators are
+already covered. Thus there are no linear terms and $F_1=f_1$
+is irreducible. Set $G=f_2$ and $H=f_3$.
+
+One useful consequence of the marking is the following.
+Whenever $Db=0$ in $A$ and $b$ kills all lower velocities,
+$bD$ can move only $u$. For a top functional $\lambda$,
+\begin{equation}\label{eq:marked}
+                 \lambda(bDq)=\lambda(D(bq))=0 .
+\end{equation}
+Lemma~\ref{lem:transfer}(i) gives $bD=0$ in $A$, regardless
+of the degree of $b$. With $b=1$ this shows that some lower
+variable moves.
+
+\subsection{Cuts and the reduced pair}
+
+\begin{lemma}\label{lem:cuts}
+The weights and degrees satisfy
+\begin{equation}\label{eq:cuts}
+ w_3<e_1,\qquad w_4<e_2,\qquad
+ w_5<e_3\le W-k<W<e_4 .
+\end{equation}
+Every lower velocity vanishes on the reduced scheme defined by
+$F_1,G$.
+\end{lemma}
+
+\begin{proof}
+If $e_{r-1}\le w_{r+1}$ for $2\le r\le5$, the first $r-1$
+equations involve only the first $r$ variables. Any monomial
+involving a later variable at equality would be linear. This
+ring is preserved by triangularity even at a weight tie, and
+taking constant terms in the other variables in~\eqref{eq:flag}
+gives stability of the sublist ideal there.
+Proposition~\ref{prop:detblock} and vanishing through five
+generators fix the block and reduce to at most $1+5-r\le4$
+lower variables. The weight-one variable is lower since $W>1$.
+This contradicts Theorem~\ref{thm:max}. Taking the four cuts
+and applying Theorem~\ref{thm:degree} gives~\eqref{eq:cuts}.
+In particular $F_1,G,H$ all belong to the lower polynomial ring.
+
+On every minimal component of $R/(F_1,G)$ the remaining parameters
+inject and the field descends by Lemma~\ref{lem:dominance}.
+Apply Lemma~\ref{lem:split} with $s=H$ and $j=4$. Since $e_4>L$,
+a surviving velocity must have weight at least $e_3$. Every
+lower velocity has weight at most $w_5-k<e_3$. Thus all of
+them are nilpotent modulo the pair and vanish at every common
+zero over any field extension.
+\end{proof}
+
+\subsection{Excluding fixed equations}
+
+Write $X$ for the fixed lower variables, $Z$ for the moving
+lower variables, $S=K[X]$ and $\field=\Frac S$. There is at
+least one fixed lower variable by minimum weight. Let $z$ be a
+first moving variable, $Y=|z|$ and $a=Dz$. Then
+\[
+                a\in S,\qquad a\ne0\text{ in }A,\qquad
+                |a|=Y-k>0 .
+\]
+
+\begin{lemma}\label{lem:nofixed}
+The first relation $F_1$ involves a mover. There are at least
+two moving lower variables, and $G$ has no representative in
+$S$ modulo $F_1$.
+\end{lemma}
+
+\begin{proof}
+Suppose $F_1\in S$. Over $\Frac(S/(F_1))$ the first velocity
+$a$ stays nonzero. If $G$ were nonconstant in $Z$ over this
+field, a maximal ideal containing it would give a zero over
+the residue field. With all top coordinates set to zero
+this contradicts
+Lemma~\ref{lem:cuts}. Hence every coefficient on a nonconstant
+monomial in $Z$ belongs to $(F_1)$ already over $S$, since
+$S/(F_1)$ is a domain. Replace $G$ by its constant term in $Z$.
+This homogeneous row operation keeps the ideal unchanged.
+
+Two equations on $X$ require $\#X\ge2$. If $\#X=2$ or $3$,
+Proposition~\ref{prop:fixed} leaves three lower variables,
+including the weight-one variable in the latter case. This
+contradicts Theorem~\ref{thm:max}. This argument works whenever
+the pair has two fixed representatives generating its ideal.
+
+There remains $\#X=4$, with a single lower mover $z$. Take
+the fixed roots~\eqref{eq:fixedroots} on $X$ and keep the
+polynomial notation. Write
+\[
+                           H=\sum_{i\ge0} b_i(x)z^i .
+\]
+As $DH\in(F_1,G)$ and both equations are in the fixed ring,
+comparison in $z$ gives $ab_i=0$ modulo the pair for $i>0$,
+using characteristic zero. In the full quotient $aH=0$ then
+gives $ab_0=0$ as well. Each $b_i$ is fixed, so
+\eqref{eq:marked} shows that it kills every velocity, including
+that of $u$. In particular no nonzero $b_i$ is scalar.
+
+Omit $H$ from the rooted list. It is a free parameter on the
+resulting curve. At each minimal prime some $b_i$ is outside
+the prime since $H$ is outside. A fixed root is then outside
+too, by positivity of $|b_i|$. Thus among the products of
+$b_i$ with monomials in the roots of degree $iY$ some product
+avoids that prime. They all have weight $e_3$. By the curve
+selection of Section~\ref{sec:split} a scalar combination $Q_3$
+of them replaces $H$ with finite quotient. It uses only fixed
+variables and annihilates every velocity. Lemma~\ref{lem:common}
+transfers the nonzero derivation with unchanged degree, retaining
+the four fixed roots. With the three equations $F_1,G,Q_3$
+on those roots, Proposition~\ref{prop:fixed}(ii) leaves just
+two lower variables. This contradicts Theorem~\ref{thm:max}
+without invoking minimality at the same $\mathcal E$.
+
+We have proved $F_1\notin S$. If only $z$ moved below $W$, then
+$DF_1=a\partial_z F_1=0$ would give $F_1\in S$. Hence $\#X\le3$.
+Finally suppose $G$ has a representative $G_0\in S$ modulo
+$F_1$. Take its homogeneous part of weight $e_2$ and replace
+the second row. This preserves the pair ideal and $\mathcal E$.
+The fixed equation $G_0$ is irreducible by Lemma~\ref{lem:factor}.
+Both factor replacements would strictly lower $\mathcal E$
+and keep the marked zeros. Over $\Frac(S/(G_0))$, $a$ stays
+nonzero. The same common-zero test forces $F_1$ to be constant
+in the movers modulo $G_0$. This gives two fixed representatives
+generating the pair ideal, already excluded for $\#X\le3$.
+\end{proof}
+
+\subsection{The affine pair and an invariant coordinate}
+
+Apply Lemma~\ref{lem:twocost} to $a$, which survives modulo
+$F_1$ since it survives in $A$. Thus
+\begin{equation}\label{eq:affinebound}
+                 e_1\le e_2\le 2(Y-k)<2Y .
+\end{equation}
+In particular $F_1,G$ are affine in $Z$, since any two movers
+cost at least $2Y$ in weight. Both linear parts are nonzero
+by Lemma~\ref{lem:nofixed}. They must be proportional over
+$\field$. Otherwise a nonsingular two-column subsystem gives
+a simultaneous zero over $\field$, where $a$ is nonzero,
+contradicting Lemma~\ref{lem:cuts}.
+
+Extract the content of the first linear part to obtain a
+primitive homogeneous linear form $U$ in $Z$ over $S$. Its
+coefficients have gcd one. The proportionality factor for
+the second part relative to $U$ belongs to $S$, since a prime
+in any reduced denominator would divide every coefficient of
+$U$. Extracting the common content of the two multipliers gives
+\begin{equation}\label{eq:pair}
+           F_1=P+hcU,\qquad G=Q+hdU,\qquad
+           P,Q,h,c,d\in S,\quad \gcd(c,d)=1 .
+\end{equation}
+All factors are homogeneous, $hcd\ne0$, and $DF_1=0$ in $R$
+gives $DU=0$. Thus also $DG=0$ in $R$. Define
+\begin{equation}\label{eq:resultant}
+            N=cQ-dP=cG-dF_1,\qquad |N|=e_2+|c| .
+\end{equation}
+We have $N\ne0$ by the common-zero test on the affine hyperplane
+$F_1=0$ over $\field$. Irreducibility gives $\gcd(hc,P)=1$,
+hence $\gcd(c,N)=1$. We do not need the elimination ideal in
+$S$ to be principal.
+
+For $\#X\le2$, adjoin a fixed coordinate $v$ of weight
+$|U|\le e_1<W$, write the pair using $v$ and add the equation
+$v-U$. Substitution recovers the original quotient and action.
+The pair now gives two fixed equations on $\#X+1$ variables.
+Proposition~\ref{prop:fixed} leaves either four lower movers,
+or three and one weight-one variable. Theorem~\ref{thm:max}
+excludes both. The adjunction is used solely for this reduction.
+It does not need to decrease $\mathcal E$.
+
+\section{A smaller annihilator on the original surface}\label{sec:surface}
+
+We are left with three fixed lower variables and two lower
+movers $z,t$, of weights $Y\le T<W$. Both coefficients of
+$U$ are nonzero since $DU=0$ and both variables move.
+Write
+\begin{equation}\label{eq:translate}
+ U=\alpha t-\beta z,\qquad
+ Dz=g\alpha,\quad Dt=g\beta,\qquad
+ \alpha,\beta,g\in S,\quad \gcd(\alpha,\beta)=1 .
+\end{equation}
+Indeed $\alpha Dt=\beta Dz$ puts $Dt$ in $S$ by comparison
+of coefficients, and coprimality gives the common factor $g$.
+In particular $|U|=T+|\alpha|$. The coefficient of $t$ in
+$F_1$ has positive weight by absence of linear terms, so
+$e_1>T$.
+
+The eliminant $N$ already kills both lower velocities in the
+quotient, but has weight at least $e_2$. To decrease a relation
+degree we need to divide out a sufficiently large common factor
+of $N$ and $g$. The order estimate that forced affinity also
+controls this factor, including at primes where the affine
+equation loses its linear part.
+
+\subsection{Valuation along the affine hyperplane}
+
+\begin{lemma}\label{lem:small}
+Put $L_0=\gcd(g,N)$ and $J=N/L_0$. Then
+\[
+                       |L_0|>|d|,\qquad 0<|J|<e_1 .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $b=Y-k=|Dz|$ and
+\[
+        \theta=1-b/e_2,\qquad \rho=(2b-e_2)/Y .
+\]
+By~\eqref{eq:affinebound} and $b<Y\le T<e_1$ we have
+$0<\theta<1$ and $0\le\rho<1$.
+
+Fix a homogeneous irreducible factor $\pi$ of $N$ and write
+$v_\pi$ for its exponent in $\field=\Frac S$, with
+$v_\pi(0)=+\infty$. We have $v_\pi(c)=0$. Choose a point of $F_1=0$
+over $\field$ by setting
+\[
+ (z,t)=
+ \begin{cases}
+    (0,-P/(hc\alpha)),&\pi\nmid\alpha,\\
+    (P/(hc\beta),0),&\pi\mid\alpha .
+ \end{cases}
+\]
+Set \emph{every} coordinate of weight $W$ equal to zero and
+keep the three fixed variables as indeterminates. Coprimality
+makes the chosen coefficient of $U$ a unit at $\pi$, so the
+only possible pole has order at most $v_\pi(h)$. At this
+point $G=N/c$ and $a=Dz=g\alpha$ is unchanged. We are
+evaluating an identity modulo $F_1$ alone. The later rows
+need not vanish at the point.
+
+In position $i$ of the characteristic equation of $a$ from
+Lemma~\ref{lem:twocost}, take a monomial $t_2^r B$.
+By~\eqref{eq:residual} we have $r\ge i\theta$ and
+$|B|\le i(2b-e_2)$. Substituting the remaining equations
+for the parameters in $B$ gives a polynomial representative
+of that weight. After setting the top variables to zero,
+each surviving monomial has total degree at most $i\rho$ in
+$z,t$, since both variables have weight at least $Y$.
+Consequently each evaluated summand of the coefficient has
+valuation at least
+\[
+                   i\big(\theta v_\pi(N)-\rho v_\pi(h)\big).
+\]
+The same holds for the sum. If the valuation of $a$ were less
+than the parenthesized quantity, the leading power in the
+monic equation would have strictly smaller valuation than
+every other term. Dividing by that power and reducing modulo
+$\pi$ would give $1=0$. Thus
+\[
+ v_\pi(g)\ge \theta v_\pi(N)-\rho v_\pi(h)-v_\pi(\alpha).
+\]
+The last term is required even on the chart solving for $z$,
+since the chosen velocity is always $g\alpha$. The right side
+is at most $v_\pi(N)$, so it is a lower bound also for
+$v_\pi(L_0)$.
+
+Multiply by $|\pi|$ and sum over the distinct primes of $N$.
+The negative contributions are bounded in absolute value
+using the full weights of $h,\alpha$. Homogeneity gives
+\[
+ \begin{aligned}
+ |L_0|&\ge \theta(e_2+|c|)-\rho |h|-|\alpha|\\
+      &\ge e_2-Y+k-|h|-|\alpha|\\
+      &= |d|+(T-Y)+k>|d|,
+ \end{aligned}
+\]
+where $e_2=|h|+|d|+T+|\alpha|$ by~\eqref{eq:pair}.
+Since $e_2+|c|-|d|=e_1$, we get $|J|<e_1$.
+Also $|L_0|\le |g|\le b<e_2\le |N|$, proving positivity.
+\end{proof}
+
+By~\eqref{eq:resultant}, $Jg=(g/L_0)(cG-dF_1)$. Thus $J$
+annihilates both lower velocities already modulo $F_1,G$.
+It is fixed, so~\eqref{eq:marked} applied to $JD$ gives
+\begin{equation}\label{eq:allkill}
+                         J Dx_l=0\quad\text{in }A
+                         \quad(1\le l\le n).
+\end{equation}
+This is where the bound on the dimension of the top image
+enters the final descent.
+
+\subsection{Regularity with all later equations unchanged}
+
+Take the fixed roots~\eqref{eq:fixedroots} on the three variables
+of $X$ only, calling the new variables $x_1,x_2,x_3$. Keep the
+notation for the substituted polynomials and use $R'$ for the
+new polynomial ring. We have already taken the gcd and proved
+the valuation estimate. We need no irreducibility after this
+substitution. Write
+\[
+        \mathcal H=(f_3,\ldots,f_n),\qquad V=R'/\mathcal H .
+\]
+The number of later rows is $n-2$ even when the maximum weight
+is repeated. By freeness over equation parameters $V$ is finite
+free over $K[F_1,G]$. We will keep this surface, including any
+nilpotents, throughout the replacement.
+
+\begin{lemma}\label{lem:regularJ}
+The element $J$ is regular on $V$. There is an
+$M\in K[x_1,x_2,x_3]_{e_2-e_1}$ for which
+\[
+        G'=G+M F_1,\qquad A_1=R'/(J,G',\mathcal H)
+\]
+give a finite complete intersection over $K$.
+\end{lemma}
+
+\begin{proof}
+Take a minimal component domain $V_0$ of $V$. By
+Lemma~\ref{lem:dominance} the parameters $F_1,G$ remain
+algebraically independent and $V_0$ is graded and integral
+over their polynomial ring. If $J=0$ there, then $N=L_0J=0$,
+so $cG=dF_1$. Consider in $\Frac V_0$ the common fraction
+\[
+                          q=c/F_1=d/G .
+\]
+It is integral over $K[F_1,G]$. Indeed, if $q_i$ is the
+coefficient in position $i$ of its minimal polynomial over
+$K(F_1,G)$, then $F_1^i q_i$ and $G^i q_i$ are polynomial
+because $F_1q$ and $Gq$ are integral. This follows by scaling
+the monic minimal polynomial and using unique factorization.
+The two parameters are coprime in the polynomial base, so
+$q_i$ itself is polynomial. This argument requires no
+normality of $V_0$.
+
+If nonzero, $q$ is homogeneous of weight
+$|c|-e_1=-|h|-|U|<0$, impossible for an integral element by
+Lemma~\ref{lem:cost}. Equivalently, clear the homogeneous
+denominators in a monic equation and compare least weights.
+Hence $c=d=0$ in $V_0$. This is impossible if either is a
+nonzero scalar. Otherwise $c,d$ were a regular pair in the
+original fixed polynomial ring by coprimality. They remain
+regular in the ring of the three roots by freeness.
+Consequently $K[x_1,x_2,x_3]/(c,d)$ has Hilbert series with
+a simple pole at $1$. Yet $F_1=P$ and $G=Q$ on this component.
+Their independence would embed a polynomial algebra on two
+positive-weight parameters in that quotient, contradicting
+the coefficientwise Hilbert series bound. Thus $J$ avoids
+every minimal prime, proving regularity on $V$ by
+Lemma~\ref{lem:dominance}.
+
+The Hilbert series of $V/(J)$ has a simple pole by regularity
+and $|J|>0$. The parameter construction of Section~\ref{sec:split}
+makes it finite free over a polynomial ring on one homogeneous
+parameter. At each prime of the generic fiber, $F_1,G$ cannot
+both vanish. Otherwise the prime would contain the original
+finite list, so the positive-weight parameter would vanish.
+If $F_1=0$ there, $G'$ automatically survives. If $F_1\ne0$,
+at least one fixed root is nonzero there. Indeed $F_1$ is
+affine in $z,t$ and vanishes when all three roots are zero,
+since it had no ordinary linear term before taking roots.
+A power of the surviving root, or $1$ in degree zero, provides
+a monomial of weight $e_2-e_1$ nonzero at this prime. Thus the
+choices with $G'=0$ there form at most a proper affine subspace
+of the indicated space of $M$.
+
+Avoiding these finitely many subspaces over $K$ gives one $M$
+for which $G'$ is a unit on the generic fiber. Clearing
+denominators in an inverse proves finiteness as in
+Lemma~\ref{lem:dominance}. Regularity of the square list follows
+from Lemma~\ref{lem:finite}.
+\end{proof}
+
+\begin{proof}[Conclusion of Theorems~\ref{thm:rank} and~\ref{thm:six}]
+Let $A_0=R'/(F_1,G,\mathcal H)$. The rooted action on $A_0$
+is nonzero and~\eqref{eq:allkill} persists by the free
+extension. All velocities are killed by the new ideal, since
+$G'\in(F_1,G)$ and $\mathcal H$ is unchanged. The gradient
+identities for $G'$ and the later equations hold in $A_0$
+by stability, and the one for $J$ holds since the three roots
+are fixed. Apply Lemma~\ref{lem:common}. The top weights
+differ by $|J|-e_1$, so $A_1$ carries a nonzero derivation of
+degree
+\[
+                              -k+|J|-e_1<0 .
+\]
+The marked top generators are still fixed. The same $m$
+top variables and exactly five lower variables remain, because
+only fixed lower weights were changed to one. The least relation
+degree is now $|J|<e_1$, and the new sum is
+$\mathcal E-e_1+|J|<\mathcal E$. This contradicts the chosen
+minimum over all shifts. No step of this replacement changes
+$K$ or any of $f_3,\ldots,f_n$ after taking roots. This proves
+Theorem~\ref{thm:rank}, and the deduction of Theorem~\ref{thm:six}
+in the introduction completes the proof.
+\end{proof}
+
+\section{Examples, boundaries and calculations}\label{sec:examples}
+
+\subsection{Lifts, cancellation and multiplicity}
 
 \begin{example}[A leading syzygy at the third equation]\label{ex:prefix}
 In weights $(1,1,1,2,2)$ on $x,y,u,z,t$, take
@@ -1823,7 +2930,7 @@ $1$, respectively. Dividing by the iterate index gives $1/2$
 for both. On $T=s^2$, $X=sw$, $Y=w^2$ the divided field sends
 $w$ to $1$ and $Y$ to $2w$. This illustrates division itself.
 The original $EY$ has order less than one and does not meet the
-initial parameter bound of the proof of Theorem~\ref{thm:degree}.
+initial parameter bound of Proposition~\ref{prop:second}.
 
 For an example where the choice of component matters, let
 \[
@@ -1900,6 +3007,195 @@ separability and the test for multiplicity. In characteristic two
 even $K[x]/(x^2)$ admits $Dx=1$.
 \end{example}
 
+\subsection{Integral ratios and the limits of the conductor test}
+
+\begin{example}[A doubly singular pair]\label{ex:singular}
+Use weights $(1,1,1,1,8,8)$ on $x,y,u,v,z,t$ and put
+\[
+ \begin{aligned}
+ C&=x^3u+y^3v,\qquad F=u^3-yv^2,\qquad G=uC+v^5,\\
+ h&=u^2v^4+yvC .
+ \end{aligned}
+\]
+Both gradients vanish at $u=v=0$. Direct multiplication gives
+\[
+ \begin{aligned}
+ uh&=v^4F+yvG,& vh&=-CF+u^2G,\\
+ h^2&\equiv yuG^2\pmod F,&
+ h^2+y^3hF+x^3v^3F^2&\equiv0\pmod G .
+ \end{aligned}
+\]
+The polynomial $F$ is primitive and linear in $y$, hence
+irreducible. In the fraction field of the quotient by $F$,
+$h/G=yv/u$ is integral over that quotient but lies outside it
+since $yv$ survives modulo $(u,F)$. The first two identities show
+that $h$ kills both gradients modulo the pair, and $h^2=0$
+there since $h\in(u,v)$.
+
+Complete the pair by $x^9,y^9,z^2,t^2$. Modulo the nilpotent
+$x,y$ we get pure powers, so the quotient is finite.
+The monic reductions with leading monomials
+$u^3,v^5,x^9,y^9,z^2,t^2$ terminate, for example using auxiliary
+weights $1,1,4,5,1,1$. Distinct leading monomials are coprime,
+so overlapping reductions agree after reducing the other factor.
+Consequently the reduced monomials are a basis. In particular
+$xh,yh,xhz,yht$ survive. The assignment $Dz=xh$, $Dt=yh$
+with other coordinates fixed stabilizes the first four rows
+and fails on both squares. The two integral tests and the
+gradient annihilations permit a nonzero class.
+\end{example}
+
+\begin{example}[The twisted cubic]\label{ex:cone}
+In four weight-one variables put
+\[
+ \begin{aligned}
+ a&=xz-y^2,\qquad b=xt-yz,\qquad c=yt-z^2,\\
+ F&=a^2+bc,\qquad G=xb^2+zac,\qquad
+ h=x^2ab+zy a^2-xz b^2 .
+ \end{aligned}
+\]
+Both gradients vanish on $(r^3,r^2s,rs^2,s^3)$. The ideal of
+this cone is $(a,b,c)$. Replacing $y^2,yz,z^2$ by $xz,xt,yt$
+decreases the total exponent in $y,z$, and in each degree the
+remaining monomials have distinct images by their $s$-exponents.
+There are three independent quadratic generators and no linear
+one, so a pair cannot generate its reduced ideal. Using
+$xc=yb-za$ gives
+\[
+ \begin{aligned}
+ ah&=(x^2b+zy a)F-ybG,\\
+ bh&=z^2aF+(xa-zb)G,\qquad ch=yaG-xzbF,\\
+ h^2+zhG+xyG^2&\equiv0\pmod F,\qquad
+ h^2-zyhF-x^2z^2F^2\equiv0\pmod G .
+ \end{aligned}
+\]
+Nevertheless $h$ survives locally at the generic point of the
+cone. With $x$ inverted we may use $a,b$ as coordinates over
+$K[x,x^{-1},y]$. The quadratic parts in $a,b$ of $F,G,h$
+are independent over $K(x,y)$ since at $x=1,y=0$ they become
+$a^2,b^2,ab$. Thus the quadratic part of $h$ cannot arise
+from the first two even with local multipliers.
+
+Append $(y-z)^9,(t-2x)^9,Z^2,T^2$ with $|Z|=|T|=8$.
+At $y=z,t=2x$ the binary coefficient lists in ascending
+$x$-exponent are
+\[
+                    (2,-4,-1,4,0),\qquad(1,-2,2,-4,0,4).
+\]
+Their five and four consecutive shifts, respectively, with
+zeros added to length nine, give a matrix of determinant
+$-656$. Hence all degree-eight binary forms are in the
+restricted ideal. Lifting through the nilpotent linear forms
+gives finiteness. The velocities $DZ=xh,DT=yh$ survive by
+degree and the generic calculation. The square rows fail
+stability since the quotient is free on $1,Z,T,ZT$ over
+its lower subalgebra.
+\end{example}
+
+\begin{example}[Three cubes]\label{ex:cubes}
+Take $x,y,z,s,t$ of weight one, $U,V,W_1$ of weight four, and
+\[
+           x^3,y^3,z^3,s^5,t^5,U^2,V^2,W_1^2 .
+\]
+The trial images of the last three variables are
+$x^2y,y^2z,z^2x$. Their products in pairs, including squares,
+vanish modulo the three cubes. Each cube of an image lies in
+$(x^3,y^3,z^3)^3$. On the chart $y^3=p x^3$, $z^3=q x^3$
+the three ratios to $x^3$ have cubes $p,p^2q,q^2$.
+Every two-row minor of the cube Jacobian kills every image,
+yet $x^2(y^2z)\ne0$. Indeed no nonzero form of weight less
+than three kills all three images. Each of $x^2,y^2,z^2,xy,yz,zx$
+misses one image. Divisors of these monomials and additional
+factors of $s,t$ within the degree bound give the same conclusion,
+and products with a fixed image cannot cancel between distinct
+surviving monomials. In this chart even the minor of
+$y^3-px^3,z^3-qx^3$ in columns $p,z$ contains a factor $x^3$.
+The example separates the two-row tests from the individual
+partials in Proposition~\ref{prop:pencil}. The final squares
+are unstable.
+\end{example}
+
+\subsection{Annihilators and finite replacements}
+
+\begin{example}[Two incomparable ideals]\label{ex:pairing}
+With weights $1,1,3$ take
+\[
+       I_0=(x^3+y^3,y^5,z^2),\qquad I_1=(x^2,y^4,z^2).
+\]
+For $b=x^iy^jz^l$, $0\le i,l\le1$ and $0\le j\le2$,
+the map~\eqref{eq:common} sends $xy^2 b$ to $yb$ for top
+coefficient functionals at $x^2y^4z$ and $xy^3z$. Indeed the
+$b$ form a basis of the common quotient. By monic reduction
+the indicated elements kill the opposite ideals, and pairing
+against $b'$ gives one precisely when $bb'=xy^2z$ and zero
+otherwise, on both sides. The shift is $-2$. For another
+example, in ordinary weights take $(x^3,y^2,z^4)$ and
+$(x^4,y^2,z^2)$. With $0\le i<3$ and $0\le j,l<2$ the same
+calculation sends $z^2 b$ to $xb$ with shift $-1$.
+\end{example}
+
+\begin{example}[A pole in the affine solution]\label{ex:pole}
+Take fixed $x,y,v$ of weight one, $Y=T=12$, $k=1$ and
+$U=xt-yz$. Put $h=x^2$, $c=y$, $d=v$, $r=y+v$ and
+\[
+ B=v^{15}+y^{15},\qquad P=yB-x^6r^{10},\qquad Q=vB+x^6r^{10}.
+\]
+In~\eqref{eq:pair} this gives $N=x^6r^{11}$ and $e_1=e_2=16$.
+For $g=r^6v^4$ we have $J=x^6r^5$ and $Jg=Nv^4$.
+Here $\theta=5/16$, $\rho=1/2$. At $x=0$ the valuation of
+$gx$ is one. Omitting the pole would require it to be at least
+$30/16$. Solving for $z$ costs two units of pole order before
+multiplication by $\rho$. Even after this correction the bound
+$30/16-1$ is positive, whereas $v_x(g)=0$. Thus the additional
+subtraction of $v_x(\alpha)=1$ is necessary for this estimate.
+This calculation tests the valuation inequality in isolation.
+\end{example}
+
+\begin{example}[Multiplicity eight]\label{ex:eight}
+Give $x,y,v,z,t,u$ weights $1,1,1,5,5,9$. With $r=x-y$ and
+$U=xt-yz$ take
+\[
+ F_1=y^7+xU,\quad G=\sum_{i=0}^7(-r)^i y^{7-i}+yU,\quad
+                \mathcal H=(v^8,z^2,t^2,u^2).
+\]
+Then $xG-yF_1=-r^8$. The trial images $a=xr^3,b=yr^3$
+of $z,t$ fix the pair and are killed modulo it by $J=r^5$.
+With $J$ the choice $G-F_1$ leaves the line $x=y$ with all
+other variables zero. Keeping $G$ works, since after killing
+the nilpotents $r,v,z,t,u$ we get $y^7=0$. The original list
+is finite by the same argument using $r^8=0$. The two lengths
+are $3136$ and $2240$ by Lemma~\ref{lem:parameters}.
+
+To specify the coefficient functionals, order monomials first
+by ordinary total degree and then lexicographically, with $x$
+first before replacement and $y$ first in the new coordinates.
+The leading monomials of the first pair are $y^7,x^7$ before
+replacement and $r^5,y^7$ afterwards. In each list these and
+$v^8,z^2,t^2,u^2$ are pairwise coprime, giving monomial bases.
+For the coefficient functionals at $x^6y^6v^7ztu$ and
+$r^4y^6v^7ztu$ the transferred pair is $xy,y^2$. One can
+compute these representatives directly. In the quotient by
+$G,\mathcal H$ we have $r^8=yF_1$. Thus for every test
+polynomial $q$,
+\[
+       r^5(q a)=F_1(qxy),\qquad r^5(q b)=F_1(qy^2).
+\]
+On the common larger quotient by $G,\mathcal H,r^5 F_1$,
+multiplication by $r^5$ and by $F_1$ embeds the two respective
+quotients by regularity, as in Lemma~\ref{lem:transfer}(ii).
+The displayed relations identify the functionals up to a
+common scalar. To fix it, test $a$ and $xy$ against
+$x^2y^6v^7ztu$. On the old side $y^7$ vanishes after
+multiplication by $zt$, giving coefficient one. On the new
+side $y^8zt=0$ since $y^8-r^8=x(G-yU)$ and $r^5=0$.
+Expanding $x^3 y^7zt=(r+y)^3y^7zt$ and using $Gzt=0$
+gives $r^4 y^6zt$, again with coefficient one.
+The trial field fails the $z^2$ row. Only the multiplication
+functionals on its two images are being compared.
+\end{example}
+
+\subsection{The endpoints of division}
+
 \begin{proposition}[Exhaustion at equality]\label{prop:equality}
 Suppose $e_2=W-k$ and the initial domain $C=R/(f_1)$ of
 Section~\ref{sec:flow} is taken over an algebraically closed field.
@@ -1946,54 +3242,127 @@ This example establishes a limitation of the descent and leaves
 open the sharpness of the strict inequality.
 \end{example}
 
-Together the three theorems confine any remaining nonzero action
-of degree $-k$ to
+\begin{example}[The third-degree boundary]\label{ex:third}
+For $m=2,3$ give $x,y,z,u$ weights $1,1,1,m+1$ and take
 \[
-       n\ge6,\qquad \#\{i:w_i<W\}\ge4,\qquad e_2\le W-k .
+                x^2+yz,\quad y^2,\quad z^m,\quad u^2,
+                       \qquad D=z^m\partial_u .
 \]
-At equality the preceding proposition only concerns exhaustion
-at the first step. Later specializations take place on enlarged
-domains.
+Now $e_3=W-1$, and $e_2<e_3$ when $m=3$.
+On the reduced component $x=y=0$ of the first pair, the
+parameters are $z^m,u^2$. Division by $z^m$ again gives
+$\partial_u$, moving $u^2$ at $z=0$. Both the tied and the
+strictly smaller second degree allow exhaustion of this
+division on a lift with zero quotient action.
+\end{example}
 
-\begin{remark}[Scope of the calculations]\label{rem:checks}
-The proofs of Theorems~\ref{thm:five}--\ref{thm:degree} are
-algebraic and independent of finite computation. The companion
-\texttt{verify\_halperin\_n5.py} checks polynomial identities in
-the examples, including the failed fourth row, the branching
-quartic, the triple zero and the lost invariant. It checks the
-$69$ nonempty Jacobian minors of the four-square example and
-$748$ instances of the coefficient cancellation in
-Proposition~\ref{prop:det}. The alternating-pair test is a concrete
-identity. Neither test proves a general lifting or pairing result.
-The degree grids include $9{,}390$ descent checks for $W-k<e<W$
-and $18{,}390$ for $e\ge W$, $33{,}534$ denominator bounds,
-$220{,}924$ gcd estimates and $213{,}082$ short-interval estimates.
+\begin{example}[Equality in simultaneous division]\label{ex:chart}
+In weights $1,1,1,3,4,5$ on $a,b,c,y,z,u$ take
+\[
+        ab+c^2,\quad a^2,\quad y,\quad b^5,\quad z^2,\quad u^2,
+        \qquad Dy=a^2,\quad Dz=y,\quad Du=by
+\]
+and fix $a,b,c$. This finite list includes a linear relation.
+The nonzero row derivatives are $a^2,2zy,2uby$ in rows three,
+five and six. On the chart $a^2=s^2,y=sv$ we have $Dv=s$,
+$Dz=sv$, $Du=bsv$ and $D^2u=bs^2$. The whole field is
+divisible by $s$ on the chart and fixes $s$, so the minimum
+is at least one, and $Dv=s$ gives equality. The divided
+field moves $v$ even on the special fiber. Modulo the first
+equation, multiplication by $by$ cycles the exponent of $b$
+in a free basis with exponents of $a,b,c,z,u$ bounded strictly
+by $2,5,2,2,2$, respectively. The characteristic polynomials
+of $Du,D^2u$ are therefore
+\[
+             (Z^5-t_4 t_3^5)^{16},\qquad (Z^5-t_4 t_2^5)^{16}.
+\]
+They attain the costs of Lemma~\ref{lem:twocost} term by term.
+All three velocities vanish on the final quotient.
+\end{example}
 
-One calculation determines the simultaneous quotient Jacobian
-kernels for $392$ choices of system, shift and field on triangular
-monic examples in five and six variables over $\Q$ and
-$\mathbb F_{101}$. A separate search fixes a field $D$ and chooses
-successive equations. For a preceding stable ideal $J\subset\m^2$,
-the space computed by \texttt{allowed} is exactly
+\subsection{What remains open}
+
+The four theorems restrict a possible nonzero action of degree
+$-k$ to
+\[
+                  n\ge7,\qquad \ell\ge5,\qquad e_3\le W-k .
+\]
+When $\ell=5$, the top images must span at least two dimensions
+in every homogeneous coordinate system. In that case multiplying
+by a fixed annihilator of the lower images can still leave two
+moving top generators. A perfect pairing alone cannot eliminate
+two such images. For example, in weights $1,1,2,2$ the ideal
+\[
+             (x^2,xy,y^2,xz,yt,xt+yz,z^2,zt,t^2)
+\]
+is stable under $Dz=x,Dt=y$, with $x,y$ fixed. The basis
+$1,x,y,z,t,xt$ has perfect multiplication pairing at $xt=-yz$,
+and the top functional kills this derivation. The nine
+independent quadrics are essential, so this is outside the
+complete-intersection hypothesis. For $\ell\ge6$ even a unique
+maximum remains possible. The general fourth-degree criterion
+$e_4>W-k$ and vanishing for five lower variables without the
+image restriction remain open in this argument.
+
+\subsection{Finite calculations}
+
+The proofs are algebraic. The standalone companion
+\texttt{verify\_halperin\_n6.py} checks examples, finite
+identities and bounded searches. The following counts specify
+the scope of those calculations.
+
+\begin{itemize}[leftmargin=1.7em]
+\item The script checks all $69$ nonempty minors in the four-square
+example and $748$ top-coefficient comparisons for
+Proposition~\ref{prop:det}. The descent grids include $9{,}390$
+cases with $W-k<e<W$ and $18{,}390$ with $e\ge W$. The
+five-variable bounds include $33{,}534$ denominator checks,
+$220{,}924$ gcd checks and $213{,}082$ short-interval checks.
+\item For simultaneous division the script checks $4{,}092$
+block exponent encodings and $714$ strict coupling divisions.
+The affine estimates cover $27{,}384$ exponent cases and
+$143{,}586$ weight profiles, including $11{,}436$ with both
+$Y=T$ and $e_1=e_2$. There are $10{,}560$ tests of capping
+a valuation at the numerator multiplicity.
+\item In each of the two three-variable transfers it compares
+$144$ pairing entries and $36$ products by variables. In
+Example~\ref{ex:eight} it compares $30$ values of the two
+multiplication functionals on a basis in weight $34$.
+\item Over each of $\Q$ and $\mathbb F_{101}$ the simultaneous
+quotient Jacobian has zero kernel in $264$ tests on triangular
+monic systems in five, six and seven variables, $25$ tests
+on mixed systems and $18$ tests on the two presentations
+in Example~\ref{ex:eight}. A test specifies a system, a
+negative shift and a field. These $614$ tests include linear
+terms and allow scalar generator images in the source.
+The positive controls include the derivation $Dx=1$ on
+$\mathbb F_p[x]/(x^p)$.
+\end{itemize}
+
+A separate inverse search fixes a lift $D$ and samples
+successive equations. For a preceding stable ideal
+$J\subseteq\m^2$, \texttt{allowed} computes representatives for
 \[
        \ker\!\left(
        (R_d\cap\m^2)/J_d \xrightarrow{\ D\ } R_{d-k}/J_{d-k}
        \right),\qquad J_d=J\cap R_d .
 \]
-The source excludes ordinary linear monomials by the minimality
-reduction in Section~\ref{sec:minimal}. For weights $(1,1,1,2,2)$
-and $Dz=Dt=u$, with $x,y,u$ fixed and $J=0$, the six quadratics
-in $x,y,u$ span this kernel at weight two. The full kernel has
-dimension seven because it also contains $z-t$. The script checks
-both dimensions. It samples successive choices over $\Q$ and
-$\mathbb F_{101}$ and enumerates projective choices with necessary
-axis tests for eight prescribed five-variable chain profiles over
-$\mathbb F_{13}$. These searches have only the stated finite scope.
-\end{remark}
+The restriction comes from linear elimination. In weights
+$(1,1,1,2,2)$ with $Dz=Dt=u$, $x,y,u$ fixed and $J=0$,
+the six quadratics in $x,y,u$ span this kernel in weight two.
+The unrestricted kernel also contains $z-t$ and has dimension
+seven. Both dimensions are checked. Over $\mathbb F_{13}$ a
+projective enumeration for eight prescribed five-variable
+chain profiles visits $11{,}480$ nodes and computes $3{,}583$
+restricted kernels. No branch passes the necessary axis tests
+through a full list. Neither these searches nor the tests of
+individual identities establish a universal vanishing claim.
 
 \section*{Author contributions and use of AI}
-
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the
+mathematical framework and proof strategy, and take responsibility for
+the content of the paper. An AI assistant (Antigravity) contributed to
+proof exploration, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 
