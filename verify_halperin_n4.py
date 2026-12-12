@@ -605,6 +605,7 @@ def exact_examples():
     badM = [row[:] for row in M]
     badM[2][0] = z
     reject("wrong flag coefficient", id_flag(w, a, k, flags, badM))
+    badM = [row[:] for row in M]
     badM[0][0] = x
     reject("diagonal entry", id_flag(w, a, k, flags, badM))
     badR = [row[:] for row in R]
@@ -618,8 +619,12 @@ def exact_examples():
                                            addto(act(soc, a), mul(mul(y, z), t)), 0))
     reject("wrong affine eliminant", act(p3, direction) == sub(mul(x, p1), mul(y, p2)))
     reject("no tie cancellation", len(along(t, tie)) == 4)
-    reject("incorrect new lift", member(tw, ((18, relation),), 18,
-                                        sub(U, var(4, 0, 18)), 0))
+    bad_lift_diff = sub(tie[3], var(4, 0, 18))
+    good_lift_diff = sub(tie[3], corrected[3])
+    check(homogeneous(bad_lift_diff, tw, 18) and homogeneous(good_lift_diff, tw, 18),
+          "lift difference degree")
+    check(member(tw, ((18, relation),), 18, good_lift_diff, 0), "correct new lift")
+    reject("incorrect new lift", member(tw, ((18, relation),), 18, bad_lift_diff, 0))
     check(len(set(rejected)) == len(rejected) >= 15, "negative control count")
     print("Jacobian minors", minors, "degree comparisons", degree_tests())
     print("Semantic negative controls rejected", len(rejected))

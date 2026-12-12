@@ -94,8 +94,9 @@ variable criterion (Lemma~\ref{lem:one}): when a single variable $x$
 has weight less than $W$, every top variable is sent into the
 at-most-one-dimensional graded piece of $K[x]$ of weight $W-k$, so a
 linear change leaves at most one moving coordinate. The substantive
-new family in Theorem~\ref{thm:max} is therefore the case of two
-sub-maximal variables of arbitrary multiplicity of $W$.
+family in Theorem~\ref{thm:max} is therefore the case of exactly two
+variables of weight strictly below $W$, with arbitrary multiplicity
+of $W$.
 
 Doubling all weights and equation degrees takes a shift $-k$ to
 $-2k$. Every odd shift vanishes because the doubled algebra is
@@ -114,12 +115,15 @@ then its rational Serre spectral sequence collapses at $E_2$.
 \end{corollary}
 
 \begin{proof}
-In the pure minimal model of $F$, the even generators are dual to
-the even rational homotopy groups, and the differentials of the odd
-generators form a regular sequence in the even generators. The quotient
-is $H^*(F;\Q)$ \cite{Halperin,FHT}. If there are no even generators
-this algebra is $\Q$. Otherwise Theorem~\ref{thm:four} and the grading
-observation give the vanishing required by Meier~\cite{Meier}.
+In the pure minimal model of a simply connected positively elliptic
+space $F$~\cite{Halperin}, \cite[Chapter~32]{FHT}, the even
+generators are dual to $\pi_{\mathrm{even}}(F)\otimes\Q$, and the
+differentials of the odd generators form a regular sequence in the
+even generators whose quotient is $H^*(F;\Q)$. If there are no even
+generators this algebra is $\Q$. Otherwise Theorem~\ref{thm:four}
+and the grading observation yield the vanishing of negative-degree
+derivations required by Meier's criterion~\cite[Theorem~A]{Meier}
+(see also~\cite[Chapter~39]{FHT}).
 \end{proof}
 
 \subsection*{Relation to earlier work}
@@ -129,10 +133,12 @@ For the homotopy-theoretic background and other formulations see
 Shiga and Tezuka~\cite{ST} treated homogeneous spaces of positive
 Euler characteristic. The results of Thomas, Lupton and
 Chen~\cite{Thomas,Lupton,Chen} establish the conjecture for algebras
-on at most three generators (Chen, Yau and Zuo~\cite[p.~2494]{CYZ}
+on at most three generators. Chen, Yau and Zuo~\cite[p.~2494]{CYZ}
 also note an earlier claim of Aleksandrov~\cite{Aleksandrov94} for
-three and four variables; Theorem~\ref{thm:four} gives an independent,
-self-contained proof for $n\le 4$). A different approach bounds the formal dimension
+three and four variables, without verifying or using it; we do not
+assess the status of that separate claim here, and
+Theorem~\ref{thm:four} provides an independent, self-contained proof
+for $n\le 4$. A different approach bounds the formal dimension
 $2\sum_i(e_i-w_i)$. Amann and Kennard~\cite{AK} proved the conjecture
 through formal dimension $16$, and Kennard and Wu~\cite{KW} raised
 this bound to $20$. Even with four generators, the possible degree
@@ -154,8 +160,10 @@ derivatives of one weighted homogeneous polynomial, Chen, Liu, Yau
 and Zuo~\cite{CLYZ} proved vanishing in all dimensions. See also
 Ma~\cite{Ma} for the moduli algebra of an isolated weighted homogeneous
 hypersurface. Chen, Liu, Yau and Zuo~\cite[p.~3, footnote~1]{CLYZ}
-point out a gap in a proposed general proof by Aleksandrov concerning
-preservation of dimension zero under contraction and extension. Our
+point out a gap in a separate, recent proposed general proof by
+Aleksandrov concerning preservation of dimension zero under
+contraction and extension (distinct from the earlier four-variable
+claim noted above). Our
 arguments use neither a potential for the equations nor reducedness
 of any intermediate complete intersection.
 
@@ -550,8 +558,10 @@ We work in a polynomial ring over a positively graded domain $S'$
 of fixed coefficients with $S'_0=K$. In the applications $S'$ is
 a polynomial ring in fixed coordinates or its quotient by one
 irreducible homogeneous equation in those coordinates. In the
-latter case omit that equation and keep the other rows in their
-original order, renumbering them. The identities~\eqref{eq:flag}
+latter case omit that equation, keep the other rows in their
+original order, renumber them, and recompute the auxiliary degrees
+$b_j$ and weight gaps $h_j$ below after reduction modulo the omitted
+equation. The identities~\eqref{eq:flag}
 descend because the omitted equation is invariant. We continue to
 write $x_i$ for the polynomial variables over $S'$.
 
@@ -601,7 +611,9 @@ satisfies
 \begin{equation}\label{eq:attain}
                          h_j=0,\qquad d_j=b_j .
 \end{equation}
-In a minimal counterexample $b_j\ge 2$ whenever $h_j=0$.
+If the original equations lie in $\m^2$ (before treating the fixed
+variables as coefficients or reducing modulo an omitted equation),
+then $b_j\ge 2$ whenever $h_j=0$.
 \end{lemma}
 
 \begin{proof}
@@ -626,9 +638,11 @@ by integration can erase that gain. With four equations we therefore
 seek a deficit of two powers in each of the first two.
 
 \begin{proposition}\label{prop:short}
-Suppose the setup above has at most four rows, each $b_j\ge 1$,
+Suppose the setup above has at most four rows arising from original
+equations in $\m^2$ (before treating the fixed variables as
+coefficients or reducing modulo an omitted equation), each $b_j\ge 1$,
 and the vector of Lemma~\ref{lem:extreme} is nonzero for every
-initial point. Assume the equations have no linear terms. Then
+initial point. Then
 there must be four rows and $b_1=b_2=1$. Moreover $f_1,f_2$ are
 invariant affine polynomials over $\field$ with proportional
 nonzero linear parts, and $f_1=f_2=0$ is inconsistent over $\field$.
@@ -1186,8 +1200,11 @@ With three variables below the maximum weight, however, a third
 positive gap may occur. To carry the two-power deficit through the
 second such row one would have to control syzygies involving the
 leading part of an earlier equation whose restriction is zero.
-The following example shows what can happen even for a regular
-sequence.
+The following example isolates this failure of leading-term syzygy
+control for a regular prefix: here all three displayed equations have
+positive gap, and the two-power deficit drops to one at the third
+row, illustrating why regularity alone cannot enforce~\eqref{eq:second}
+or~\eqref{eq:koszul} past earlier positive-gap rows.
 
 \begin{example}\label{ex:five}
 Give $x,y,u,z,t$ weights $(1,1,1,2,2)$ and put
@@ -1242,11 +1259,15 @@ a negative derivation of the completed intersection.
 The proofs of Theorems~\ref{thm:four} and~\ref{thm:max} are
 self-contained and algebraic. The accompanying standalone Python
 script \texttt{verify\_halperin\_n4.py} independently checks the
-concrete examples, the Jacobian minor identities on the
-four-variable example, finite tables of the degree inequalities
-and the five-variable prefix. It also performs bounded searches
-for stable sequences over $\Q$ and finite fields. Neither theorem
-uses the outcomes of these searches.
+polynomial identities and generic polynomial-ring orbit orders for
+the concrete examples, the specialized equations in the five-variable
+completion and failure of its fourth stability identity, the Jacobian
+minor identities on the four-variable lift, and finite ranges of the
+degree inequalities. The pointwise orbit-degree assertions over
+$K(x,y,u)$ and regularity of the five-variable prefix are proved
+algebraically above. The script also performs bounded searches for
+stable sequences over $\Q$ and finite fields. Neither theorem uses
+the outcomes of these searches.
 \end{remark}
 
 \section*{Author contributions and use of AI}
