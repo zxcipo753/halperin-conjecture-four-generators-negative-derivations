@@ -1,6 +1,6 @@
 cff-version: "1.2.0"
 message: "Please cite this paper when using the results or the accompanying calculations."
-title: "Polynomial orbits and Halperin's conjecture for four generators"
+title: "Divided flows and Halperin's conjecture for five generators"
 authors:
   - family-names: "Peng"
     given-names: "Qian"
@@ -9,7 +9,7 @@ authors:
   - family-names: "Wu"
     given-names: "Peiwei"
     orcid: "https://orcid.org/0009-0008-3096-1669"
-version: "1.1.0"
-date-released: "2026-12-12"
+version: "2.0.0"
+date-released: "2026-12-13"
 repository-code: "https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations"
 license: "CC-BY-4.0"

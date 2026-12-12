@@ -1,9 +1,9 @@
 {
-  "title": "Polynomial orbits and Halperin's conjecture for four generators",
+  "title": "Divided flows and Halperin's conjecture for five generators",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.0",
-  "publication_date": "2026-12-12",
+  "version": "2.0.0",
+  "publication_date": "2026-12-13",
   "license": "cc-by-4.0",
   "creators": [
     {
@@ -17,15 +17,16 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Over a field of characteristic zero, a finite-dimensional quotient of a positively weighted polynomial ring in n variables by n homogeneous equations of positive degrees has no nonzero derivations of negative degree if n is at most four. The same conclusion holds for arbitrary n if at most two variables have weight strictly below the maximum, even when their weights differ. Both results allow arbitrary positive relation degrees. In particular, the rational Serre spectral sequence of every orientable fibration with positively elliptic fiber of even rational homotopy rank at most four collapses at E<sub>2</sub>.</p><p>The proof compares the growth of the relations along polynomial orbits with the largest powers allowed by the weights. Finiteness forces equality for some relation. An intrinsic order bound controls cancellation in the last coordinate, and successive division by the irreducible factors of an eliminant treats incompatible invariant affine equations. In arbitrary dimension, Koszul syzygies of the equations restricted to the variables of maximal weight control the leading terms of the multipliers. A regular prefix in weights (1,1,1,2,2) shows that a deficit of two powers of the orbit parameter can fall to one at the third relation.</p>",
+  "description": "<p>Let A be a weighted Artinian complete intersection over a field of characteristic zero, with n generators of positive integer weights, maximum weight W and homogeneous relation degrees e<sub>1</sub> ≤ ⋯ ≤ e<sub>n</sub>. Every negative-degree derivation of A vanishes if n ≤ 5 or if at most three generators have weight strictly below W. For arbitrary n ≥ 2 and k &gt; 0, every derivation of degree −k vanishes when e<sub>2</sub> &gt; W − k. In particular, e<sub>2</sub> ≥ W suffices for all negative shifts. The rational Serre spectral sequence of an orientable fibration with positively elliptic fiber of even rational homotopy rank at most five therefore collapses at E<sub>2</sub>.</p><p>Successive specialization of a polynomial flow divides its iterates by fractional powers of equation parameters and preserves a nonzero derivation on a finite cover of a component. A filtration of fixed coefficient rings and descent of a primitive invariant treat repeated maximal weights. In five variables a truncated transverse parameter retains the full multiplicities of the zeros of a rational function on an invariant line. A determinant pairing controls triangular derivations even when clearing denominators produces a positive shift.</p><p>Examples exhibit a syzygy of leading terms that leaves a nonzero remainder in the third equation, a divided element surviving on only some components, a triple zero requiring a positive shift, and loss of invariance of the next parameter at e<sub>2</sub> = W − k.</p>",
   "keywords": [
     "Halperin's conjecture",
     "negative derivations",
-    "graded Artinian complete intersections",
+    "divided flows",
+    "weighted Artinian complete intersections",
+    "positive-shift derivations",
+    "locally nilpotent derivations",
     "positively elliptic spaces",
     "rational homotopy theory",
-    "Serre spectral sequence",
-    "locally nilpotent derivations",
-    "Koszul syzygies"
+    "Serre spectral sequence"
   ]
 }
