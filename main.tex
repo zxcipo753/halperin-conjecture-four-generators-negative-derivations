@@ -183,7 +183,10 @@ with equal variable weights. A different approach bounds the
 formal dimension $2\sum_i(e_i-w_i)$ or the Euler characteristic.
 Amann and Kennard~\cite{AK} proved collapse when either is at most
 $16$, and Kennard and Wu~\cite{KW} raised the formal dimension bound
-to $20$.
+to $20$, recording in their preliminaries the negative-degree
+$(k-1)$-lemma of Amann and Kennard. Lemma~\ref{lem:transfer}\textup{(i)}
+extends that one-moving-coordinate principle to derivations of
+arbitrary shift annihilating a top functional.
 
 Markl~\cite[Theorems~1 and~3]{Markl} proved a splitting principle
 for rational fibrations and treated relations homogeneous in
@@ -603,7 +606,7 @@ Suppose $E$ is a derivation of a finite complete intersection over
 a field and $\lambda E=0$ for a top functional.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
 \item If $E$ moves at most one generator, it is zero.
-\item If an equation is $PQ$ with homogeneous factors, $EP=0$
+\item If an equation is $PQ$ with homogeneous factors and $|Q|>0$, $EP=0$
 and $E$ descends on replacing $PQ$ by $Q$, the descended action
 kills a top functional.
 \item Suppose an equation is $s^a$ for a fixed variable $s$.
@@ -616,7 +619,9 @@ derivation on the fiber $s=0$ killing a top functional.
 For (i), let $z$ be the possible moving generator and $b=Ez$.
 Every polynomial $g$ has an antiderivative in $z$ by characteristic
 zero, so $bg$ is a value of $E$. Thus $\lambda(bg)=0$ for all $g$,
-and perfection gives $b=0$.
+and perfection gives $b=0$. For negative-degree derivations this
+recovers the $(k-1)$-lemma of~\cite{AK,KW}; the formulation via
+$\lambda E=0$ applies equally to shifts of nonnegative degree.
 
 For (ii), let $J$ consist of the other equations. The map
 \[
@@ -738,6 +743,8 @@ Here $\mathbf v$ is a possibly empty list of additional
 independent parameters of nonnegative rational weights. Let
 $J$ be the ideal of a nonempty subset of the parameters. For a polynomial
 let $v_J$ be the minimum total exponent in the selected parameters.
+By convention, for the empty selection we set $v_\varnothing(f)=0$ for
+$f\ne0$ and $v_\varnothing(0)=+\infty$.
 It is additive on products by taking lowest parts over the domain
 of the other parameters. For a nonzero integral element $b$ in a
 finite field extension of $\Frac T$, write
@@ -791,7 +798,7 @@ Suppose $\rho=A_0/B_0\ge0$ with $A_0,B_0$ integers and $B_0>0$.
 Choose any root $s^{B_0}=t_j$ in an algebraic extension. If
 $\nu_{(t_j)}(b)\ge\rho$, then $u=b/s^{A_0}$ is integral over $T$.
 \begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
-\item If $t_j\in J$ and $\nu_J(b)\ge c\ge\rho$, then on setting
+\item If $t_j\in J$ and $\nu_J(b)\ge c\ge\rho$ with $c$ rational, then on setting
 $s=0$ the image of $u$ in any domain over the remaining polynomial
 ring has order at least $c-\rho$ in the remaining selected parameters.
 If none remain and $c>\rho$, the image is zero.
@@ -899,7 +906,7 @@ containing homogeneous images of the original $x_l$ such that
 $t_i=f_i(x)$ for $i\ge j$. The images may be zero and need not
 generate $C$. There is no nonzero homogeneous locally nilpotent
 derivation $E$ of degree $-d$, $d>0$, satisfying for some
-$0<\alpha\le1$
+rational $0<\alpha\le1$
 \begin{equation}\label{eq:budget}
  \begin{aligned}
  E\mathbf v&=0,\quad Et_j=0,\qquad W-d<\alpha e_j,\\
@@ -3264,10 +3271,12 @@ In weights $1,1,1,3,4,5$ on $a,b,c,y,z,u$ take
 \]
 and fix $a,b,c$. This finite list includes a linear relation.
 The nonzero row derivatives are $a^2,2zy,2uby$ in rows three,
-five and six. On the chart $a^2=s^2,y=sv$ we have $Dv=s$,
-$Dz=sv$, $Du=bsv$ and $D^2u=bs^2$. The whole field is
-divisible by $s$ on the chart and fixes $s$, so the minimum
-is at least one, and $Dv=s$ gives equality. The divided
+five and six. On the chart $a^2=s^2,y=sv$ there are zero divisors
+$(a-s)(a+s)=0$, with $Dv=s$, $Dz=sv$, $Du=bsv$ and $D^2u=bs^2$.
+On each minimal component of the chart, the derivation preserves
+the component, fixes $s$, and has all generator images divisible
+by $s$, so the order minimum on each minimal component is at least
+one, and $Dv=s$ gives equality. The divided
 field moves $v$ even on the special fiber. Modulo the first
 equation, multiplication by $by$ cycles the exponent of $b$
 in a free basis with exponents of $a,b,c,z,u$ bounded strictly
@@ -3314,15 +3323,20 @@ the scope of those calculations.
 \begin{itemize}[leftmargin=1.7em]
 \item The script checks all $69$ nonempty minors in the four-square
 example and $748$ top-coefficient comparisons for
-Proposition~\ref{prop:det}. The descent grids include $9{,}390$
-cases with $W-k<e<W$ and $18{,}390$ with $e\ge W$. The
-five-variable bounds include $33{,}534$ denominator checks,
-$220{,}924$ gcd checks and $213{,}082$ short-interval checks.
+Proposition~\ref{prop:det}. The arithmetic descent grids perform
+$9{,}390$ loop iterations with $W-k<e<W$ and $18{,}390$ with
+$e\ge W$, including redundant rational representations ($5{,}259$
+and $8{,}799$ distinct reduced cases). The five-variable arithmetic
+grids perform $33{,}534$ denominator-bound checks, $220{,}924$
+gcd-cancellation inequality checks and $213{,}082$ short-interval
+inequality checks.
 \item For simultaneous division the script checks $4{,}092$
-block exponent encodings and $714$ strict coupling divisions.
-The affine estimates cover $27{,}384$ exponent cases and
-$143{,}586$ weight profiles, including $11{,}436$ with both
-$Y=T$ and $e_1=e_2$. There are $10{,}560$ tests of capping
+block exponent encodings and $714$ strict-coupling
+exponent-inequality checks.
+The affine arithmetic grids cover $27{,}384$ exponent cases and
+$143{,}586$ weight profiles (including $2{,}160$ auxiliary tuples
+with $e_1=T$ and $11{,}436$ profiles with both $Y=T$ and
+$e_1=e_2$). There are $10{,}560$ tests of capping
 a valuation at the numerator multiplicity.
 \item In each of the two three-variable transfers it compares
 $144$ pairing entries and $36$ products by variables. In

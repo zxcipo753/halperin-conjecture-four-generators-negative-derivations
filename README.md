@@ -2,7 +2,7 @@
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
 
-**3.0.0** · **2026-12-13** · [Repository](https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations) · [Manuscript source](main.tex) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json)
+**3.1.0** · **2026-12-13** · [Repository](https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations) · [Manuscript source](main.tex) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json)
 
 ## Results
 
@@ -54,8 +54,8 @@ Across both fields all **614 matrices** with **3,472 source columns** have zero 
 
 ### Identities and bounded searches
 
-- The calculations include 69 nonempty Jacobian minors, 748 top-coefficient comparisons, 9,390 descent cases with $W-k<e<W$ and 18,390 with $e\ge W$. The five-variable grids cover 33,534 denominator bounds, 220,924 gcd checks and 213,082 short-interval checks.
-- The block tests include 4,092 exponent encodings and 714 strict coupling divisions. The affine estimates cover 27,384 monic exponent cases, 143,586 weight profiles with 11,436 double ties, and 10,560 valuation caps.
+- The calculations include 69 nonempty Jacobian minors, 748 top-coefficient comparisons, and arithmetic descent-grid iterations numbering 9,390 with $W-k<e<W$ and 18,390 with $e\ge W$ (including repeated rational representations; 5,259 and 8,799 distinct reduced cases). The five-variable arithmetic grids cover 33,534 denominator-bound checks, 220,924 gcd-cancellation inequality checks and 213,082 short-interval inequality checks.
+- The block tests include 4,092 exponent encodings and 714 strict-coupling exponent-inequality checks. The affine arithmetic grids cover 27,384 monic exponent cases, 143,586 weight profiles (including 2,160 auxiliary tuples with $e_1=T$ and 11,436 double ties), and 10,560 valuation caps.
 - The examples include the doubly singular pair, the twisted cubic determinant $-656$, the three-cube obstruction with 21 low-degree monomials, the minimum $\lambda=1$ and the boundaries $e_2=W-k$ and $e_3=W-k$. Each of two common quotients gives 144 pairing entries and 36 module products. The specialized relative Koszul homology dimensions are $(2,4,2,0)$.
 - The inverse search samples successive equations over $\mathbb Q$ and $\mathbb F_{101}$. For a stable prefix ideal $J\subseteq\mathfrak m^2$ it computes the kernel from $(R_d\cap\mathfrak m^2)/J_d$ to $R_{d-k}/J_{d-k}$, where $\mathfrak m=(x_1,\ldots,x_n)$ and $J_d=J\cap R_d$. Over $\mathbb F_{13}$ it enumerates projective choices for eight five-variable chain profiles with necessary axis tests. It visits 11,480 nodes, computes 3,583 restricted kernels and reaches no full list after pruning.
 
