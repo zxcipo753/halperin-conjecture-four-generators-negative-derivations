@@ -1,0 +1,31 @@
+{
+  "title": "Polynomial orbits and Halperin's conjecture for four generators",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "license": "cc-by-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Over a field of characteristic zero, a finite-dimensional quotient of a positively weighted polynomial ring in n variables by n homogeneous equations of positive degrees has no nonzero derivations of negative degree if n is at most four. The same conclusion holds for arbitrary n if at most two variables have weight strictly below the maximum, even when their weights differ. Both results allow arbitrary positive relation degrees. In particular, the rational Serre spectral sequence of every orientable fibration with positively elliptic fiber of even rational homotopy rank at most four collapses at E<sub>2</sub>.</p><p>The proof compares the growth of the relations along polynomial orbits with the largest powers allowed by the weights. Finiteness forces equality for some relation. An intrinsic order bound controls cancellation in the last coordinate, and successive division by the irreducible factors of an eliminant treats incompatible invariant affine equations. In arbitrary dimension, Koszul syzygies of the equations restricted to the variables of maximal weight control the leading terms of the multipliers. A regular prefix in weights (1,1,1,2,2) shows that a deficit of two powers of the orbit parameter can fall to one at the third relation.</p>",
+  "keywords": [
+    "Halperin's conjecture",
+    "negative derivations",
+    "graded Artinian complete intersections",
+    "positively elliptic spaces",
+    "rational homotopy theory",
+    "Serre spectral sequence",
+    "locally nilpotent derivations",
+    "Koszul syzygies"
+  ]
+}
