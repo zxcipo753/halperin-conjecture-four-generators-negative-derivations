@@ -1,16 +1,24 @@
-"""Exact examples and bounded searches for weighted complete intersections.
+"""Exact examples, identities and bounded searches for weighted complete intersections.
 
-All inputs are built in. The universal vanishing results are proved algebraically.
+All inputs are built in. The universal vanishing theorems are proved algebraically.
 
-The ideal and Jacobian routines use exponent tuples and sparse row reduction.
-The second polynomial representation uses sorted words for explicit, monic
-normal forms. In particular it avoids building the entire ambient monomial
-space for the two large six-variable multiplication pairings.
+This standalone companion combines two exact rational/finite-field verification suites:
+1. Arbitrary-rank and lower-block suite: sparse exponent-tuple ideals/Jacobians,
+   sorted-word monic normal forms, pairing transfers, arithmetic descent grids,
+   inverse equation searches, and 204 named semantic negative controls.
+2. Seven-generator and enlarged-base suite: two independent graded Jacobian rank
+   engines (18 square systems, 113 shifts, 4,080 source columns), 54 mixed local
+   systems, 15 thickened two-tail systems over Q and three prime fields (up to
+   p = 1,000,003), divided-action/Frobenius/conductor/Newton checks, and 90 named
+   semantic negative controls (NC-01 through NC-90).
 """
+import argparse
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
 from itertools import combinations, permutations, product
+import json
+from math import comb, factorial, gcd, isqrt
 
 
 controls = []
@@ -2689,7 +2697,7 @@ def positive_controls():
     print("Square-zero controls n = 5, 6, 7 over Q and F101, kernel dimensions 4, 5, 6")
 
 
-def main():
+def run_arbitrary_rank_suite():
     exact_examples()
     five_variable_barrier()
     additional_certificates()
@@ -2730,6 +2738,1321 @@ def main():
     print("Named semantic negative controls rejected", len(controls))
     for i, name in enumerate(controls, 1):
         print(f"  {i:03d}  {name}")
+    return len(controls)
+
+
+
+
+# --- Seven-generator and enlarged-base verification suite ---
+
+n7_controls = {}
+metrics = {}
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def nc(number, diagnostic, test, *args):
+    key = "NC-%02d" % number
+    need(key not in n7_controls and diagnostic not in n7_controls.values(), "duplicate mutation")
+    try:
+        need(test(*args), diagnostic)
+    except ValueError as exc:
+        need(exc.args == (diagnostic,), "unintended failure in " + key)
+        n7_controls[key] = diagnostic
+    else:
+        raise RuntimeError("mutation accepted in " + key)
+
+
+def equal(left, right):
+    return left == right
+
+
+zero = (0,) * 7
+one = Fraction(1)
+
+
+def n7_plus(a, b):
+    return tuple(x + y for x, y in zip(a, b))
+
+
+def diff(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def divides(a, b):
+    return all(x <= y for x, y in zip(a, b))
+
+
+def degree(m, w):
+    return sum(a * b for a, b in zip(m, w))
+
+
+def unit(i):
+    return tuple(int(i == j) for j in range(7))
+
+
+def n7_addto(d, m, c):
+    t = d.get(m, 0) + c
+    if t:
+        d[m] = t
+    else:
+        d.pop(m, None)
+
+
+def subtract(d, row, c, shift=None):
+    for m, x in row.items():
+        n7_addto(d, m if shift is None else n7_plus(m, shift), -c * x)
+
+
+def monic(d, pivot):
+    t = d[pivot]
+    if t == 1:
+        return d
+    return {m: Fraction(x, t) for m, x in d.items()}
+
+
+class n7_Poly(dict):
+    def __add__(self, other):
+        d = n7_Poly(self)
+        for m, c in scalar(other).items():
+            n7_addto(d, m, c)
+        return d
+
+    __radd__ = __add__
+
+    def __neg__(self):
+        return n7_Poly({m: -c for m, c in self.items()})
+
+    def __sub__(self, other):
+        return self + (-other)
+
+    def __rsub__(self, other):
+        return other + (-self)
+
+    def __mul__(self, other):
+        d = n7_Poly()
+        for m, c in self.items():
+            for n, b in scalar(other).items():
+                n7_addto(d, n7_plus(m, n), c * b)
+        return d
+
+    __rmul__ = __mul__
+
+    def __pow__(self, k):
+        need(isinstance(k, int) and k >= 0, "power")
+        d = scalar(1)
+        for _ in range(k):
+            d = d * self
+        return d
+
+    def partial(self, i):
+        return n7_Poly({diff(m, unit(i)): x * m[i] for m, x in self.items() if m[i]})
+
+    def act(self, field):
+        return sum((self.partial(i) * a for i, a in enumerate(field) if a), n7_Poly())
+
+    def sub(self, vals):
+        d = n7_Poly()
+        for m, c in self.items():
+            t = scalar(c)
+            for j, k in enumerate(m):
+                if k:
+                    t = t * scalar(vals[j]) ** k
+            d += t
+        return d
+
+
+def scalar(x):
+    if isinstance(x, n7_Poly):
+        return x
+    return n7_Poly({zero: x}) if x else n7_Poly()
+
+
+V = tuple(n7_Poly({unit(i): 1}) for i in range(7))
+
+
+def n7_weight(f, w):
+    need(bool(f), "empty row")
+    ds = {degree(m, w) for m in f}
+    need(len(ds) == 1, "inhomogeneous")
+    d = ds.pop()
+    need(d > 0, "constant row")
+    return d
+
+
+def schema(w, fs):
+    need(len(w) == len(fs) == 7, "square")
+    need(min(w) > 0, "weight positivity")
+    need(w == tuple(sorted(w)), "weight order")
+    es = tuple(n7_weight(f, w) for f in fs)
+    need(es == tuple(sorted(es)), "row order")
+    need(all(sum(m) > 1 for f in fs for m in f), "linear")
+    return es
+
+
+def field_degree(w, field, k):
+    need(k > 0, "negative shift")
+    need(len(field) == 7, "field size")
+    for i, a in enumerate(field):
+        if a:
+            need(all(degree(m, w) == w[i] - k for m in a), "wrong velocity degree")
+            need(all(all(w[j] < w[i] for j in range(7) if m[j]) for m in a),
+                 "nontriangular image")
+
+
+# Lexicographic Buchberger algorithm. Coefficients stay rational.
+def reduce_poly(f, basis):
+    if isinstance(basis, Macaulay):
+        return basis.normal(f)
+    d = dict(f)
+    out = n7_Poly()
+    while d:
+        m = max(d)
+        for t, g in basis:
+            if divides(t, m):
+                subtract(d, g, d[m], diff(m, t))
+                break
+        else:
+            out[m] = d.pop(m)
+    return out
+
+
+def spair(a, b):
+    m, f = a
+    n, g = b
+    z = tuple(max(x, y) for x, y in zip(m, n))
+    d = {}
+    subtract(d, f, -1, diff(z, m))
+    subtract(d, g, 1, diff(z, n))
+    return d
+
+
+def groebner(fs):
+    basis = []
+    pairs = []
+
+    def insert(f):
+        d = reduce_poly(f, basis)
+        if d:
+            m = max(d)
+            for j, (n, _) in enumerate(basis):
+                if any(x and y for x, y in zip(m, n)):
+                    pairs.append((j, len(basis)))
+            basis.append((m, monic(d, m)))
+
+    for f in fs:
+        insert(f)
+    while pairs:
+        i, j = pairs.pop()
+        insert(spair(basis[i], basis[j]))
+    for f in fs:
+        need(not reduce_poly(f, basis), "row remainder")
+    for a, b in combinations(basis, 2):
+        need(not reduce_poly(spair(a, b), basis), "pair remainder")
+    return basis
+
+
+def bounds(basis):
+    caps = []
+    for i in range(7):
+        pure = [m[i] for m, _ in basis if m[i] and sum(m) == m[i]]
+        need(bool(pure), "missing pure leading power")
+        caps.append(min(pure))
+    return caps
+
+
+def series(w, es, basis):
+    # Count the standard monomials by inclusion and exclusion of lcm multiples.
+    num = {zero: 1}
+    for m, _ in basis:
+        for n, c in tuple(num.items()):
+            n7_addto(num, tuple(max(a, b) for a, b in zip(n, m)), -c)
+    got = {}
+    for m, c in num.items():
+        n7_addto(got, degree(m, w), c)
+    want = {0: 1}
+    for e in es:
+        for i, c in tuple(want.items()):
+            n7_addto(want, i + e, -c)
+    need(got == want, "Hilbert numerator")
+    v = one
+    for e, d in zip(es, w):
+        v *= Fraction(e, d)
+    need(v.denominator == 1 and v > 0, "length")
+    return v.numerator
+
+
+def echelon(cols):
+    pivots = {}
+    count = 0
+    for d in cols:
+        count += 1
+        d = dict(d)
+        while d:
+            m = max(d)
+            if m not in pivots:
+                pivots[m] = monic(d, m)
+                break
+            subtract(d, pivots[m], d[m])
+    return count, count - len(pivots)
+
+
+@lru_cache(maxsize=128)
+def monomials(w, d):
+    if d < 0:
+        return ()
+    if not w:
+        return ((),) if not d else ()
+    return tuple(m + (i,) for i in range(d // w[-1] + 1)
+                 for m in monomials(w[:-1], d - w[-1] * i))
+
+
+def kernel(w, fs, basis, k):
+    def columns():
+        for i, wi in enumerate(w):
+            parts = [(j, f.partial(i)) for j, f in enumerate(fs)]
+            for m in monomials(w, wi - k):
+                if any(divides(n, m) for n, _ in basis):
+                    continue
+                col = {}
+                for j, p in parts:
+                    if p:
+                        d = {n7_plus(t, m): c for t, c in p.items()}
+                        for t, c in reduce_poly(d, basis).items():
+                            col[(j, t)] = c
+                yield col
+    return echelon(columns())
+
+
+def uses(f, j):
+    return any(m[j] for m in f)
+
+
+def configurations():
+    x, y, p, q, u, v, z = V
+    # The fourth slot changes role with the number of fixed coordinates.
+    yield ("1a", 1, (1,1,1,1,1,4,4),
+           (x*x+y*p, y*y, p*p, q**5+q*v, u**5+u*v, v*v, z**3),
+           (0,0,0,0,0,x*y*q,x*y*u), 3)
+    yield ("1b", 1, (1,1,1,1,2,5,5),
+           (x*x+y*p, y*y, p**3+y*u, q**6+q*v, u**4+q**3*v, v*v,z**3),
+           (0,0,0,0,y,p*q**3,p**2*u), 3)
+    F = x*u-y*q+y**4+p**4
+    G = F+x**4
+    lo = (0,0,0,x*x,x*y)
+    yield ("2", 2, (1,1,1,3,3,6,6),
+           (F,G,p**5,q**3+q*v,u**3+u*v,v*v,z**3),
+           lo+(p*p*q,p*p*u), 3)
+    yield ("3a", 3, (1,1,1,1,1,2,5),
+           (x*x+y*p,y*y,p**3+y*v,q**6+q*z,u**6+u*z,v**4,z*z),
+           (0,0,0,0,0,y,p*u**3), 3)
+    J = y*v-p*p*u+p**4
+    pair = (x*x+y*p,y*y)
+    trial = (0,0,0,0,y,p*p,u*q**3)
+    yield ("3b", 3, (1,1,1,1,2,3,6),
+           pair+(J,q**7+q*z,u**4,v**3,z*z),trial,3)
+    yield ("3d",3,(1,1,1,1,2,3,6),
+           pair+(J,u**4,v**3,q**9+q**3*z,z*z),trial,3)
+    yield ("3e",3,(1,1,1,1,3,3,5),
+           (x*x+y*p,x*x+y*p+y*y,x*v-y*u+p**4,u*u,v*v,q**6+q*z,z*z),
+           (0,0,0,0,x*q,y*q,x*p**3),3)
+    yield ("3c", 3, (1,1,1,1,2,2,4),
+           pair+(y*v-x*u+p**3,q**5+q*z,u**3,v**3,z*z),
+           (0,0,0,0,y,x,u*q),3)
+    for name, H in (("4a",p**5+x*v),("4b",p**5)):
+        yield (name, 4, (1,1,1,3,3,4,6),
+               (F,G,H,v*v,q**3,u**3,z*z),lo+(x**3,p*p*u),3)
+    yield ("5a",5,(1,1,1,1,2,3,6),
+           pair+(J,q**5+y**3*u,u**4,v**3,z*z),trial,4)
+    yield ("5b",5,(1,1,1,3,3,4,9),
+           (F,G,p**5+x*v,v*v+2*p**5*q,q**4,u**4,z*z),lo+(x**3,p**5*u),4)
+    yield ("5c",5,(1,1,1,1,3,3,6),
+           (x*x+y*p,x*v-y*u+y**4,x*v-y*u+y**4+p**4,q**5,u**3,v**3,z*z),
+           (0,0,0,0,x*x,x*y,q*q*u),4)
+    x,y,p,q = V[1],V[2],V[3],V[0]
+    F = x*v-y*u+x**4+p**4
+    G = F+x*p**3
+    H = p*(x*v-y*u)+q**5
+    yield ("6b",6,(1,1,1,1,3,3,9),
+           (F,G,H,u*H+y**8,u**4,v**4,z*z),(0,0,0,0,x*p,y*p,q**8),4)
+    x,y,p,q = V[:4]
+    F = x*v-y*u+x**4+p**4
+    G = F+x*p**3
+    for tag, d in (("6",3),("short",2)):
+        H = p**d*u+q**(3+d)
+        L = 2*q**(3+d)*u+p**d*u*u+2*y**(6+d)
+        yield (tag,6 if d == 3 else 0,(1,1,1,1,3,3,7+d),
+               (F,G,H,L,u**4,v**4,z*z),(0,0,0,0,x*p,y*p,q**(6+d)),4)
+
+
+def n7_det(rows):
+    if len(rows) == 1:
+        return rows[0][0]
+    return sum((-1)**i * c * n7_det([r[:i]+r[i+1:] for r in rows[1:]])
+               for i,c in enumerate(rows[0]))
+
+
+def insert_integer(piv, vec):
+    a = dict(vec)
+    while a:
+        k = min(a)
+        if k not in piv:
+            piv[k] = a
+            return
+        row = piv[k]
+        l, r = row[k], a[k]
+        a = {m: l*v for m,v in a.items()}
+        for m,v in row.items():
+            n7_addto(a,m,-r*v)
+        h = 0
+        for v in a.values():
+            h = gcd(h,v)
+        if h > 1:
+            a = {m:v//h for m,v in a.items()}
+
+
+class Macaulay:
+    def __init__(self, fs):
+        self.rules = [(m,j,f) for j,f in enumerate(fs) for m in f]
+        self.cache = {}
+
+    def block(self, m):
+        todo = [m]
+        visited = {m}
+        used = set()
+        piv = {}
+        while todo:
+            t = todo.pop()
+            for term,j,f in self.rules:
+                if any(i>l for i,l in zip(term,t)):
+                    continue
+                a = tuple(i-l for i,l in zip(t,term))
+                if (j,a) in used:
+                    continue
+                used.add((j,a))
+                row = {tuple(i+l for i,l in zip(a,b)):c for b,c in f.items()}
+                for b in row:
+                    if b not in visited:
+                        todo.append(b)
+                        visited.add(b)
+                insert_integer(piv,row)
+        for t in sorted(visited,reverse=True):
+            if t not in piv:
+                self.cache[t]={t:1}
+                continue
+            v = {}
+            for s,c in piv[t].items():
+                if s != t:
+                    for b,u in self.cache[s].items():
+                        n7_addto(v,b,Fraction(-c*u,piv[t][t]))
+            self.cache[t]=v
+
+    def normal(self,f):
+        out=n7_Poly()
+        for m,c in f.items():
+            if m not in self.cache:
+                self.block(m)
+            for b,v in self.cache[m].items():
+                n7_addto(out,b,c*v)
+        return out
+
+
+def slices(w, d):
+    def extend(j, r, path):
+        if r<0:
+            return
+        if j == len(w)-1:
+            if r%w[j]==0:
+                yield path+(r//w[j],)
+            return
+        for a in range(r//w[j]+1):
+            yield from extend(j+1,r-a*w[j],path+(a,))
+    yield from extend(0,d,())
+
+
+def integer_vector(v):
+    den=1
+    for c in v.values():
+        den=den*c.denominator//gcd(den,c.denominator)
+    return {t:c.numerator*(den//c.denominator) for t,c in v.items()}
+
+
+def alternative_kernel(w, fs, mat, k):
+    # Use the entire polynomial source. Subtract the dimension of the
+    # obvious kernel from the rank of the source quotient map separately.
+    source, target = {}, {}
+    for i,wi in enumerate(w):
+        for u in slices(w,wi-k):
+            normal = mat.normal({u:1})
+            if not normal:
+                continue
+            insert_integer(source,integer_vector({(i,m):c for m,c in normal.items()}))
+            v={}
+            for j,f in enumerate(fs):
+                image={}
+                for m,c in f.items():
+                    if m[i]:
+                        t=list(map(sum,zip(m,u)))
+                        t[i]-=1
+                        image[tuple(t)] = c*m[i]
+                for t,r in mat.normal(image).items():
+                    v[j,t] = r
+            insert_integer(target,integer_vector(v))
+    return len(source),len(source)-len(target)
+
+
+def dimension(vectors):
+    return len(vectors)-echelon(vectors)[1]
+def local_flag_search():
+    # Pass to auxiliary coordinates b. In these coordinates all rows are
+    # homogeneous quadrics with coprime square leading terms in reverse lex
+    # variable priority. Velocity candidates are polynomials of degree <= 2
+    # in the ORIGINAL preceding coordinates (constants included).
+    profiles=cols0=fullnull=orderednull=0
+    for n in (4,5):
+        start=7-n
+        x,y,u,v,z=V[2:]
+        for a,b,t in product((-1,0,1),repeat=3):
+            coords=list(V)
+            rev=list(V)
+            coords[5]=v+t*z
+            coords[4]=u+b*v*z
+            coords[3]=y+a*u*v
+            rev[5]=v-t*z
+            rev[4]=u-b*rev[5]*z
+            rev[3]=y-a*rev[4]*rev[5]
+            if n==5:
+                coords[2]=x+b*y*z
+                rev[2]=x-b*rev[3]*z
+            need(all(rev[j].sub(coords)==V[j] for j in range(start,7)),"mixed inverse")
+            rows=tuple(V[j]**2-(V[j-2]*V[j-1] if j>=start+2 else 0)
+                       for j in range(start,7))
+            original=tuple(R.sub(rev) for R in rows)
+            need(all(f.sub(coords)==R for f,R in zip(original,rows)),"mixed rows")
+            def normal(poly,stop):
+                ans={}
+                for m,c in poly.items():
+                    v0=list(m)
+                    for j in range(start+stop-1,start-1,-1):
+                        pairs,v0[j]=divmod(v0[j],2)
+                        if pairs:
+                            if j<start+2:
+                                break
+                            v0[j-1]+=pairs
+                            v0[j-2]+=pairs
+                    else:
+                        n7_addto(ans,tuple(v0),c)
+                return ans
+            ordered_cols=[]
+            final_cols=[]
+            images=[]
+            for j in range(4,7):
+                n7_jac=[f.partial(j).sub(coords) for f in original]
+                lighter=coords[start:j]
+                candidates=[scalar(1)]+lighter+[c*d for i,c in enumerate(lighter) for d in lighter[:i+1]]
+                for P in candidates:
+                    im={(j,m):val for m,val in normal(P,n).items()}
+                    images.append(im)
+                    wcol={}
+                    fcol={}
+                    for h,f in enumerate(n7_jac):
+                        if f:
+                            jacP=P*f
+                            for m,c in normal(jacP,h).items():
+                                wcol[h,m]=c
+                            for m,c in normal(jacP,n).items():
+                                fcol[h,m]=c
+                    ordered_cols.append(wcol)
+                    final_cols.append(fcol)
+            def projected(cols):
+                joint=[dict(image) for image in images]
+                for v0,col in zip(joint,cols):
+                    for key,c in col.items():
+                        v0[(9,key)]=c
+                return dimension(joint)-dimension(cols)
+            d0,d1=projected(final_cols),projected(ordered_cols)
+            need(0<=d1<=d0,"ordered subspace")
+            profiles+=1
+            cols0+=len(images)
+            fullnull+=d0
+            orderednull+=d1
+    need(orderednull==0 and fullnull>0,"ordered local search")
+    return profiles, cols0, fullnull, orderednull
+
+def extra_models():
+    x, y, p, q, u, v, z = V
+    # At x=y=0 both gradients of the fixed pair vanish.
+    for j in (3, 4):
+        w = (1, 1, 1, 1, j, j, j+2)
+        h = j+1
+        F = p*x**2 + y**3
+        G = y**3
+        H = y*v - x*u + p**h + x**h
+        rows = (F, G, H, u**2, v**2, q**(2*j+1)+q**(j-1)*z, z**2)
+        yield "singular%d" % j, 3, w, rows, (0,0,0,0,y**2*q**(j-3),x*y*q**(j-3),q**(j+1)), 3
+
+
+def rank_certificates():
+    count = cols = shifts = 0
+    for name, label, w, fs, field, prefix in list(configurations()) + list(extra_models()):
+        if name == "5b":
+            # Cyclic permutation of three equal-weight fixed slots for lex order.
+            perm = (V[2],V[0],V[1])+V[3:]
+            fs = tuple(h.sub(perm) for h in fs)
+            field = tuple(scalar(h).sub(perm) for h in field)
+        degrees = schema(w, fs)
+        field_degree(w, field, 1)
+        basis = groebner(fs)
+        bounds(basis)
+        length = series(w, degrees, basis)
+        need(length > 0, "empty complete intersection")
+        mat = Macaulay(fs)
+        for i in range(prefix+1):
+            v = fs[i].act(field)
+            for full in (False, True):
+                small = fs if full else fs[:i]
+                g = basis if full else groebner(small)
+                m = mat if full else Macaulay(small)
+                need(bool(reduce_poly(v,g)) == bool(m.normal(v)) == (i == prefix),
+                     "inconsistent prefix obstruction " + name)
+        for k in range(1, w[-1]+1):
+            dim, null = kernel(w,fs,basis,k)
+            need((dim,null) == alternative_kernel(w,fs,mat,k) and null == 0,
+                 "mismatched quotient derivative ranks " + name)
+            shifts += 1
+            cols += dim
+        count += 1
+    return count, shifts, cols
+
+
+def residue(f, basis):
+    return reduce_poly(scalar(f), basis)
+
+
+def poly_flow(f, field, t):
+    h = scalar(f)
+    out = h
+    for j in range(1, 64):
+        h = h.act(field)
+        if not h:
+            return out
+        out += h*t**j*Fraction(1, factorial(j))
+    raise RuntimeError("orbit outside certified degree bound")
+
+
+def tdegree(f, i):
+    return max(m[i] for m in f)
+
+
+def first_order(f, i):
+    need(f, "zero element has no finite order")
+    return min(m[i] for m in f)
+
+
+def arithmetic_controls():
+    x,y,p,q,u,v,z = V
+    cases = list(configurations())
+    need(len(cases) == 16, "regression count")
+    _, _, w, fs, field, r = cases[6]
+    gb = groebner(fs)
+    mat = Macaulay(fs)
+    d = schema(w, fs)
+    L = series(w,d,gb)
+    need(L == 768, "3e length mismatch")
+    nc(1, "Mixed row has two weights", lambda h: len({degree(m,w) for m in h}) == 1, fs[2]+x)
+    nc(2, "Velocity violates the negative shift", lambda h: n7_weight(h,w)==w[4]-1, x*x*q)
+    nc(3, "A missing top equation leaves a free axis",
+       lambda b: any(m[6] and sum(m)==m[6] for m,_ in b), groebner(fs[:-1]))
+    nc(4, "Killing the mixed velocity changes the third gradient", lambda a: not mat.normal(fs[2].act(a)),
+       field[:4]+(0,)+field[5:])
+    nc(5, "The first pure square obstructs the extension", lambda a: not residue(fs[3].act(a),gb), field)
+    nc(6, "Conflating y squared with xy changes the quotient", lambda h: not mat.normal(h), x*y*q)
+    nc(7, "The transverse fourth layer cannot be discarded", lambda h: not residue(h,gb), x**3)
+    nc(8, "Counting a leading multiple as a standard monomial", lambda m: all(not divides(b,m) for b,_ in gb),
+       max(fs[0]))
+    nc(9, "The quotient source omits a nonzero shift-one column",
+       equal, kernel(w,fs,gb,1)[0]-1, alternative_kernel(w,fs,mat,1)[0])
+    nc(10, "Source nullity before quotient is not induced nullity",
+       equal, sum(len(monomials(w,j-1)) for j in w), kernel(w,fs,gb,1)[0])
+    # Flow cancellation and the group law, with p,q as time coordinates.
+    # D u=x, D v=u, D z=v and a rational coefficient at order three.
+    a = (0,0,0,0,x,u,v)
+    phi = [poly_flow(r,a,p) for r in V]
+    psi = [poly_flow(r,a,q) for r in V]
+    f = u*u-2*x*v
+    need(poly_flow(f,a,p) == f and phi[6] == z+p*v+p*p*u*Fraction(1,2)+p**3*x*Fraction(1,6),
+         "cancellation or exponential")
+    for h in [x,y,u,v,z,x*z+u*v,f]:
+        need(poly_flow(h,a,p)==h.sub(phi), "exponential multiplicativity")
+        need(poly_flow(h,a,p).sub(psi)==poly_flow(h,a,p+q), "additive law")
+        need(poly_flow(h,a,p).partial(2)==poly_flow(h.act(a),a,p), "time derivative")
+    nc(11, "The cubic Taylor coefficient requires a factorial", equal,
+       phi[6], z+p*v+p*p*u*Fraction(1,2)+p**3*x)
+    nc(12, "Ordinary moving degree misses invariant cancellation", equal, tdegree(poly_flow(f,a,p),2), 2)
+    nc(13, "Deleting the middle translation breaks the group law", equal,
+       phi[6].sub(psi[:5]+[v,z]), poly_flow(z,a,p+q))
+    nc(14, "The derivative of the orbit omits the quadratic time term",
+       equal, phi[6].partial(2),v+p*u)
+    nc(15, "Using positive time twice is not inversion",equal,phi[4].sub(phi),u)
+    # A square stable list with trivial induced field, Du=x^2,
+    # rows x^2,u^m. The defect step is sharp for m=1.
+    grid = 0
+    for d0 in range(1,5):
+        for k in range(1,5):
+            for m in range(1,8):
+                A = (0,0,0,0,x**d0,0,0)
+                rows = (x**d0,u**m)
+                orbits = [poly_flow(h,A,p) for h in rows]
+                lam = Fraction(1,d0+k)
+                defects = [s - Fraction(tdegree(h,2),lam) for h,s in zip(orbits,(d0,m*(d0+k)))]
+                need(defects == [d0,0] and defects[0] == Fraction(1,lam)-k, "sharp defect chain")
+                need(rows[1].act(A)==m*u**(m-1)*rows[0], "predecessor")
+                grid += 1
+    nc(16, "A fixed row must have orbit degree zero",equal,tdegree(orbits[0],2),1)
+    nc(17, "The maximal orbit slope uses weight not ordinary degree", equal,lam,Fraction(1,d0))
+    nc(18, "Charging the shift twice loses the terminal defect",
+       lambda rhs: defects[0]<=rhs, Fraction(1,lam)-2*k)
+    nc(19, "A top power cannot lose its zero-defect witness",equal,defects[1],1)
+    dual = groebner((x*x,))
+    nc(20, "Flow degrees need not add on a double structure", equal,
+       tdegree(residue((u+p*x)**2,dual),2),2)
+    metrics["defect_chains"] = grid
+
+
+def skew_models():
+    x,y,p,q,u,v,z = V
+    # A genuine finite local CI with skew triangular translations but only
+    # final-ideal stability. The quotient is Q[u,v] modulo the two cubes.
+    rows = (x-u*u*v,y+u*v*v,u**3,v**3)
+    gb = groebner(rows)
+    D = (0,0,0,0,x,y,0)
+    def red(h):
+        return residue(h,gb)
+    need(all(not red(f.act(D)) for f in rows), "local stability")
+    B = [u**i*v**j for i in range(3) for j in range(3)]
+    top = max(u**2*v**2)
+    def tau(h):
+        return red(h).get(top,0)
+    def pair(h):
+        return {i: tau(h*b) for i,b in enumerate(B) if tau(h*b)}
+    need(dimension([pair(b) for b in B]) == 9, "local Gorenstein rank")
+    skew = 0
+    for b,c in product(B,repeat=2):
+        need(tau(b.act(D)*c)+tau(b*c.act(D)) == 0, "skew identity")
+        skew += 1
+    need(red(x) and red(y) and not red(x*x) and not red(y*y) and not red(x*y),
+         "fixed subalgebra")
+    need(dimension([red(b) for b in (scalar(1),x,y)]) == 3, "fixed rank")
+    need(dimension([red(x*b) for b in (scalar(1),u,u*u,y,x)]) == 1, "cyclic velocity")
+    need(all(f.act(D) for f in rows), "no first invariant in displayed list")
+    need(not red(x*v+y*u) and tau(x*v)==1 and tau(y*u)==-1, "translation signs")
+    nc(21, "Perfect multiplication alone does not kill Du",lambda h:not red(h),u.act(D))
+    nc(22, "A second translation survives in the local algebra",lambda h:not red(h),v.act(D))
+    nc(23, "An ordered first row must vanish before reduction",equal,rows[0].act(D),n7_Poly())
+    nc(24, "The fixed subalgebra has two socle directions",equal,dimension([red(x),red(y)]),1)
+    nc(25, "The second velocity is outside the primitive ideal",
+       equal,dimension([red(x),red(x*u),red(x*u*u),red(y)]),1)
+    nc(26, "Changing the sign of Dv destroys skew symmetry",
+       equal,tau(x*v)-tau(y*u),0)
+    nc(27, "Dropping the v cube invalidates stability of y plus uv squared",
+       lambda h: not residue(h,groebner(rows[:-1])),rows[1].act(D))
+    nc(28, "The multiplication functional must see the top class",
+       equal,dimension([{i: red(b*c).get(max(u*v),0) for i,c in enumerate(B)
+                         if red(b*c).get(max(u*v),0)} for b in B]),9)
+    nc(29, "The linear translation cannot be read as a negative weighted lift",
+       lambda pair: pair[0]<pair[1],(2*3+4,3))
+    nc(30, "A square-zero velocity does not annihilate all products", lambda h:not red(h), x*v)
+    metrics["local_skew_pairs"] = skew
+
+
+def n7_jac(f, indices):
+    return [[h.partial(i) for i in indices] for h in f]
+
+
+def mm(a,b):
+    return [[sum((v*w for v,w in zip(row,col)),n7_Poly()) for col in zip(*b)] for row in a]
+
+
+def determinant_tests():
+    x,y,p,q,u,v,z = V
+    # Seven squares and a lift inducing zero but with nonzero derivative upstairs.
+    rows = [h*h for h in V]
+    field = [n7_Poly()] + rows[:-1]
+    gb = groebner(rows)
+    J = n7_jac(rows,range(7))
+    E = n7_jac(field,range(7))
+    M = [[2*V[i] if i == j+1 else n7_Poly() for j in range(7)] for i in range(7)]
+    lhs,rhs = mm(M,J),mm(J,E)
+    count = 0
+    for i in range(7):
+        need(rows[i].act(field)==sum((a*b for a,b in zip(M[i],rows)),n7_Poly()), "chain matrix")
+        for j in range(7):
+            need(not residue(J[i][j].act(field)-lhs[i][j]+rhs[i][j],gb),"matrix derivative")
+            count += 1
+    prod = scalar(1)
+    for i in range(7):
+        prod *= J[i][i]
+    need(sum(M[i][i]-E[i][i] for i in range(7))==n7_Poly(),"vanishing trace")
+    need(prod.act(field) and not residue(prod.act(field),gb) and residue(prod,gb),"top determinant")
+    need(all(not residue(prod*w,gb) for w in V),"socle")
+    # A nonzero trace example on a nondiagonal basis tests both signs.
+    f = (x*x+y*y,y*y)
+    a = (2*x,3*y,0,0,0,0,0)
+    g = groebner(f)
+    J0 = n7_det(n7_jac(f,(0,1)))
+    need(f[0].act(a)==4*f[0]+2*f[1] and f[1].act(a)==6*f[1], "Euler row change")
+    need(J0.act(a)==(10-5)*J0 and residue(J0,g),"trace correction")
+    nc(31, "The Jacobian identity is only a congruence",equal, prod.act(field),n7_Poly())
+    nc(32, "The column correction in the matrix identity is necessary",
+       lambda h: not residue(h,gb), J[1][0].act(field)-lhs[1][0])
+    nc(33, "The row replacement cannot be omitted",lambda h:not residue(h,gb),rhs[3][2])
+    nc(34, "A Jacobian cofactor is not the full socle",lambda h:not residue(h,gb),prod.partial(0)*x)
+    nc(35, "Adding divergence gives the wrong trace multiplier",equal,J0.act(a),15*J0)
+    nc(36, "Ignoring a tied row changes the Euler gradient",equal,f[0].act(a),4*f[0])
+    # h=(x^3,y^3) in (x^2+y^2,y^2). Vary the first and second syzygies.
+    L = [[x,-x],[n7_Poly(),y]]
+    varied = [[x+y*y,-x-f[0]],[y*y,y-f[0]]]
+    cubes = groebner((x**3,y**3))
+    for mat in [L,varied]:
+        need([r[0]*f[0]+r[1]*f[1] for r in mat]==[x**3,y**3],"parameter comparison")
+        need(dimension([residue(h*n7_det(mat),cubes) for h in (scalar(1),x,y,x*y)])==4,
+             "determinant injection")
+    need(not residue(n7_det(L)-n7_det(varied),cubes),"syzygy independence")
+    nc(37, "Changing a comparison row by a nonsyzygy changes its determinant",
+       lambda h:not residue(h,cubes),n7_det([[x+y,-x],L[1]])-n7_det(L))
+    nc(38, "An extra x in the determinant destroys injectivity", equal,
+       dimension([residue(x*h*n7_det(L),cubes) for h in (scalar(1),x,y,x*y)]),4)
+    # Formal coefficient integration by parts, no division by a base element.
+    hits=0
+    for r in range(2,6):
+        for i,j in product(range(r+2),repeat=2):
+            for speed in (x,y**2+x,scalar(1)):
+                H = y**i*u**j
+                m = max(y**(r-1)*u**(r-1))
+                lhs0 = (speed*H.partial(4)).get(m,0)
+                rhs0 = r*(speed*H).get(n7_plus(m,unit(4)),0)
+                need(lhs0 == rhs0,"residue integration")
+                hits+=1
+    nc(39, "The truncation coefficient is r not r minus one",equal,
+       (u**4).partial(4).get(max(u**3),0),3)
+    nc(40, "A self-dependent speed leaves an extra divergence term",equal,
+       (u*(u**2).partial(4)).get(max(u**2),0),3*(u*u**2).get(max(u**3),0))
+    metrics["matrix_entries"] = count
+    metrics["residue_checks"] = hits
+
+
+def mod_poly(h,p):
+    out = n7_Poly()
+    for m,c in h.items():
+        r = (c.numerator*pow(c.denominator,-1,p))%p
+        if r:
+            out[m]=r
+    return out
+
+
+def frobenius_checks():
+    x,y,r,h,u,v,z = V
+    count = 0
+    for p in (2,3,5,7,11):
+        # Cech differential on a three-set cover commutes with Frobenius.
+        a,b,c = x+y,y+u,x-u
+        d = (b-a,c-a,c-b)
+        need(d[0]-d[1]+d[2]==n7_Poly(), "Cech cocycle")
+        for i,j in combinations((a,b,c),2):
+            need(not mod_poly((j-i)**p - j**p + i**p,p),"Frobenius additivity")
+            count += 1
+        # Additive polynomial Z^p - h Z. A corrected cocycle has integral roots.
+        def linear(w):
+            return w**p-h*w
+        need(not mod_poly(linear(a+b)-linear(a)-linear(b),p),"additive polynomial")
+        need(not mod_poly((a**p).partial(0),p),"inseparable derivative")
+        for j in range(1,6):
+            # Matrix gives exact multiplication x on the two basis elements 1,x
+            # in k[r,h,x] modulo x^2-rh. r,h is a regular pair.
+            R = groebner((x*x-r*h,h**j))
+            for i in range(1,5):
+                basis = [x**e*h**b*r**d for e,b,d in product(range(2),range(j),range(2))]
+                need(dimension([mod_poly(residue(w*r**i,R),p) for w in basis]) == len(basis),
+                     "free cancellation basis")
+                count += 1
+    nc(41, "The composite exponent six is not Frobenius in characteristic five",
+       equal,mod_poly((x+y)**6-x**6-y**6,5),n7_Poly())
+    nc(42, "A quadratic correction need not be additive", equal,
+       mod_poly((x+y)**2-x**2-y**2,3),n7_Poly())
+    nc(43, "Changing a Cech incidence sign breaks the cocycle",equal,d[0]+d[1]+d[2],n7_Poly())
+    nc(44, "The inseparable orbit is invisible to its differential",equal,
+       mod_poly((x+r**5).partial(2),5),scalar(1))
+    nc(45, "A fifth-power relation admits the constant speed in characteristic five",
+       bool,mod_poly((x**5).partial(0),5))
+    nc(46, "Integral order cannot be cancelled as ideal membership",lambda f:not residue(f,groebner((x*x-r*h,r,h))),x)
+    # k[a^2,ab,b^2] is not this example. Use the nonnormal k[a^2,a^3,b,ab].
+    gens = ((2,0),(3,0),(0,1),(1,1))
+    semigroup = {(0,0)}
+    for _ in range(6):
+        semigroup |= {n7_plus(m,g) for m in semigroup for g in gens}
+    need((3,1) in semigroup and (1,0) not in semigroup and (2,0) in semigroup,
+         "nonnormal semigroup")
+    need(x**2*(x*y)==x**3*y and (x*y)**2==x**2*y**2,"colon witness")
+    nc(47, "The missing root blocks cancellation modulo b",
+       lambda h: diff(h,(0,1)) in semigroup,(1,1))
+    nc(48, "Saturation at the vertex discards embedded torsion",
+       lambda h:not residue(h,groebner((x*x,y*y,x*r))),x)
+    nc(49, "Replacing separate Frobenius powers by an ordinary ideal power",
+       lambda f:not residue(f,groebner((x**5,y**5))),x**2*y**3)
+    nc(50, "A root equation alone does not select a reduced component",
+       lambda f:not residue(f,groebner(((x-y)**3,))),x-y)
+    metrics["frobenius_and_free_tests"]=count
+
+
+def divide_power(f,i,j):
+    need(all(m[i]>=j for m in f),"nonintegral coordinate division")
+    return n7_Poly({diff(m,tuple(j*c for c in unit(i))):v for m,v in f.items()})
+
+
+def split_tests():
+    x,y,r,h,u,t,s = V
+    # g=r^m. Orbit of y has linear and quadratic coefficients with exact valuations.
+    profiles = 0
+    for m in range(2,9):
+        for a in range(1,m):
+            for b in range(a,m+1):
+                field = (r**a,r**b*x,0,0,0,0,0)
+                orbits = [poly_flow(w,field,t) for w in (x,y)]
+                costs = [Fraction(e[2],e[5]*m) for f in orbits for e in f if e[5]]
+                lam = min(costs)
+                need(lam == Fraction(a,m),"minimum per iterate")
+                vel = [n7_Poly({diff(e,tuple(a*e[5]*c for c in unit(2))):v
+                            for e,v in f.items()}) for f in orbits]
+                xd,yd = vel
+                need(xd == x+t and yd == y+r**(b-a)*(x*t+Fraction(1,2)*t**2),"divided action")
+                def section(j):
+                    return divide_power(n7_Poly({e:c for e,c in yd.items() if e[5]==j}),5,j)
+                images = [section(i) for i in range(3)]
+                for i,c in enumerate(images):
+                    lhs = c.sub((x+s,y+r**(b-a)*(x*s+Fraction(1,2)*s*s),r,h,u,t,s))
+                    rhs = sum((comb(i+j,i)*v*s**j for j,v in enumerate(images[i:])), n7_Poly())
+                    need(lhs == rhs,"divided coefficient coaction")
+                need(residue(xd,groebner((r,)))==x+t,"surviving coordinate")
+                profiles += 1
+    nc(51,"The slope must divide the order by the iterate number",
+       equal, Fraction(2*a,m),min(costs))
+    nc(52,"Dividing a quadratic orbit coefficient only once leaves excess order",
+       equal,divide_power(r**(a+b),2,a), r**(b-a))
+    nc(53,"Scaling past the minimum introduces a pole",
+       lambda h: first_order(h,2)>=a+1, r**a)
+    nc(54,"Stopping before the minimum erases the witnessing translation",
+       bool,residue(divide_power(r**a,2,a-1),groebner((r,))))
+    nc(55,"The binomial factor two is forced by composition",
+       equal,images[1].sub((x+s,)+V[1:]), images[1]+images[2]*s)
+    nc(56,"The scale parameter must be fixed",lambda f: not (r**5).act(f),(0,0,x,0,0,0,0))
+    nc(57,"Equality of the division threshold leaves the first predecessor alive",
+       lambda v:not residue(v,groebner((r,))),divide_power(r**m,2,m))
+    # r^a times the corrected field. Uncorrected entries differ by H and L.
+    H = h+x*x
+    L = u**2+h*u
+    rows = (r**5,H,L,t*t)
+    uncorrected = (r**2,-r**2,0,0,H+r**2*y,L+H*u+r**2*x,0)
+    corrected = (r**2,-r**2,0,0,r**2*y,r**2*x,0)
+    change = tuple(scalar(v)-w for v,w in zip(uncorrected,corrected))
+    for i,f in enumerate(rows):
+        need(not residue(f.act(change),groebner(rows[:i])),"ordered correction")
+    need(not residue(uncorrected[4],groebner((r**2,H))) and
+         not residue(uncorrected[5],groebner((r**2,H,L))),"triangular lifting")
+    nc(58,"Deleting the whole higher entry loses a nonzero quotient",
+       equal, divide_power(corrected[5],2,2),n7_Poly())
+    nc(59,"A later row cannot correct the earlier translation",
+       lambda a: not residue(L.act(a),groebner(rows[:2])),(0,0,0,0,t*t,0,0))
+    nc(60,"The mixed correction needs its preceding lower row",
+       lambda a: not residue(a,groebner((r**2,L))), uncorrected[5])
+    for j in range(1,6):
+        for i in range(1,j+1):
+            M = groebner((H,L,r**(j+1-i)))
+            value = r**(j+1)*y + H*x*r**i + L*y*r**i
+            need(not residue(divide_power(value,2,i),M),"prefix cancellation")
+    metrics["scaled_orbits"] = profiles
+
+
+def absorption_checks():
+    x,y,b,c,u,v,t = V
+    # Invariant (b u + x^2)^m with Dx=b, Du=-2x.
+    D = (b,0,0,0,-2*x,0,0)
+    trials=0
+    for m in range(1,7):
+        f = (b*u+x*x)**m
+        need(not f.act(D) and poly_flow(f,D,t)==f,"absorbed invariant")
+        lead, nex = b**m,m*b**(m-1)*x*x
+        need(not lead.act(D) and nex.act(D)==-m*lead*D[4],"top coefficient")
+        need(poly_flow(u,D,t)*b == b*u+x*x-(x+b*t)**2,"translation coboundary")
+        trials += 1
+    nc(61,"Inverting the wrong leading multiplicity changes the recovered velocity",
+       equal,nex.act(D),-(m-1)*lead*D[4])
+    nc(62,"The coboundary must subtract the translated fraction",
+       equal,poly_flow(u,D,t)*b,b*u-x*x+(x+b*t)**2)
+    nc(63,"A moving leading coefficient violates first-row invariance",
+       lambda f:not f.act(D),x*f)
+    nc(64,"A linear-only tail shift loses the second orbit term",
+       equal,poly_flow(u,D,t),u-2*x*t)
+    nc(65,"Expanding the denominator as a polynomial introduces an illegal inverse",
+       lambda h: not residue(h,groebner((b,))),x*x)
+    # The graded projection along 1,y with y^2=b; it is b-linear, not multiplicative.
+    def project(poly):
+        return n7_Poly({m:v for m,v in residue(poly,groebner((y*y-b,))).items() if not m[1]})
+    for i in range(7):
+        for j in range(5):
+            q = y**i+x**j
+            need(project(q*(b+x))==project(q)*(b+x),"line projection")
+    nc(66,"The line retraction need not preserve a product of two new coefficients",
+       equal,project(y*y),project(y)**2)
+    nc(67,"Projecting away the unit loses the base field",equal,project(y),scalar(1))
+    nc(68,"A new variable of equal weight cannot enter a triangular correction",
+       lambda g: not uses(g,4),u+v)
+    nc(69,"A linear row may involve a variable at its own weight",
+       lambda g: not uses(g,5),v+x*x)
+    nc(70,"A nonconstant additive fifth power can have zero linear coefficient",
+       lambda h: bool(mod_poly(h.partial(6),5)),t**5)
+    metrics["absorption_powers"]=trials
+
+
+def conductor_and_jets():
+    x,y,b,c,u,v,t=V
+    # On y^2=x^3, y over x is integral but not regular at the cusp.
+    g = groebner((y*y-x**3,))
+    cusp = y*y-x**3
+    need(not residue(y*y-x*x*x,g),"monic ratio")
+    for i,z0 in enumerate((-3*x*y,2*x*x)):
+        need(not residue(cusp.partial(i)*y-x*z0,g),"conductor products")
+    nc(71,"Integral over the cusp does not mean divisible by x",
+       lambda p:not residue(p,groebner((y*y-x**3,x))),y)
+    nc(72,"Omitting the Jacobian denominator changes the trace coefficient",
+       equal,residue(y,g).get(max(y),0),residue(y,g).get(zero,0)*2)
+    # Trace in Q(x)[y] with y^m=x. Reduction on a monomial numerator.
+    traces=0
+    for m in range(2,11):
+        for j in range(3*m+1):
+            # Trace of multiplication by y^(j+1) divided by m*x.
+            tr = n7_Poly()
+            for k in range(m):
+                cycles,index = divmod(j+1+k,m)
+                if index==k:
+                    tr += Fraction(1,m)*x**(cycles-1)
+            reduced = residue(y**j,groebner((y**m-x,)))
+            # The lex basis eliminates x, so instead evaluate the remainder
+            # by independent repeated monic reduction in y.
+            term = n7_Poly()
+            for power,coeff in reduced.items():
+                d = power[1]
+                h0 = scalar(coeff)
+                while d>=m:
+                    h0 *= x
+                    d -= m
+                if d==m-1:
+                    term += h0
+            need(tr == term,"Lagrange coefficient")
+            traces+=1
+    nc(73,"The constant coefficient does not compute the Lagrange trace",equal,
+       residue(y**2,groebner((y**3-x,))).get(max(y*y),0),0)
+    F = x*x+y*b
+    G = y**3+c**3
+    pencil = G-t*c*F
+    pair = groebner((F,G))
+    for i in range(4):
+        need(not residue(pencil.partial(i)-G.partial(i)+t*c*F.partial(i),pair),
+             "pencil derivative modulo pair")
+    nc(74,"The pencil product rule has a term before reduction",
+       equal,pencil.partial(3),G.partial(3)-t*c*F.partial(3))
+    nc(75,"A multiplier on the component cannot be cancelled",
+       lambda f: not residue(f,groebner((x*y,))),y)
+    # Newton lifting y^2 = t^4 (1+t) near y=t^2. The derivative has order two.
+    target = t**4*(1+t)
+    Y = t*t
+    orders = []
+    for i in range(3):
+        error = Y*Y-target
+        o = first_order(error,6)
+        j = first_order(2*Y,6)
+        need(j==2 and o>2*j, "Newton margin")
+        orders.append(o)
+        correction = Fraction(-error[max(t**o)],2)*t**(o-j)
+        Y += correction
+        need(first_order(Y*Y-target,6)>o,"one leading correction")
+    nc(76,"Non-strict Newton precision need not preserve the partial order",
+       lambda N: N>2*j,2*j)
+    nc(77,"A truncated zero alone does not certify a lift of a square root",
+       lambda order: order%2==0,first_order(t**7,6))
+    nc(78,"The numerator order must reach the denominator order",
+       lambda num,den: first_order(num,6)>=first_order(den,6),Y,t**3)
+    # Nonreduced surface and residue-layer detection.
+    I = groebner((x*x+y*b,y*y))
+    need(not residue(x**4,I) and residue(x**3,I),"full transverse layer")
+    nc(79,"The reduction loses the generic nilpotent x", equal,residue(x,I),residue(x,groebner((x,y))))
+    nc(80,"A single dual-number direction misses the last cubic",equal,
+       residue(x**3,I),residue(x**3,groebner((x*x,y))))
+    metrics["newton_orders"]=orders
+    metrics["trace_monomials"]=traces
+
+
+def orbit_degree(f,field):
+    n=0
+    while f.act(field):
+        f=f.act(field)
+        n+=1
+        need(n<=32,"orbit truncation")
+    return n
+
+
+def complete_divisions():
+    p,q,s,h,x,u,z=V
+    # An ordered seven-row lift. The lower scale is s, the parameter s^m.
+    # Both upper entries have order zero at s and need separate corrections.
+    count = 0
+    for m in range(2,6):
+        for a in range(1,m):
+            w=(1,1,1,1,m+a+1,m+a+1,2*(m+a+1)+1)
+            rows=(p*p,q*q,s**m,h**m,x*x,u*u,z*z)
+            D=(0,0,0,0,s**a*h**m,h**(m+a),u**2)
+            E=(0,0,0,0,h**m,0,0)
+            schema(w,rows)
+            field_degree(w,D,1)
+            field_degree(w,E,a+1)
+            for i,f in enumerate(rows):
+                need(not residue(f.act(D),groebner(rows[:i])),"ordered test family")
+            need(not residue(D[5],groebner((s**a,h**m))) and
+                 not residue(D[6],groebner((s**a,h**m,x*x,u*u))),"lifted tail correction")
+            need(first_order(D[4],2)==a and divide_power(D[4],2,a)==E[4],
+                 "corrected lower velocity")
+            for i in range(3,7):
+                need(not residue(rows[i].act(E),groebner(rows[3:i])),"divided ordered relation")
+            need(residue(E[4],groebner((s,))) and not residue(E[4],groebner((s,h**m))),
+                 "two consecutive fibers")
+            for j in range(m):
+                need(residue(h**j,groebner((h**m,))),"incomplete parameter order")
+            count+=1
+    metrics["ordered_divisions"]=count
+    # Transfer between two power quotients in the common product quotient.
+    for i,j in product(range(2,6),repeat=2):
+        common = groebner((x**(i+j),u**3))
+        for k in range(min(i,j)):
+            old,new = x**(i-1-k),x**(j-1-k)
+            need(residue(old*x**j,common)==residue(new*x**i,common) and
+                 residue(new*x**i,common),"common dual transfer")
+            need(n7_weight(old*x**j,(1,)*7)==n7_weight(new*x**i,(1,)*7),"transfer shift")
+    # Height-one length test in a multiple fiber over a nonnormal curve.
+    x,y=V[:2]
+    for m in range(2,10):
+        for j in range(1,6):
+            I = groebner((x**m-y**(m+1),y**j))
+            need(series((m+1,m,1,1,1,1,1),(m*(m+1),m*j),I)==m*j,
+                 "generic local length")
+
+
+def cost_profiles():
+    cost_count=short_count=steps=0
+    for E in range(2,15):
+        for b in range(1,E+3):
+            for i in range(1,10):
+                for r in range(i+1):
+                    nh=max(0,i-2*r)
+                    if (r+nh)*E<=i*b:
+                        need(E<=2*b and E*r>=i*(E-b),"two-cost implication")
+                        need(i*b-r*E<=i*(2*b-E),"residual weight")
+                        cost_count+=1
+        for e in range(2,E+1):
+            for T in range(2,e):
+                for k in range(1,T):
+                    ell=T-k
+                    if 2*ell<E:
+                        continue
+                    for c in range(e-T+1):
+                        theta=1-Fraction(ell,E)
+                        rho=Fraction(2*ell-E,T)
+                        rhs=theta*(E+c)-rho*(e-T-c)-c
+                        need(0<theta<=1 and 0<=rho<1 and rhs>=E-e+k>0,
+                             "valuation shortening")
+                        short_count+=1
+    # Every ordered part of every trial must admit the defect descent.
+    for name,label,w,fs,D,stop in list(configurations())+list(extra_models()):
+        es=schema(w,fs)
+        bs=[orbit_degree(h,D) for h in V]
+        lam=max(Fraction(b,z) for b,z in zip(bs,w))
+        aa=[orbit_degree(h,D) for h in fs]
+        delta=[e-Fraction(a,lam) for e,a in zip(es,aa)]
+        need(0<lam<1 and min(delta)==0 and all(z>=0 for z in delta),"slope profile")
+        for i in range(stop):
+            if aa[i]:
+                need(any(es[j]<es[i] and delta[j]<=delta[i]+Fraction(1,lam)-1
+                         for j in range(i)),"ordered defect step")
+                steps+=1
+    nc(81,"Equal scale costs lose the angular derivative drop",
+       lambda g,h:g-h>=1,1,1)
+    nc(82,"A cost-one term alone cannot pay for two iterates",
+       lambda r,h:2*r+h>=2,0,1)
+    nc(83,"Strictness is false at the raw two-cost endpoint",
+       lambda E,b:E<2*b,6,3)
+    nc(84,"Without the pole allowance the solved coordinate has negative order",
+       lambda u,v:u-v>=0,0,2)
+    nc(85,"Capping a valuation cannot increase the gcd multiplicity",
+       equal,min(3,7),7)
+    nc(86,"The residual exponent estimate needs its denominator T",
+       lambda val: val<1, 2*(7-1)-9)
+    nc(87,"Dropping the negative shift destroys the strict shortening margin",
+       lambda E,e,k:E-e+k>0,5,5,0)
+    def classify(es,weights,k):
+        H,L=es[2:4]
+        W,T=weights[-1],weights[-2]
+        if H>W-k:
+            return 0
+        if H>T-k:
+            return 1
+        if L<=W-k:
+            return 2
+        return 3
+    nc(88,"A tie at the lower threshold still needs two tail slots",
+       equal,classify((3,4,5,8,11,12,13),(1,1,1,2,4,6,10),1),1)
+    nc(89,"A late fourth row can use the last coordinate in the short block",
+       equal,classify((3,4,5,11,12,13,14),(1,1,1,2,4,6,10),1),2)
+    nc(90,"With repeated maxima the one-tail interval is empty",
+       equal,classify((3,4,5,10,12,13,14),(1,1,1,2,4,6,6),1),1)
+    branch = [0]*4
+    for w in combinations(range(1,10),3):
+        W=w[-1]
+        for k in range(1,W):
+            for H in range(w[0]+1,12):
+                for L in range(max(H,w[1]+1),13):
+                    kind=classify((1,2,H,L),w,k)
+                    possible=(H>W-k,w[1]-k<H<=W-k,H<=w[1]-k and L<=W-k,
+                              H<=w[1]-k and L>W-k)
+                    need(sum(possible)==1 and possible[kind],"range partition")
+                    branch[kind]+=1
+    metrics.update(cost_positions=cost_count,shortenings=short_count,
+                   range_counts=branch,ordered_orbit_steps=steps)
+
+
+def run_seven_generator_suite():
+    arithmetic_controls()
+    skew_models()
+    determinant_tests()
+    frobenius_checks()
+    split_tests()
+    absorption_checks()
+    conductor_and_jets()
+    complete_divisions()
+    cost_profiles()
+    thickened_pairs()
+    ranks=rank_certificates()
+    local=local_flag_search()
+    need(ranks==(18,113,4080) and local==(54,1350,122,0),"incorrect census")
+    metrics["graded_models_shifts_columns"]=ranks
+    metrics["local_models_columns_final_ordered"]=local
+    need(set(n7_controls)=={"NC-%02d" % i for i in range(1,91)} and
+         len(set(n7_controls.values()))==90,"incomplete controls")
+    return {"status":"PASS","controls":n7_controls,"finite":metrics}
+
+
+def prime_rank(columns, p):
+    pivots = {}
+    for col in columns:
+        v = {i:c%p for i,c in col.items() if c%p}
+        while v:
+            k = min(v)
+            if k not in pivots:
+                inv = pow(v[k],-1,p)
+                pivots[k] = {i:(a*inv)%p for i,a in v.items()}
+                break
+            coef = v[k]
+            for i,c in pivots[k].items():
+                new = (v.get(i,0)-coef*c)%p
+                if new:
+                    v[i]=new
+                else:
+                    v.pop(i,None)
+    return len(pivots)
+
+
+def thickened_pairs():
+    # M=K[r,b] modulo r^a, free over K[b]. The moving variables are u,v.
+    # Monic reduction uses auxiliary weights (r,b,u,v)=(1,3,4,1).
+    # For both signs, b^2 -> sign*r*u and u^2 -> b*v strictly decrease it.
+    b,r,w,t,u,v,z = V
+    primes=(101,1009,1000003)
+    for prime in primes:
+        need(all(prime%j for j in range(2,isqrt(prime)+1)),"modulus is composite")
+    need(primes[-1]>2*48*6**4+2,"characteristic cutoff in the thickened family")
+    systems=inputs=final_dims=ordered_dims=0
+    for a,sign in product(range(2,7),(-1,0,1)):
+        rows=(b*b-sign*r*u,u*u-b*v,v*v)
+        def nf(poly,cut):
+            ans={}
+            for e,c in poly.items():
+                i,j,k,l=e[0],e[1],e[4],e[5]
+                while j<a:
+                    if cut>=1 and i>=2:
+                        i,j,k,c=i-2,j+1,k+1,c*sign
+                    elif cut>=2 and k>=2:
+                        i,k,l=i+1,k-2,l+1
+                    else:
+                        if cut<3 or l<2:
+                            n7_addto(ans,(i,j,k,l),c)
+                        break
+            return ans
+        src=[]
+        ordered=[]
+        final=[]
+        for slot in (4,5):
+            for j in range(a):
+                for i in range(4):
+                    for k in range(1 if slot==4 else 4-i):
+                        vel=r**j*b**i*u**k
+                        src.append({(0,slot,m):c for m,c in nf(vel,3).items()})
+                        for mode,block in enumerate((ordered,final)):
+                            col={}
+                            for h,f in enumerate(rows):
+                                image=vel*f.partial(slot)
+                                for m,c in nf(image,3 if mode else h).items():
+                                    col[1,h,m]=c
+                            block.append(col)
+        for index,block in enumerate((ordered,final)):
+            joint=[dict(list(s0.items())+list(c.items())) for s0,c in zip(src,block)]
+            rational=dimension(joint)-dimension(block)
+            for p0 in primes:
+                modular=prime_rank(joint,p0)-prime_rank(block,p0)
+                need(modular==rational,"small characteristic rank discrepancy")
+            if index:
+                final_dims+=rational
+            else:
+                ordered_dims+=rational
+        systems+=1
+        inputs+=len(src)
+    need(ordered_dims==0 and final_dims>0,"two-tail thickening")
+    metrics["thickened_pairs_systems_columns_final_ordered"]=(systems,inputs,final_dims,ordered_dims)
+
+
+
+
+def main():
+    parser = argparse.ArgumentParser(allow_abbrev=False)
+    parser.add_argument(
+        "--mode",
+        default="all",
+        choices=("quick", "standard", "full", "neg_controls", "selfcheck", "all"),
+    )
+    parser.parse_args()
+    controls.clear()
+    n7_controls.clear()
+    metrics.clear()
+    count_v3 = run_arbitrary_rank_suite()
+    try:
+        n7_report = run_seven_generator_suite()
+    except ValueError as exc:
+        raise RuntimeError(str(exc)) from exc
+    check(n7_report.get("status") == "PASS", "seven-generator suite status")
+    count_n7 = len(n7_report["controls"])
+    check(count_v3 == 204 and count_n7 == 90, "combined control counts")
+    print("Seven-generator suite JSON:")
+    print(json.dumps(n7_report, sort_keys=True, separators=(",", ":")))
+    print(f"Combined semantic negative controls rejected: {count_v3 + count_n7} ({count_v3} + {count_n7})")
     print("PASS")
 
 
