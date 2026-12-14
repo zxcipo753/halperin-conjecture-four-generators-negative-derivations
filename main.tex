@@ -113,11 +113,16 @@ as a homogeneous combination of the $f_l$ by taking the relevant
 weight components in any such expression. Require every monomial
 of $f_j$, $a_i$ and each multiplier of $f_l$ in this identity to
 have weight $e_j$, $w_i-k$ and $e_j-k-e_l$, respectively.
-These are finitely many rational linear equations in the weights,
-degrees and $k$. We can retain all ties and strict order relations.
-The solution space has a rational basis, so a sufficiently close
-rational solution preserves positivity and the strict inequalities.
-The polynomial identities, quotient and nonzero image are unchanged.
+Record also the ties and strict inequalities among the generator
+weights and among the relation degrees, positivity of the weights,
+degrees and $k$, and every weight comparison used by the chosen
+derivation and its polynomial witnesses. This gives finitely many
+rational linear equalities and strict inequalities. The equalities
+define a subspace with a rational basis, so a sufficiently close
+rational point in it satisfies all the recorded inequalities.
+The order of other monomials in an irrational grading may change.
+Clearing denominators gives an integral grading
+with the same polynomial identities, quotient and nonzero image.
 Finally, projection of the Leibniz rule to a prescribed shift gives
 the Leibniz rule for that homogeneous component. The finite algebra
 has only finitely many differences of weights.
@@ -1523,9 +1528,13 @@ are coprime nonunits. The first equation is primitive over $S$ and
         f_2=H+f_1 L,\qquad H\in\field^*,\qquad
         L\in\field[z,t]\ \text{affine}.
 \end{equation}
-The moving quadratic part of $f_2$ is $UV$ with $V$ a nonzero
-linear form over $S$. If $B_0$ is the largest weight of a variable
-occurring in $V$, then
+The moving quadratic part of $f_2$ is $UV$. Write
+\[
+ V=V_z z+V_t t\ne0,\qquad V_z,V_t\in S,\qquad
+ B_0=\max\{\,|w|:w\in\{z,t\},\ V_w\ne0\,\}.
+\]
+Thus $B_0$ is the largest weight of a moving variable occurring
+in the linear form $V$. We have
 \begin{equation}\label{eq:gap}
                       e_2\ge |U|+B_0>T+B_0 .
 \end{equation}
@@ -1568,8 +1577,9 @@ over $S$, contrary to regularity. Solving for $t$ is homogeneous,
 so $H$ and $L$ have weights $e_2$ and $e_2-e_1$, respectively.
 The quadratic part is $U$ times $C$ times the linear part of $L$.
 Since $U$ is primitive its cofactor $V$ belongs to $S[z,t]$.
-The same variables occur in $V$ and the linear part of $L$, and
-$|V|\ge B_0$. This proves~\eqref{eq:gap}. Finally $e_2\ge e_1>T$,
+The same movers occur in $V$ and the linear part of $L$.
+Each nonzero $V_w$ has nonnegative weight, so $|V|\ge B_0$.
+This proves~\eqref{eq:gap}. Finally $e_2\ge e_1>T$,
 so all constant and linear coefficients of the two equations have
 positive weight when nonzero. The quadratic part has the factor
 $U$, which also vanishes at $x=y=0$.
@@ -1643,9 +1653,11 @@ $s,z,t,u$.
 
 \begin{proof}
 Write $L=L_c+L_z z+L_t t$. The constant coefficient has weight
-$e_2-e_1\ge0$ if present. The nonzero linear coefficients have
-weights $e_2-e_1-Y$ or $e_2-e_1-T$, with minimum
-$e_2-e_1-B_0$. Thus $s^d$ clears all negative powers of $s$.
+$e_2-e_1\ge0$ if present. For $w\in\{z,t\}$ we have $V_w=C L_w$,
+so precisely the movers counted in $B_0$ occur in $L$.
+The minimum of $|L_w|=e_2-e_1-|w|$ over the nonzero linear
+coefficients is therefore $e_2-e_1-B_0$. Thus $s^d$ clears all
+negative powers of $s$.
 Since the order of $H$ is $h$, equation~\eqref{eq:constant}
 gives the asserted identity in the Laurent ring and hence in
 the polynomial ring, where $s$ is a nonzerodivisor.
@@ -2764,9 +2776,9 @@ Write
 \end{equation}
 Indeed $\alpha Dt=\beta Dz$ puts $Dt$ in $S$ by comparison
 of coefficients, and coprimality gives the common factor $g$.
-In particular $|U|=T+|\alpha|$. The coefficient of $t$ in
-$F_1$ has positive weight by absence of linear terms, so
-$e_1>T$.
+The coefficient of $t$, the mover of weight $T$, is $\alpha$
+in $U$ and $hc\alpha$ in $F_1$. Thus $|U|=T+|\alpha|$ and
+$e_1>T$ by absence of linear terms.
 
 The eliminant $N$ already kills both lower velocities in the
 quotient, but has weight at least $e_2$. To decrease a relation
@@ -3119,13 +3131,22 @@ Choose a component and continue there. Fractions with homogeneous
 denominators retain their grading. A scaled unknown of negative
 weight must be zero by integrality.
 
-Additivity gives $P(z-\delta w)=0$ in every slot. Hence the
-entries of $z-\delta w$ are integral already over the ring with
-only the homogeneous elements outside $\mathfrak q$ inverted.
-Adjoin them too, now clearing only those outside denominators
-in their monic equations. After this extension and localization
-all the entries belong to the same coefficient ring, without
-inverting any \v Cech generator. The cocycle identities hold there
+For each entry $\eta$ of $z-\delta w$, additivity gives
+$P(\eta)=0$. This time only the $c_\ell$ have denominators
+to clear in the monic equation. Choose a common denominator
+$d$ in the multiplicative set of homogeneous elements of
+$T\setminus\mathfrak q$, so that $dc_\ell\in T$ for all $\ell$.
+Then
+\[
+ (d\eta)^{p^m}+
+ \sum_{\ell<m}d^{p^m-p^\ell}c_\ell(d\eta)^{p^\ell}=0 .
+\]
+This homogeneous monic equation has coefficients in $T$.
+Adjoining the actual elements $d\eta$ in the fraction field
+of the current finite ring therefore gives a finite graded
+domain extension before localization. Inverting $d$ recovers
+every $\eta$ in a common coefficient ring. No \v Cech generator
+is inverted in this step. The cocycle identities hold there
 because the ring embeds in its fraction field. On constant
 coefficients the augmented simplex complex is exact, by contraction
 at one vertex. Thus $z-\delta w$ is a boundary and the chosen
@@ -3345,18 +3366,34 @@ $\lfloor(a-O(1))/B\rfloor$ on each generator give the opposite
 leading bound $l_0d_0/(B^{j+1}(j+1)!)$. This proves the product
 estimate. Also $l_0\le l$ from the original free parameter basis.
 
-Use the field $K(\mathbf v,\tau)$ with $\tau$ indeterminate.
-First invert $K[\mathbf v]\setminus\{0\}$, extend scalars by
-$\tau$ and impose $H-\tau$ after the retained rows. Substitution
-identifies this quotient with localization at the nonzero
-polynomials in $\mathbf v,H$. The derivation fixes the scalar
-field, and the rows ending with $H-\tau$ are still ordered.
-The residue extension of the selected factor is separable by
-\eqref{eq:char} and~\eqref{eq:product}, or by characteristic
-zero. Pass to an algebraic closure $\Omega$ of $K(\mathbf v,\tau)$
-and choose a geometric factor still detecting the velocity.
-This is possible by faithful scalar extension and the product
-decomposition. Its original local length is at most $lB^n$.
+Put $i=q+t-j-1$ and let $\mathfrak p$ be the selected minimal
+prime of $A_i$. Our velocity $\omega=\delta U_\nu$ is nonzero
+in $(M_i)_{\mathfrak p}$. For an indeterminate $\tau$ set
+$K_*=K(\mathbf v,\tau)$ and $\Sigma=K[\mathbf v,H]\setminus\{0\}$.
+Substitution of $H$ for $\tau$ gives
+\[
+       (B'\otimes_{K[\mathbf v]}K_*)/(H-\tau)
+            \simeq \Sigma^{-1}B' \qquad (B'=A_i,\ M_i).
+\]
+Indeed the nonzero polynomials in $\mathbf v,\tau$ become
+precisely the denominators in $\Sigma$. Since $\Sigma$ misses
+$\mathfrak p$, localization at $\mathfrak p$ factors through
+this localization. Thus $\omega$ survives in the summand of
+$\Sigma^{-1}M_i$ over the local factor of $\Sigma^{-1}A_i$
+at $\mathfrak p$. On the auxiliary side $\delta H=0$ in $M_i$
+by the ordered identities, so $\delta$ fixes $K_*$.
+
+The residue extension of this factor is separable by
+\eqref{eq:char} and~\eqref{eq:product}, or by characteristic zero.
+Extend scalars to an algebraic closure $\Omega$ of $K_*$,
+letting $\delta$ kill $\Omega$.
+Faithful scalar extension preserves the nonzero element in the
+auxiliary summand. The original Artinian factor splits as a
+product of geometric local rings, whose idempotents decompose
+the auxiliary summand as well. Choose a point $P$ for which the
+projection of $\omega$ is nonzero. The original local ring at
+$P$ has length at most $l_0d_0\le lB^n$ by the dimension bound
+before scalar extension.
 
 In the residue field before this last extension the base
 coordinates are algebraic over $K(\mathbf v)$ by the stopping
@@ -3371,17 +3408,33 @@ has served only to find a nonzero partial.
 
 \smallskip
 \noindent\emph{A coefficient functional at the original point.}
-On the auxiliary side make the same extension of scalars from
-$K[\mathbf v]$ to $\Omega$ and localize at the complement of
-the maximal ideal of the \emph{original} geometric point.
-Do this before imposing the $m=q-j+t$ rows
+Let $\m_P$ be the maximal ideal of $P$ in $\Omega[X,U]$.
+Throughout, the subscript $\m_P$ inverts the polynomials in
+$\Omega[X,U]$ nonvanishing at $P$. Put $m=i+1=q-j+t$ and set
 \[
-                  f=(g_1,\ldots,g_{m-1},H-\tau)^{\mathsf t}.
+ D_0=(M[U]\otimes_{K[\mathbf v]}\Omega)_{\m_P},\qquad
+ f=(g_1,\ldots,g_{m-1},H-\tau)^{\mathsf t}.
 \]
-Call this localized algebra $D_0$. There is no choice of a
-point of $\operatorname{Spec} M$ here. Write $y$ for the
-unselected $p_i$ and the $U_i$, centered by subtracting their
-values at the point. Let $u_1,\ldots,u_t$ be the centered $U_i$.
+The rows of $f$ remain ordered for $\delta$ since
+$\delta(H-\tau)=\delta H\in(g_1,\ldots,g_i)D_0$.
+Since localization commutes with imposing the rows, $A_i\to M_i$
+induces the natural map from the original geometric local algebra
+to the auxiliary quotient
+\[
+ C_P:=\left(\frac{A_i\otimes_{K[\mathbf v]}\Omega}{(H-\tau)}\right)_{\m_P}
+ \longrightarrow
+ \left(\frac{M_i\otimes_{K[\mathbf v]}\Omega}{(H-\tau)}\right)_{\m_P}
+ \simeq D_0/(f).
+\]
+This localization projects onto exactly the summand chosen at
+$P$, so $\omega\ne0$ in $D_0/(f)$. We need no injectivity of
+the displayed map and choose no point of $\operatorname{Spec}M$.
+
+Write $u_\nu=U_\nu-U_\nu(P)$. The list $y$ consists of the
+unselected normalization parameters $p_i-p_i(P)$ followed by
+$u_1,\ldots,u_t$. We use these parameters for flatness and
+retain all the original base coordinates $X_a-X_a(P)$ for
+the elimination below.
 By freeness, base change and localization, $D_0$ is flat over
 the polynomial ring $\Omega[y]$. Set
 \[
@@ -3411,7 +3464,11 @@ and put
                 \Lambda(q_0)=[u^{\mathbf b}]\,q_0\det L
 \]
 in the indicated coefficient quotient. By the adjugate this
-factors through $D_0/(f)$. If $\Lambda(q_0 u^\alpha)=0$ for
+factors through $D_0/(f)$. It is $D_X$-linear, since every
+coefficient in $D_X$ passes through extraction of $[u^{\mathbf b}]$
+and acts on the target by its residue. In particular $\Lambda$
+is linear over all the fixed coefficients $X_a-X_a(P)$.
+If $\Lambda(q_0 u^\alpha)=0$ for
 every monomial, complementary monomials give $q_0\det L=0$
 modulo $h$, whence $q_0=0$ modulo $f$ by~\eqref{eq:detinj}.
 
@@ -3436,12 +3493,12 @@ the corresponding colon equality holds term by term.
 
 The first determinant now gives
 $\Lambda(q_0)+\epsilon\Lambda(\delta q_0)$. For the second,
-$\det(1+\epsilon N)=1$. Put $P=q_0\det L$. Its contribution
+$\det(1+\epsilon N)=1$. Put $\Theta=q_0\det L$. Its contribution
 in degree one in $\epsilon$ is
 \[
-      [u^{\mathbf b}]\delta P
+      [u^{\mathbf b}]\delta\Theta
          -r\sum_{\nu=1}^t
-              [u^{\mathbf b+\mathbf e_\nu}](\delta u_\nu)P=0,
+              [u^{\mathbf b+\mathbf e_\nu}](\delta u_\nu)\Theta=0,
 \]
 because $\partial_{u_\nu}(\delta u_\nu)=0$. One may differentiate
 in the formal expansions of the denominators before truncating.
@@ -3450,22 +3507,33 @@ ring, without choosing a vector-space dual of a fiber of $M$.
 
 \smallskip
 \noindent\emph{Eliminating one coordinate.}
-In the original geometric local algebra the nonzero partial
-of $H$ expresses one centered tail variable in terms of the
-others and the centered base variables modulo the square of the
-maximal ideal. They therefore generate the entire algebra, by
-successive approximation through the powers of its nilpotent
-maximal ideal. In particular the eliminated coordinate equals
-a polynomial in those generators, an equality which carries
-over to $D_0/(f)$. If no tail variable remains, all are fixed.
-Otherwise let $u$ be the one remaining variable. Every tail
-monomial is now a polynomial in $u$ over fixed coefficients.
-We may take its degree less than $r$ since $u^r=0$.
-Multiplication by $\delta u$ makes this polynomial a derivative,
-by taking a primitive in $u$ using the invertible integers
-$1,\ldots,r$. Thus $\Lambda$ kills every monomial multiple of
-$\delta u$. The detection property gives $\delta u=0$ in
-$D_0/(f)$, and the eliminated coordinate is fixed too.
+Choose $s$ with $\partial_{U_s}H(P)\ne0$ and let $\mathfrak n$
+be the maximal ideal of $C_P$. Modulo $\mathfrak n^2$ the linear
+part of $H-\tau=0$ expresses $u_s$ in terms of the images of
+\[
+       X_a-X_a(P)\quad(1\le a\le n-t),\qquad
+       u_\nu\quad(1\le\nu\le t,\ \nu\ne s).
+\]
+These images span $\mathfrak n/\mathfrak n^2$. Their products
+of degree $d$ therefore span $\mathfrak n^d/\mathfrak n^{d+1}$.
+Since $C_P/\mathfrak n=\Omega$ and $\mathfrak n$ is nilpotent,
+the displayed images generate $C_P$ as an $\Omega$-algebra.
+The centered normalization parameters alone need not generate
+the base algebra.
+
+The resulting polynomial expression for $u_s$ maps to $D_0/(f)$.
+If no tail variable remains, $u_s$ is fixed. Otherwise write $u$
+for the one remaining variable. Every tail monomial is now a
+polynomial in $u$ over the fixed base coefficients, of degree
+less than $r$ since $u^r=0$. For $0\le a<r$ we have
+\[
+   \Lambda(u^a\delta u)
+       =\frac{1}{a+1}\Lambda\big(\delta(u^{a+1})\big)=0
+\]
+since $1,\ldots,r$ are invertible. By $D_X$-linearity this
+kills every tail monomial multiple of $\delta u$. The detection
+property gives $\delta u=0$ in $D_0/(f)$, and the eliminated
+coordinate is fixed too.
 This contradicts the detecting choice and proves the lemma.
 \end{proof}
 
@@ -3966,24 +4034,38 @@ the data over algebraic closures of arbitrarily large positive
 characteristic. Choose one satisfying~\eqref{eq:char} with the
 uniform bound on $l$.
 
-Keep the other coordinates fixed and correct the $i$th coordinate
-by subtracting $Q/Q_i$ in the power series ring. For a current
-error of order at least $M\ge N$, this correction has order
-at least $M-c>c$, so the partial keeps order $c$. Polynomial
-expansion shows that the new error has order at least
-$2(M-c)>M$. By~\eqref{eq:newton} all corrections have order
-greater than $h_0$. Iteration converges to an exact arc on $Q=0$
-with the two prescribed orders unchanged.
+Let $\kappa'$ be the new coefficient field. Keep the other
+coordinates fixed and work in $\kappa'[[t]]$. At step $r$ let
+$M_r$ be the order of the error $Q$, with $M_0\ge N$. Take
+$\ord_t 0=+\infty$ and stop if the error vanishes. While
+$N\le M_r<\infty$ and $\ord_t Q_i=c$,
+subtract $Q/Q_i$ from the $i$th coordinate. The correction has
+order $M_r-c>c$, so $Q_i$ retains order $c$. In any characteristic
+the constant and linear terms cancel and the polynomial remainder
+is divisible by the square of the correction. Thus
+\[
+ M_{r+1}\ge 2(M_r-c),\qquad
+ M_{r+1}-2c\ge 2(M_r-2c).
+\]
+Since $M_0-2c>0$, the error orders tend to infinity unless
+the iteration stops. The corrections therefore converge to zero
+and their sum converges $t$-adically. Moreover every correction
+belongs to
+\[
+     t^{N-c}\kappa'[[t]]\subseteq t^{h_0+1}\kappa'[[t]]
+\]
+by~\eqref{eq:newton}. The limiting arc lies on $Q=0$ and retains
+both $\ord_t a=j_0$ and $\ord_t P_2=h_0$.
 
 The target of this arc is a domain, so it factors through some
 component of the reduced $P_1=0$ in the new characteristic.
 No irreducibility after reduction of $Q$ is needed.
 A monic equation for $a/P_2$ on that component, cleared of
 powers of $P_2$, would give a monic equation after evaluation
-in $\kappa'[[t]]$ for a fraction of order $j_0-h_0<0$, where
-$\kappa'$ is the new coefficient field. The leading power would
-have uniquely least valuation. This contradicts the result in
-positive characteristic and completes the proof.
+in $\kappa'[[t]]$ for a fraction of order $j_0-h_0<0$.
+The leading power would have uniquely least valuation. This
+contradicts the result in positive characteristic and completes
+the proof.
 \end{proof}
 
 \section{The degree ranges through seven generators}\label{sec:seven}
@@ -4219,10 +4301,10 @@ of linear terms. Since $a\in S$ is nonzero over $\field$,
 the affine pair has no common zero there by the order estimate.
 Its linear parts must be proportional, for otherwise a
 nonsingular two-column subsystem would give a solution.
-Extract a common primitive linear form $U$ in $Z$ and write
+Extract a common primitive linear form $\Psi$ in $Z$ and write
 \begin{equation}\label{eq:sevenpair}
  \begin{aligned}
-    F&=P+hcU,\qquad G=Q+hdU,\\
+    F&=P+hc\Psi,\qquad G=Q+hd\Psi,\\
     N&=cG-dF=cQ-dP,\qquad |N|=E+|c|.
  \end{aligned}
 \end{equation}
@@ -4235,11 +4317,11 @@ are homogeneous. For a fixed $G$ take $c=1,d=0$.
 Regularity gives $N\ne0$, since $N=0$ would make $F$ divide
 $cG$ while $F$ cannot divide $c$. Irreducibility gives
 $\gcd(P,hc)=1$ and hence $\gcd(c,N)=1$.
-The identity $DF=0$ yields $DU=0$, so $U$ involves at least
+The identity $DF=0$ yields $D\Psi=0$, so $\Psi$ involves at least
 two moving coordinates.
 
-If $\#X\le2$, introduce a fixed variable $p$ of weight $|U|$,
-replace $U$ by $p$ in the pair and append $p-U$. The quotient
+If $\#X\le2$, introduce a fixed variable $p$ of weight $|\Psi|$,
+replace $\Psi$ by $p$ in the pair and append $p-\Psi$. The quotient
 with the given action is unchanged. In this presentation of
 rank eight the pair lies on two or three fixed variables,
 including $p$. Proposition~\ref{prop:fixed} gives a nonzero
@@ -4247,12 +4329,16 @@ negative action in rank six in either case, which is impossible.
 
 There remain three fixed variables and two moving variables
 $u,v_0$ in the block, of weights $Y\le T=|v_0|$. Write
-$U=\alpha u+\beta v_0$ with $\alpha,\beta\in S$ both nonzero.
-Since $Du\in S$ and $\alpha Du+\beta Dv_0=0$, comparison of
-coefficients gives $Dv_0\in S$ as well. In particular both
-velocities are unchanged when the moving coordinates are
-specialized. The coefficient $hc\beta$ of $v_0$ in $F$ gives
-$T<e_1$. Put
+\[
+ \Psi=\psi_u u+\psi_{v_0}v_0,\qquad
+ \psi_u,\psi_{v_0}\in S\setminus\{0\}.
+\]
+We solve for the heavier mover $v_0$, choosing it also when
+$Y=T$. Its coefficient is $\psi_{v_0}$ in $\Psi$ and
+$hc\psi_{v_0}$ in $F$, so $T<e_1$. Since $Du\in S$ and
+$\psi_u Du+\psi_{v_0}Dv_0=0$, comparison of coefficients gives
+$Dv_0\in S$ as well. Both velocities are therefore unchanged
+when the moving coordinates are specialized. Put
 \[
  \begin{aligned}
     b_*&=T-k,& \theta&=1-b_*/E,&
@@ -4275,10 +4361,10 @@ In particular $0<|J|<E$ and $J$ kills all velocities in $A$.
 At a prime factor $\pi$ of $N$ use the order $v_\pi$ in
 $\field$. Set $u=x_6=x_7=0$ and solve $F=0$ by taking
 \[
-                     v_0=-P/(hc\beta),\qquad G=N/c .
+                     v_0=-P/(hc\psi_{v_0}),\qquad G=N/c .
 \]
 Only the first row has been imposed. Since $v_\pi(c)=0$,
-the possible pole of $v_0$ costs at most $v_\pi(h\beta)$.
+the possible pole of $v_0$ costs at most $v_\pi(h\psi_{v_0})$.
 In the monic equation for either velocity modulo $F$,
 each term of the coefficient in position $i$ contains
 $G^r$ with $r\ge i\theta$, by~\eqref{eq:residual} and the
@@ -4288,7 +4374,7 @@ After substituting the later equations this bounds its
 $v_0$-degree by $i\rho$. Hence the evaluated coefficient has
 valuation at least
 \[
-                  i\big(\theta v_\pi(N)-\rho v_\pi(h\beta)\big).
+                  i\big(\theta v_\pi(N)-\rho v_\pi(h\psi_{v_0})\big).
 \]
 Both velocities have valuation at least the parenthesized
 quantity. Otherwise the leading power in the respective monic
@@ -4298,7 +4384,7 @@ taking the minimum of the three orders.
 
 Sum over the distinct prime factors of $N$ with weights
 $|\pi|$. The pole contribution is bounded by the full weight
-$|h\beta|=e_1-T-|c|$. Thus
+$|h\psi_{v_0}|=e_1-T-|c|$. Thus
 \[
  \begin{aligned}
  |L_0|-|c|
@@ -4704,7 +4790,8 @@ calculation sends $z^2 b$ to $xb$ with shift $-1$.
 
 \begin{example}[A pole in the affine solution]\label{ex:pole}
 Take fixed $x,y,v$ of weight one, $Y=T=12$, $k=1$ and
-$U=xt-yz$. Put $h=x^2$, $c=y$, $d=v$, $r=y+v$ and
+$U=xt-yz$. Thus $\alpha=x$ and $\beta=y$ in~\eqref{eq:translate}.
+Put $h=x^2$, $c=y$, $d=v$, $r=y+v$ and
 \[
  B=v^{15}+y^{15},\qquad P=yB-x^6r^{10},\qquad Q=vB+x^6r^{10}.
 \]
@@ -4986,9 +5073,9 @@ shows. The scope of ordered vanishing below the sufficient bound
 
 \subsection{Finite calculations}
 
-The proofs are algebraic. The standalone companion
-\texttt{verify\_halperin\_n7.py} checks examples, finite
-identities and bounded searches with exact arithmetic.
+The proofs are algebraic. Each run of \texttt{verify\_halperin\_n7.py}
+executes both suites, checking examples, identities and bounded
+searches with exact arithmetic.
 
 \smallskip
 \noindent\emph{Arbitrary rank and lower blocks.}
@@ -5110,9 +5197,21 @@ third and fourth degrees up to $11$ and $12$, the four ranges
 of Section~\ref{sec:seven} occur $16{,}926$, $5{,}124$, $148$
 and $1{,}280$ times, respectively. Ties are tested separately.
 
-The two suites reject $204$ and $90$ named false claims,
-respectively, for a total of $294$ semantic negative controls.
-The latter are numbered \texttt{NC-01} through \texttt{NC-90}.
+The $294$ named semantic negative controls comprise $204$ in
+the first suite and $90$ in the second (\texttt{NC-01} through
+\texttt{NC-90}). They include algebraic counterexamples, altered
+identities and boundary inequalities. For instance, \texttt{NC-83}
+rejects $E<2b$ at $E=6$, $b=3$.
+
+The control \texttt{NC-76} tests the strict bound $N>2c$ at
+equality and computes the Newton step. For $Q(Z)=Z^2+t^{2c}$
+and $Z_0=t^c$ in characteristic different from two,
+\[
+ Q(Z_0)=2t^{2c},\qquad Q'(Z_0)=2t^c,\qquad
+ Z_1=Z_0-\frac{Q(Z_0)}{Q'(Z_0)}=0 .
+\]
+Thus $Q'(Z_1)=0$ and the derivative loses its finite order $c$.
+The script checks this example over $\Q$ with $c=2$.
 These computations concern the indicated inputs. The integral
 extension, the transfer between characteristics and the
 vanishing theorems are proved in the preceding sections.

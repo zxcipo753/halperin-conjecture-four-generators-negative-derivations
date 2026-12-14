@@ -2,7 +2,7 @@
 
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) (corresponding author, [qianpeng@student.unimelb.edu.au](mailto:qianpeng@student.unimelb.edu.au)) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)
 
-**4.0.0** · **2026-12-14** · [Manuscript](main.pdf) · [Source](main.tex) · [Repository](https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json)
+**4.1.0** · **2026-12-14** · [Manuscript](main.pdf) · [Source](main.tex) · [Repository](https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations) · [Citation](CITATION.cff) · [Preprint metadata](.zenodo.json)
 
 ## Results
 
@@ -37,7 +37,11 @@ OMP_NUM_THREADS=1 python3 -W error -I -B verify_halperin_n7.py
 OMP_NUM_THREADS=1 python3 -O -W error -I -B verify_halperin_n7.py
 ~~~
 
-Both runs execute both suites and produce identical output ending in `PASS`. The verifier rejects **294 named semantic negative controls**, 204 in the arbitrary-rank suite and 90 in the seven-generator suite (NC-01 through NC-90). A failed check raises an exception in either mode. The calculations concern explicit systems, identities and finite arithmetic ranges. The manuscript proves the universal assertions algebraically.
+Each command runs both complete suites. Their outputs are identical and end in `PASS`. A failed check raises an exception even under `-O`.
+
+The **294 named semantic negative controls** include algebraic counterexamples, altered identities and boundary inequalities. The arbitrary-rank suite has 204 controls and the seven-generator suite has 90 (NC-01 through NC-90). For example, NC-83 tests a strict inequality at equality. NC-76 checks the threshold $N=2c$ and computes a Newton step over $\mathbb Q$ with $c=2$. For $Q(Z)=Z^2+t^{2c}$ and $Z_0=t^c$, the values $Q(Z_0)=2t^{2c}$ and $Q'(Z_0)=2t^c$ have orders $2c$ and $c$. The step gives $Z_1=0$, where the derivative vanishes.
+
+The calculations concern explicit systems, identities and finite arithmetic ranges. The manuscript proves the universal assertions algebraically.
 
 ### Arbitrary-rank suite
 

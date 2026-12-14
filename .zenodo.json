@@ -2,7 +2,7 @@
   "title": "Divided flows and Halperin's conjecture for seven generators",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "4.0.0",
+  "version": "4.1.0",
   "publication_date": "2026-12-14",
   "license": "cc-by-4.0",
   "creators": [
@@ -17,7 +17,7 @@
       "affiliations": []
     }
   ],
-  "description": "<p>Every derivation of negative degree on a positively weighted Artinian complete intersection with at most seven generators over a field of characteristic zero is zero. The weights may be positive real numbers, with ties and linear terms allowed. Consequently the rational Serre spectral sequence of every orientable fibration with positively elliptic fiber of even rational homotopy rank at most seven collapses at E<sub>2</sub>.</p><p>In arbitrary rank let W denote the largest generator weight. Vanishing holds if at most four generators have weight below W. With at most five such generators, a homogeneous negative derivation vanishes if the images of the generators of weight W span at most a line in some homogeneous coordinate system. For n ≥ 3 a derivation of degree −k &lt; 0 also vanishes whenever the third smallest relation degree exceeds W − k.</p><p>The proof divides the coefficients of a polynomial additive action on a base while retaining the velocities of one or two higher coordinates. In large positive characteristic a graded integral big Cohen–Macaulay extension permits cancellation in parameter ideals. A determinant pairing corrects the higher velocities over a possibly nonreduced fixed ring. Finite jets and Newton lifting transfer the resulting integral dependence on the first hypersurface to characteristic zero. A moving pencil and the hypersurface conductor give annihilators of smaller degree. When three low equations use five variables, simultaneous division at two parameters forces an affine pair. A valuation estimate controls the pole of the solved coordinate, and duality over a common quotient transfers the derivation to a presentation of smaller total relation degree.</p><p>Examples include skew translations on a local Artinian complete intersection, failure of cancellation in a semigroup ring, a family with poles in both higher velocities, and two moving variables over a thickened base. A twisted cubic cone and an eliminant of multiplicity eight illustrate the distinction between integral dependence, annihilation and finite replacement.</p>",
+  "description": "<p>Every derivation of negative degree on a positively weighted Artinian complete intersection with at most seven generators over a field of characteristic zero is zero. The weights may be positive real numbers, with ties and linear terms allowed. Consequently the rational Serre spectral sequence of every orientable fibration with positively elliptic fiber of even rational homotopy rank at most seven collapses at E<sub>2</sub>.</p><p>In arbitrary rank let W denote the largest generator weight. Vanishing holds if at most four generators have weight below W. With at most five such generators, a homogeneous negative derivation vanishes if the images of the generators of weight W span at most a line in some homogeneous coordinate system. For n ≥ 3 a derivation of degree −k &lt; 0 also vanishes whenever the third smallest relation degree exceeds W − k.</p><p>The proof divides the coefficients of a polynomial additive action on a base while retaining the velocities of one or two higher coordinates. In large positive characteristic a graded integral big Cohen–Macaulay extension permits cancellation in parameter ideals. At a geometric point where a tail velocity survives, a nonzero partial derivative eliminates one tail coordinate. The original centered base coordinates and at most one remaining tail coordinate generate the local algebra. A determinant pairing then forces the tail velocities to vanish over the enlarged fixed ring. Finite jets and Newton lifting transfer integral dependence on the first hypersurface to characteristic zero while preserving the orders of the numerator and denominator. A moving pencil and the hypersurface conductor give annihilators of smaller degree. When three low equations use five variables, simultaneous division at two parameters forces an affine pair. A valuation estimate controls the pole of the solved coordinate, and duality over a common quotient transfers the derivation to a presentation of smaller total relation degree.</p><p>Examples include skew translations on a local Artinian complete intersection, failure of cancellation in a semigroup ring, a family with poles in both higher velocities, and two moving variables over a thickened base. A twisted cubic cone and an eliminant of multiplicity eight illustrate the distinction between integral dependence, annihilation and finite replacement.</p>",
   "keywords": [
     "Halperin's conjecture",
     "negative derivations",
@@ -36,7 +36,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations/releases/tag/v4.0.0",
+      "identifier": "https://github.com/zxcipo753/halperin-conjecture-four-generators-negative-derivations/releases/tag/v4.1.0",
       "relation": "isSupplementedBy",
       "scheme": "url",
       "resource_type": "software"

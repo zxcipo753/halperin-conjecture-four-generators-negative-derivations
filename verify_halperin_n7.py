@@ -12,7 +12,6 @@ This standalone companion combines two exact rational/finite-field verification 
    p = 1,000,003), divided-action/Frobenius/conductor/Newton checks, and 90 named
    semantic negative controls (NC-01 through NC-90).
 """
-import argparse
 from collections import Counter
 from fractions import Fraction
 from functools import lru_cache
@@ -3716,6 +3715,31 @@ def absorption_checks():
     metrics["absorption_powers"]=trials
 
 
+def newton_margin(N, c):
+    return N > 2*c
+
+
+def newton_boundary(c):
+    # Work over Q. The same calculation holds whenever 2 is invertible.
+    Z, t = V[1], V[6]
+    Q = Z**2 + t**(2*c)
+    dQ = Q.partial(1)
+    Z0 = t**c
+    at0 = V[:1] + (Z0,) + V[2:]
+    value, slope = Q.sub(at0), dQ.sub(at0)
+    need(value == 2*t**(2*c) and slope == 2*t**c, "initial Newton data")
+    N, j = first_order(value, 6), first_order(slope, 6)
+    need(N == 2*c and j == c and not newton_margin(N, j), "Newton threshold")
+    # Divide by the monomial derivative, checking the exact quotient.
+    step = divide_power(value, 6, j) * Fraction(1, slope[max(t**j)])
+    need(slope*step == value, "Newton quotient")
+    Z1 = Z0 - step
+    slope1 = dQ.sub(V[:1] + (Z1,) + V[2:])
+    need(not Z1 and not slope1, "Newton step at equality")
+    nc(76, "At N = 2c the Newton step can make the derivative vanish",
+       lambda h: bool(h) and first_order(h, 6) == c, slope1)
+
+
 def conductor_and_jets():
     x,y,b,c,u,v,t=V
     # On y^2=x^3, y over x is integral but not regular at the cusp.
@@ -3773,13 +3797,12 @@ def conductor_and_jets():
         error = Y*Y-target
         o = first_order(error,6)
         j = first_order(2*Y,6)
-        need(j==2 and o>2*j, "Newton margin")
+        need(j==2 and newton_margin(o, j), "Newton margin")
         orders.append(o)
         correction = Fraction(-error[max(t**o)],2)*t**(o-j)
         Y += correction
         need(first_order(Y*Y-target,6)>o,"one leading correction")
-    nc(76,"Non-strict Newton precision need not preserve the partial order",
-       lambda N: N>2*j,2*j)
+    newton_boundary(c=2)
     nc(77,"A truncated zero alone does not certify a lift of a square root",
        lambda order: order%2==0,first_order(t**7,6))
     nc(78,"The numerator order must reach the denominator order",
@@ -4032,13 +4055,6 @@ def thickened_pairs():
 
 
 def main():
-    parser = argparse.ArgumentParser(allow_abbrev=False)
-    parser.add_argument(
-        "--mode",
-        default="all",
-        choices=("quick", "standard", "full", "neg_controls", "selfcheck", "all"),
-    )
-    parser.parse_args()
     controls.clear()
     n7_controls.clear()
     metrics.clear()
